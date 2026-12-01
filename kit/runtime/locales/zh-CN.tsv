@@ -2689,21 +2689,16 @@ Off (no engine unit requests)	关闭（不查询发动机控制单元）
 Off by day (on when the car switches to night)	白天关闭（车辆转入夜间时自动开启）
 Turn glow and door red on both strips of a door line (G26: slower blink)	转向灯和车门红色同时亮在门灯条两侧（G26：闪烁较慢）
 Cold engine: rpm bar faded yellow from the cold limit to the redline	冷机：转速条从冷机上限到红线渐变为黄色
-ACCEL 	加速 
 AFTER A HARD DRIVE	激烈驾驶之后
 ALSO CHECK	同时检查
 AT THIS MOMENT	此刻
 AVERAGE	平均
-AVG 	平均 
 After each swap you are reminded to check the wheel bolts	每次更换后都会提醒你检查车轮螺栓
 Air filter	空气滤芯
 Air filter every	空气滤芯周期
 All drives	全部行程
 All-season tyres tread	四季胎胎纹
 Another station	另一个加油站
-BASELINE 	基准 
-BEST 	最佳 
-BRAKE 	制动 
 Back in 	回到 
 Back to start	回到起点
 Battery: read the 12 V voltage	电池：读取 12 V 电压
@@ -2711,12 +2706,10 @@ Before / After compares	前 / 后 对比
 Before and after: 	之前与之后：
 Brake discs	刹车盘
 Brake fluid every	刹车油周期
-Brake hard from above 	急刹来自高于 
 Brake pads	刹车片
 Brake pads front every	前刹车片周期
 Brake pads rear every	后刹车片周期
 CHANGES	变化
-COMBINED  	综合  
 Cabin filter	空调滤芯
 Cabin filter every	空调滤芯周期
 Care (wash, wax, ...)	养护（洗车、打蜡……）
@@ -2784,8 +2777,6 @@ ODOMETER	里程表
 Octane (next refuel)	辛烷值（下次加油）
 Oil and filter	机油与滤芯
 Other	其他
-Outside 	外部 
-PEAK 	峰值 
 PER STATION	每座加油站
 PUMP FUEL	加油燃料
 Plausibility checks	合理性检查
@@ -2799,7 +2790,6 @@ READY IN ABOUT 	约需
 REDLINE	红线
 REFUEL SEEN	已记录加油
 RPM DROP AT EACH CHANGE	每次换挡的转速落差
-Record 	记录 
 Record a CSV of each drive	为每次行程记录 CSV
 Record every Sport stretch	记录每段运动驾驶
 Recording is off until you switch it on	录制关闭中，需手动开启
@@ -2809,7 +2799,6 @@ SAVED FOR THIS	已为此保存
 SAVED HERE	已保存在此
 SAVING NOW: 	正在保存：
 SIDEWAYS 	侧滑 
-SPEED 	速度 
 SPOT ON  (	完全吻合  (
 STOPPED BY STOP ALL	已被“全部停止”终止
 Save at full power	全功率时保存
@@ -2876,11 +2865,9 @@ green line: average while moving, 	绿线：行驶中的平均值，
 green: calmer or cooler, red: harder on the car. Settings > Compare with	绿色：更平稳或更凉爽，红色：对车辆负荷更大。设置 > 对比对象
 how far you drove between them, against your interval.	两次之间你行驶的距离，与你的周期对比。
 in all	总计
-no fuel figure for 	无燃油数据：
 oil 	机油 
 on since 	开启自 
 pressures for these tyres. The note goes after 100 km.	这些轮胎的胎压。备注在 100 公里后记录。
-record 	记录 
 rpm (red: hard, green: gentle), power in amber	转速（红：激烈，绿：温和），功率为琥珀色
 rpm (up to 	转速（最高 
 sent	已发送
@@ -2891,7 +2878,6 @@ since Mark before at 	自“标记之前”于
 slowest	最慢
 something happens	有情况发生
 step 	步进 
-target 	目标 
 the 75 s become one file	这 75 秒成为一个文件
 the label Label it uses now: 	当前使用的标签：
 the last 8 s, newest on top; a row lights up as it changes	最近 8 秒，最新在最上；变化时该行高亮
@@ -2906,3 +2892,7 @@ your interval 	你的周期
 2.5 bar / 36 psi	2.5 bar / 36 psi
 3.0 bar / 44 psi	3.0 bar / 44 psi
 3.5 bar / 50 psi	3.5 bar / 50 psi
+Footwell lights white with a door open (the car's own entry light)	开门时脚部空间灯亮白光（车辆自身的迎宾灯）
+Footwell lights always the car's (keeps the white reading light)	脚部空间灯始终交由车辆控制（保留白色阅读灯）
+Stops corrected to a flat road	制动距离按平地校正
+Times corrected to a flat road	成绩按平地校正
