@@ -571,7 +571,6 @@ Assist sensors: Unexpected Ethernet communication/link	輔助感測器：乙太�
 Service requirements	保養需求
 Next service	下次保養
 Service due	保養到期
-Engine oil	引擎機油
 Front brakes	前煞車
 Rear brakes	後煞車
 Brake fluid	煞車油
@@ -637,7 +636,6 @@ in	剩餘
 by	到期
 or	或
 of	共
-Fault Scanner	故障檢測
 Scan	掃描
 Reading	讀取中
 Fault	故障
@@ -1169,8 +1167,6 @@ ago	前
 Max Cooling ON	最大冷卻 開啟
 Max Cooling OFF	最大冷卻 關閉
 up	升檔
-down	降檔
-skip	跳檔降檔
 m ago	分鐘前
 Boost gauge max	增壓表最大值
 # eDrive: the 48 V mild hybrid page and the 12 V details
@@ -1881,21 +1877,16 @@ A value n/a or wrong? Adjust config.battery in apps/cn_edrive/app.json and rebui
 Off by day (on when the car switches to night)	白天關閉（車輛轉入夜間時自動開啟）
 Turn glow and door red on both strips of a door line (G26: slower blink)	方向燈與車門紅色同時亮在門燈條兩側（G26：閃爍較慢）
 Cold engine: rpm bar faded yellow from the cold limit to the redline	冷機：轉速條從冷機上限到紅線漸變為黃色
-ACCEL 	加速 
 AFTER A HARD DRIVE	激烈駕駛之後
 ALSO CHECK	同時檢查
 AT THIS MOMENT	此刻
 AVERAGE	平均
-AVG 	平均 
 After each swap you are reminded to check the wheel bolts	每次更換後都會提醒你檢查車輪螺栓
 Air filter	空氣濾芯
 Air filter every	空氣濾芯週期
 All drives	全部行程
 All-season tyres tread	四季胎胎紋
 Another station	另一個加油站
-BASELINE 	基準 
-BEST 	最佳 
-BRAKE 	煞車 
 Back in 	回到 
 Back to start	回到起點
 Battery: read the 12 V voltage	電池：讀取 12 V 電壓
@@ -1903,12 +1894,10 @@ Before / After compares	前 / 後 對比
 Before and after: 	之前與之後：
 Brake discs	煞車碟
 Brake fluid every	煞車油週期
-Brake hard from above 	急煞來自高於 
 Brake pads	煞車來令片
 Brake pads front every	前煞車來令片週期
 Brake pads rear every	後煞車來令片週期
 CHANGES	變化
-COMBINED  	綜合  
 Cabin filter	空調濾芯
 Cabin filter every	空調濾芯週期
 Care (wash, wax, ...)	養護（洗車、打蠟……）
@@ -1976,8 +1965,6 @@ ODOMETER	里程表
 Octane (next refuel)	辛烷值（下次加油）
 Oil and filter	機油與濾芯
 Other	其他
-Outside 	外部 
-PEAK 	峰值 
 PER STATION	每座加油站
 PUMP FUEL	加油燃料
 Plausibility checks	合理性檢查
@@ -1991,7 +1978,6 @@ READY IN ABOUT 	約需
 REDLINE	紅線
 REFUEL SEEN	已記錄加油
 RPM DROP AT EACH CHANGE	每次換擋的轉速落差
-Record 	記錄 
 Record a CSV of each drive	為每次行程記錄 CSV
 Record every Sport stretch	記錄每段運動駕駛
 Recording is off until you switch it on	錄製關閉中，需手動開啟
@@ -2001,7 +1987,6 @@ SAVED FOR THIS	已為此儲存
 SAVED HERE	已儲存在此
 SAVING NOW: 	正在儲存：
 SIDEWAYS 	側滑 
-SPEED 	速度 
 SPOT ON  (	完全吻合  (
 STOPPED BY STOP ALL	已被「全部停止」終止
 Save at full power	全功率時儲存
@@ -2068,11 +2053,9 @@ green line: average while moving, 	綠線：行駛中的平均值，
 green: calmer or cooler, red: harder on the car. Settings > Compare with	綠色：更平穩或更涼爽，紅色：對車輛負荷更大。設定 > 對比對象
 how far you drove between them, against your interval.	兩次之間你行駛的距離，與你的週期對比。
 in all	總計
-no fuel figure for 	無燃油數據：
 oil 	機油 
 on since 	開啟自 
 pressures for these tyres. The note goes after 100 km.	這些輪胎的胎壓。備註在 100 公里後記錄。
-record 	記錄 
 rpm (red: hard, green: gentle), power in amber	轉速（紅：激烈，綠：溫和），功率為琥珀色
 rpm (up to 	轉速（最高 
 sent	已傳送
@@ -2083,7 +2066,6 @@ since Mark before at 	自「標記之前」於
 slowest	最慢
 something happens	有情況發生
 step 	步進 
-target 	目標 
 the 75 s become one file	這 75 秒成為一個檔案
 the label Label it uses now: 	目前使用的標籤：
 the last 8 s, newest on top; a row lights up as it changes	最近 8 秒，最新在最上；變化時該列高亮
@@ -2098,3 +2080,1707 @@ your interval 	你的週期
 2.5 bar / 36 psi	2.5 bar / 36 psi
 3.0 bar / 44 psi	3.0 bar / 44 psi
 3.5 bar / 50 psi	3.5 bar / 50 psi
+Cluster Info	儀表資訊
+Cluster Layouts	儀表版面配置
+Cluster Centre	儀表中央
+Show the panel	顯示面板
+Where the Waze map is	Waze 地圖所在位置
+Always on the HUD	始終顯示在 HUD 上
+Panel position	面板位置
+Bottom of the map	地圖底部
+Top of the map	地圖頂部
+Panel: first item	面板：第一項
+Panel: second item	面板：第二項
+Panel: third item	面板：第三項
+Battery power (kW, from eDrive Live)	電池功率（kW，來自 eDrive Live）
+Battery charge (%)	電池電量（%）
+Boost pressure (car signal)	增壓壓力（車輛訊號）
+Engine speed (rpm)	引擎轉速（rpm）
+Bar after the kW	kW 後面的長條
+On the cluster only	僅顯示在儀表上
+On the cluster and HUD	同時顯示在儀表和 HUD 上
+Thin kW bar along the bottom	底部細長 kW 條
+Turn signal arrows on the HUD	HUD 上的方向燈箭頭
+HUD panel and arrows: brightness	HUD 面板和箭頭：亮度
+HUD panel and arrows: dimmer at night	HUD 面板和箭頭：夜間調暗
+Show on the cluster	在儀表上顯示
+Show in the cluster	在儀表中顯示
+Show in the cluster centre	在儀表中央顯示
+Logs	記錄
+Arm 0-60 timer	準備 0-60 計時
+Vehicle	車輛
+Auto (found from the car)	自動（從車輛讀取）
+Plug-in hybrid (charge, electric range, battery power)	插電式油電（電量、純電續航、電池功率）
+Petrol or diesel (boost, timing, torque, fuel rail)	汽油或柴油（增壓、點火正時、扭力、油軌）
+Battery power (kW)	電池功率（kW）
+Fast: between eDrive Live's readings from the car's speed and acceleration	快速：在 eDrive Live 兩次讀值之間，按車速和加速度推算
+eDrive Live's readings only	僅使用 eDrive Live 的讀值
+Page: Temperatures	頁面：溫度
+Page: Fuel and boost	頁面：燃油和增壓
+Page: Warm-up	頁面：暖機
+Page: Turbo cool-down	頁面：渦輪冷卻
+Page: eDrive	頁面：eDrive
+Page: Engine on / off	頁面：引擎啟停
+Page: Steering and yaw	頁面：轉向和偏航
+Page: 0-60 and quarter mile	頁面：0-60 和四分之一英里
+Page: Custom page 1	頁面：自訂頁 1
+Page: Custom page 2	頁面：自訂頁 2
+Change page by itself	自動翻頁
+No (Next page in the app)	否（在應用程式內翻到下一頁）
+Every 5 s	每 5 秒
+Every 10 s	每 10 秒
+Every 15 s	每 15 秒
+Every 30 s	每 30 秒
+Every minute	每分鐘
+Look	外觀
+Like the factory cluster (thin, no boxes)	仿原廠儀表（線條纖細，無方框）
+Modern (glass cards, bold, glowing)	現代風格（玻璃卡片、粗體、發光）
+Size in the centre	中央區域尺寸
+Between the stock readouts (smaller)	夾在原廠讀值之間（較小）
+The whole middle (the stock speed and range cover its edges)	整個中央區域（原廠車速和續航會蓋住邊緣）
+Tiles on the built-in pages	內建頁面上的卡片
+Number and bar	數字加長條
+Arc gauge	弧形表
+Number only	僅數字
+Blue	藍色
+White	白色
+Orange	橙色
+Red	紅色
+Green	綠色
+Number size	數字大小
+Large	大
+Shift light and gear at the top	頂部顯示換檔燈和檔位
+Shift light: starts at	換檔燈：亮起轉速
+Shift light: flashes at	換檔燈：閃爍轉速
+Cool-down countdown on every page	每頁顯示冷卻倒數計時
+Oil warm at (°C)	機油暖機溫度（°C）
+Rev limit while cold	冷機轉速上限
+Rev limit when warm	熱機轉速上限
+Cool-down: hard driving above	冷卻：高於此值視為激烈駕駛
+Speed and distance unit	速度和距離單位
+mph and miles	mph 和英里
+km/h and km	km/h 和公里
+Warn: oil above (°C)	警告：機油溫度高於（°C）
+Warn: coolant above (°C)	警告：冷卻液溫度高於（°C）
+Warn: intake air above (°C)	警告：進氣溫度高於（°C）
+Warn: gearbox above (°C)	警告：變速箱油溫高於（°C）
+Warn: battery above (°C)	警告：電池溫度高於（°C）
+Warn: low pressure fuel below (bar)	警告：低壓燃油壓力低於（bar）
+Custom page 1: slots	自訂頁 1：欄位
+Custom page 1: tiles	自訂頁 1：卡片
+Custom page 1: slot 1	自訂頁 1：欄位 1
+Custom page 1: slot 2	自訂頁 1：欄位 2
+Custom page 1: slot 3	自訂頁 1：欄位 3
+Custom page 1: slot 4	自訂頁 1：欄位 4
+Custom page 1: slot 5	自訂頁 1：欄位 5
+Custom page 1: slot 6	自訂頁 1：欄位 6
+Custom page 2: slots	自訂頁 2：欄位
+Custom page 2: tiles	自訂頁 2：卡片
+Custom page 2: slot 1	自訂頁 2：欄位 1
+Custom page 2: slot 2	自訂頁 2：欄位 2
+Custom page 2: slot 3	自訂頁 2：欄位 3
+Custom page 2: slot 4	自訂頁 2：欄位 4
+Custom page 2: slot 5	自訂頁 2：欄位 5
+Custom page 2: slot 6	自訂頁 2：欄位 6
+Nothing	無
+Boost (actual)	增壓壓力（實際）
+Boost (target)	增壓壓力（目標）
+Lateral g	橫向 G 值
+Longitudinal g	縱向 G 值
+Battery temperature	電池溫度
+Electric range	純電續航
+Fuel range	燃油續航
+Time zone (the clock)	時區（時鐘）
+Korea / Japan (UTC+9)	韓國／日本（UTC+9）
+US Eastern	美國東部
+US Central	美國中部
+US Mountain	美國山區
+Arizona (no DST)	亞利桑那（無日光節約時間）
+US Pacific	美國太平洋
+Alaska	阿拉斯加
+Hawaii	夏威夷
+Atlantic	大西洋時區
+UTC	UTC
+UK / Ireland / Portugal	英國／愛爾蘭／葡萄牙
+Central Europe	中歐
+Eastern Europe	東歐
+Clock	時鐘
+12-hour	12 小時制
+24-hour	24 小時制
+Electric range when full (until the car's own is found)	滿電續航（讀到原車數值前使用）
+Off (stock cluster)	關閉（原廠儀表）
+Analog sport	類比運動
+Digital round	數位圓盤
+Modern wide	現代寬螢幕
+Digital dash	數位儀表
+Freedom	自由
+Retro	復古
+Track	賽道
+Pulse	脈衝
+Classic M	經典 M
+Colours	配色
+Follow the drive programme (S / M: sport)	跟隨駕駛模式（S / M：運動）
+Efficient	高效
+Background	背景
+Pure black (hides the cluster's gear box)	純黑（遮住儀表的檔位框）
+Tinted, as designed	按設計著色
+Cluster	儀表
+Standard (X5 and other G models)	標準（X5 及其他 G 系車型）
+M car: two more boxes in the middle, readings moved round them	M 車型：中間多兩個框，讀值繞開它們排布
+Bottom strip	底部橫條
+The car's own (ranges, drive mode and gear from the car; the dials centred above it)	原車樣式（續航、駕駛模式和檔位來自車輛，表盤居中置於其上）
+The layout's (full screen)	版面配置內建（全螢幕）
+Draw around the gear box (Digital dash)	繞檔位框繪製（數位儀表）
+Off: background under the box	關：框下顯示背景
+On: nothing under the box (shows the cluster's frame)	開：框下不繪製（露出儀表邊框）
+Frame behind the gear box	檔位框後的邊框
+Off: the box blends into the black background	關：框與黑色背景融為一體
+On: a grey frame round the box	開：框外加灰色邊框
+Centre of the cluster	儀表中央
+Readings (gear, ranges, temperatures)	讀值（檔位、續航、溫度）
+Waze (Waze on cluster drawn over the layout, else the stock map)	Waze（儀表上有 Waze 時疊加在版面配置上，否則顯示原廠地圖）
+Stock (the stock centre content)	原廠（原廠中央內容）
+Red zone from	紅區起點
+Needle sweep when it comes up	啟動時指針掃動
+psi	psi
+bar	bar
+kPa	kPa
+lb-ft	lb-ft
+Nm	Nm
+kgm	kgm
+mph	mph
+km/h	km/h
+GT3	GT3
+M	M
+1	1
+2	2
+3	3
+4	4
+6	6
+FUEL	燃油
+FUEL RANGE	燃油續航
+BATTERY	電池
+GEARBOX	變速箱
+INTAKE	進氣
+DRIVE AS YOU LIKE	盡情駕駛
+DRIVE GENTLY	請輕柔駕駛
+TURBOS ARE COOL	渦輪已冷卻
+STARTED:	啟動於：
+Version	版本
+GEARBOX READY IN	變速箱暖機剩餘
+GEARBOX WARMING UP	變速箱暖機中
+GEARBOX HOT - EASE OFF	變速箱過熱，請降低負荷
+MIN	分鐘
+CHECK CONTROL	檢查控制資訊
+cell	電芯
+STORED	已儲存
+Language	語言
+Up	上
+Down	下
+Skip	跳過
+Summary	概覽
+Read again	重新讀取
+Electronics	電子裝置
+DUE BY	到期時間
+TIME LEFT	剩餘時間
+DISTANCE LEFT	剩餘里程
+Due by	到期時間
+Time left	剩餘時間
+Distance left	剩餘里程
+month	個月
+months	個月
+January	1月
+February	2月
+March	3月
+April	4月
+May	5月
+June	6月
+July	7月
+August	8月
+September	9月
+October	10月
+November	11月
+December	12月
+overdue	已逾期
+this month	本月
+Front brake pads	前煞車片
+Rear brake pads	後煞車片
+Service Inclusive	保養套餐
+Particulate filter (OPF/DPF)	微粒過濾器（OPF/DPF）
+State of Health	健康狀態
+Spark / glow plugs	火花塞／預熱塞
+NOx additive	尿素溶液
+Visual inspection / vehicle check	外觀檢查／車輛檢查
+Delivery inspection	交車檢查
+Running-in check	磨合期檢查
+Water filter	水濾
+Statutory vehicle inspection (HU)	法定車輛檢查（HU）
+Emissions inspection (AU)	排放檢查（AU）
+Clutch	離合器
+Pedestrian-protection bonnet struts	行人保護引擎蓋支撐桿
+First-aid kit	急救包
+Tyre repair kit	輪胎修補套件
+Catalytic converter	觸媒轉換器
+Shock absorbers	避震器
+Service item	保養項目
+Diagnostics is read-only	診斷為唯讀
+read(s) failed; see below	項讀取失敗；詳見下方
+Select	選擇
+with "Next item", then "Reset service"	用「下一項」選取，再點「重置保養項目」
+Press	請按
+Confirm reset	確認重置
+"Reset service" again	「重置保養項目」再按一次
+to confirm (5 s)	以確認（5 秒內）
+Resetting	正在重置
+reset	已重置
+NOT reset:	未重置：
+- the list updates within a minute	- 清單將在 1 分鐘內更新
+Source	來源
+* Candidate decoding; see Diagnostics for all ECU records and raw bytes.	* 候選解碼；全部 ECU 記錄和原始位元組見診斷頁面。
+CBS details	CBS 詳情
+Reading...	正在讀取…
+Read CBS	讀取 CBS
+UDS / UNVERIFIED	UDS／未驗證
+DEMO: diagnostic requests disabled	示範：診斷請求已停用
+UDS candidate:	UDS 候選值：
+counter	計數器
+availability	可用度
+interval	間隔
+remaining	剩餘
+DEMO: diagnostic reads are disabled	示範：診斷讀取已停用
+fault|faults	個故障
+charge|charges	次充電
+messages|messages	則訊息
+items|items	項
+month|months	個月
+shifts|shifts	次換檔
+cells|cells	個電芯
+records|records	條記錄
+control unit(s) - press again within 5 s|control unit(s) - press again within 5 s	個控制單元，請在 5 秒內再次點選確認
+control unit(s) - scanning again|control unit(s) - scanning again	個控制單元，正在重新掃描
+control units answered|control units answered	個控制單元已回應
+answered|answered	個已回應
+identifiers known for this car|identifiers known for this car	個本車已知識別碼
+possible texts (depends on unit type)|possible texts (depends on unit type)	條可能的文字（視控制單元類型而定）
+Torque gauge max (kgm only)	扭力表最大值（僅 kgm）
+AA Cluster Companion App	AA Cluster Companion 應用程式
+AA Cluster Companion	AA Cluster Companion
+Map zoom	地圖縮放
+Turn card	轉向卡片
+Apply changes	套用變更
+RWD REQUESTED	已請求後輪驅動
+xDrive active · read from the DSC	xDrive 已啟用 · 讀取自 DSC
+xDrive off · read from the DSC · back after an ignition cycle	xDrive 已關閉 · 讀取自 DSC · 重新點火後恢復
+Start the engine without switching the ignition off	啟動引擎，期間不要關閉點火
+This DSC does not offer LMV_FUNKTION	此 DSC 不提供 LMV_FUNKTION
+The DSC reports the mode with the engine running	引擎運轉時 DSC 才會報告該模式
+Live car data	即時車輛資料
+Stationary	靜止
+Selector in P	檔位在 P 檔
+Parking brake on	駐車煞車已拉起
+tested variant	已測試型號
+untested variant	未測試型號
+DSC variant unknown	DSC 型號未知
+Experimental	實驗性
+xDrive returns when the ignition is switched off	關閉點火後 xDrive 恢復
+Front axle torque · the transfer case does not report it	前軸扭力 · 分動箱不回報
+Front axle	前軸
+actual	實際
+peak requested while moving	行駛中的峰值請求
+Front axle torque shows with the engine running	引擎運轉時才顯示前軸扭力
+Confirm xDrive off	確認關閉 xDrive
+xDrive off	關閉 xDrive
+Switch on xDrive (experimental) in Settings	請在設定中開啟 xDrive（實驗性）
+Busy	忙碌中
+DSC not answering yet	DSC 尚未回應
+No live car data	無即時車輛資料
+Press again to switch xDrive off until the ignition is switched off	再按一次，關閉 xDrive 直到點火關閉
+Sending to the DSC…	正在傳送至 DSC…
+Accepted by the DSC · start the engine without switching the ignition off	DSC 已接受 · 啟動引擎，期間不要關閉點火
+No answer from the DSC	DSC 無回應
+conditions not met · ignition on, engine off, P, parking brake on, car stationary	條件不滿足 · 需點火開、引擎關、P 檔、駐車煞車拉起、車輛靜止
+not supported by this DSC	此 DSC 不支援
+refused (security access) · switch drive readiness off: engine off, not READY (ignition on only)	被拒絕（安全存取）· 請關閉行駛就緒：引擎關閉、非 READY（僅點火開）
+not allowed even in the extended diagnostic session	即使在擴展診斷工作階段中也不允許
+New screen	新介面
+Cost, this trip	費用，本次行程
+Last 5 trips	最近 5 次行程
+Cost	費用
+max speed	最高車速
+No completed trip yet	暫無已完成行程
+Set the fuel price	請設定燃油價格
+Fuel: the car's own fuel signal	燃油：使用原車燃油訊號
+A trip runs from the engine start until the engine has been off for 10 minutes. Currency: Settings.	一次行程從引擎啟動開始，到引擎熄火滿 10 分鐘結束。貨幣可在設定中更改。
+Names	名稱
+English	英文
+German (BMW)	德文（BMW）
+BMW identifiers	BMW 識別碼
+Stop reading	停止讀取
+starting	正在啟動
+on	開
+off	關
+Fuel injection signal (raw)	噴油訊號（原始值）
+Tyre pressure, front left	胎壓，左前
+Tyre pressure, front right	胎壓，右前
+Tyre pressure, rear left	胎壓，左後
+Tyre pressure, rear right	胎壓，右後
+Tyre temperature, front left	輪胎溫度，左前
+Tyre temperature, front right	輪胎溫度，右前
+Tyre temperature, rear left	輪胎溫度，左後
+Tyre temperature, rear right	輪胎溫度，右後
+Tyre pressure target, front left	目標胎壓，左前
+Tyre pressure target, front right	目標胎壓，右前
+Tyre pressure target, rear left	目標胎壓，左後
+Tyre pressure target, rear right	目標胎壓，右後
+Wheel speed, front left	輪速，左前
+Wheel speed, front right	輪速，右前
+Wheel speed, rear left	輪速，左後
+Wheel speed, rear right	輪速，右後
+Battery and charging	電池和充電
+Applied elements	接合元件
+Controller	控制器
+Reading the DME - press again in a moment	正在讀取 DME，請稍後再按一次
+Take a photo when it says DONE. Settings > Scan unit picks the unit. Replies are saved in the app's data folder (scan_07.json).	顯示 DONE 時請拍照。在 設定 > 掃描控制單元 中選擇要掃描的控制單元。回應儲存在應用程式資料夾中（scan_07.json）。
+CLOSE	關閉
+ON	開啟
+RECORDS	記錄
+ELECTRONICS	電子裝置
+ALL UNITS	全部控制單元
+Done	完成
+Engine off	引擎關閉
+All	全部
+days	天
+dial	表盤
+number	數字
+gauge	儀表
+read	讀取
+battery held at	電池保持在
+speed	車速
+Engine off, not READY	引擎關閉，非 READY 狀態
+Needs: engine off, not READY	需要：引擎關閉、非 READY 狀態
+Needs: stationary	需要：車輛靜止
+Needs: selector in p	需要：檔位在 P 檔
+Needs: parking brake on	需要：駐車煞車已拉起
+DSC refused the extended diagnostic session	DSC 拒絕了擴展診斷工作階段
+Per-shift map summary	逐次換檔圖組概覽
+Next item: next pack	下一項：下一組
+Next item: next temperature	下一項：下一個溫度
+Next item: oil / electronics	下一項：油溫／電子裝置
+Gear engagement / release	檔位接合／釋放
+EGS / oil service	EGS／油液保養
+Fast-fill correction	快速充油修正
+Fast-fill evaluations	快速充油評估
+Base-point adaptation	基點自適應
+Base-point evaluations	基點評估
+Engage, mbar	接合，mbar
+Engage evaluations	接合評估
+Release, mbar	釋放，mbar
+Operating time (no standby)	運轉時間（不含待機）
+Stationary adaptations	靜止自適應
+Oil-service temperature	油液保養溫度
+Oil-service speed	油液保養車速
+Status	狀態
+More map	更多地圖
+Larger text	更大文字
+Custom	自訂
+the slot's own size	欄位自身尺寸
+about	約
+% more map	% 更多地圖
+% larger text	% 更大文字
+Shown	顯示
+card hidden	卡片已隱藏
+card shown	卡片已顯示
+Hidden: the card is cropped off the top of the map,	隱藏：卡片被裁在地圖頂部之外，
+and Maps shows its trip bar (time, distance, arrival).	地圖將顯示內建的行程欄（時間、距離、到達時間）。
+Asking aa-on-cluster...	正在詢問 aa-on-cluster…
+Android Auto on cluster not installed	未安裝 Android Auto on cluster
+Install it (0.5 or newer) from the Store.	請從應用程式商店安裝（0.5 或更新版本）。
+Until then this is a demo.	安裝前僅為示範。
+Unknown firmware	未知韌體
+Android Auto map is off	Android Auto 地圖已關閉
+aa-on-cluster does not know this firmware	aa-on-cluster 無法辨識此韌體
+and changes nothing.	且不會做任何更改。
+aa-on-cluster put stock aapd back	aa-on-cluster 已還原原廠 aapd
+(removed, or after a crash). Reinstall it.	（被移除或崩潰後）。請重新安裝。
+On the cluster now	目前顯示在儀表上
+Not running yet: restart once after installing	尚未執行：安裝後請重新啟動一次
+Selected:	已選擇：
+Restart failed:	重新啟動失敗：
+Next start:	下次啟動：
+Nothing to apply	無需套用
+Restarting the head unit...	正在重新啟動車機…
+Restart head unit to apply changes	重新啟動車機以套用變更
+Not reachable (	無法連線（
+set to	設為
+outside the app	在應用程式之外
+about {percent}% more map	地圖多顯示約 {percent}%
+about {percent}% larger text	文字放大約 {percent}%
+Applying...	正在套用…
+Not applied:	未套用：
+Asking for a restart...	正在請求重新啟動…
+Restart refused:	重新啟動被拒絕：
+Demo: the head unit would restart now	示範：此時車機將重新啟動
+Accelerator pedal angle (normalised)	油門踏板角度（正規化）
+Accelerator pedal position D	油門踏板位置 D
+Accelerator pedal position E	油門踏板位置 E
+Active diagnostic session	目前診斷工作階段
+Adapted fuel quality factor (0 = RON 98, 1 = RON 91)	自適應燃油品質係數（0 = RON 98，1 = RON 91）
+Air mass flow (filtered)	空氣質量流量（濾波）
+Air mass flow taking part in combustion	參與燃燒的空氣質量流量
+Air mass flow through throttle, bank 1	通過節氣門的空氣質量流量，第 1 列
+Air mass meter flow (16 bit)	空氣流量計流量（16 位元）
+Alcohol in the fuel	燃油酒精含量
+Ash mass in particulate filter (adapted)	微粒過濾器灰分質量（自適應）
+BMW coding	BMW 編碼
+Battery sensor (IBS) battery current	電池感測器（IBS）電池電流
+Battery sensor (IBS) battery temperature	電池感測器（IBS）電池溫度
+Battery sensor (IBS) battery voltage	電池感測器（IBS）電池電壓
+Battery state of charge now	目前電池電量
+Boost actuator output duty cycle	增壓執行器輸出工作週期
+Boost pressure control deviation, bank 1	增壓壓力控制偏差，第 1 列
+Boost pressure target	增壓壓力目標
+Catalyst 1 oxygen storage capacity, bank 1	觸媒 1 儲氧能力，第 1 列
+Catalyst temperature, bank 1 sensor 1	觸媒溫度，第 1 列感測器 1
+Catalyst temperature, bank 1 sensor 2	觸媒溫度，第 1 列感測器 2
+Catalyst temperature, bank 2 sensor 1	觸媒溫度，第 2 列感測器 1
+Catalyst temperature, bank 2 sensor 2	觸媒溫度，第 2 列感測器 2
+Clutch engine torque actual	離合器端引擎實際扭力
+Current gear, internal (incl. neutral and reverse)	目前檔位，內部值（含空檔和倒檔）
+Default	預設
+Dipstick fault	油尺故障
+Effective engine power	引擎有效功率
+Electric wastegate actual position (0 = closed, 100 = open)	電動廢氣旁通閥實際位置（0 = 關閉，100 = 開啟）
+Engine oil level above minimum (cl)	機油油位高於最小值（cl）
+Engine torque without anti-jerk (clutch torque)	無防抖介入的引擎扭力（離合器扭力）
+Ethanol	乙醇
+Evaporative purge (commanded)	炭罐清汙（指令值）
+Exhaust VANOS spread actual	排氣 VANOS 夾角實際值
+Exhaust VANOS spread target	排氣 VANOS 夾角目標值
+Exhaust temperature after catalyst (model)	觸媒後排氣溫度（模型值）
+Exhaust temperature after main catalyst (model)	主觸媒後排氣溫度（模型值）
+Extended	擴展
+Fuel level, left tank half	燃油油位，油箱左半部
+Fuel level, right tank half	燃油油位，油箱右半部
+Fuel rail pressure (to manifold)	油軌壓力（相對進氣歧管）
+Fuel volume flow (ml/s)	燃油體積流量（ml/s）
+Generator output current	發電機輸出電流
+Hybrid diesel	油電柴油
+Hybrid petrol	油電汽油
+Injector flow adaptation, mean of all cylinders	噴油器流量自適應，全部汽缸平均值
+Intake VANOS spread actual	進氣 VANOS 夾角實際值
+Intake VANOS spread target	進氣 VANOS 夾角目標值
+Intake air temperature before throttle (measured)	節氣門前進氣溫度（實測）
+Intake manifold absolute pressure (measured)	進氣歧管絕對壓力（實測）
+Intake valve lift (Valvetronic, with adaptation and prediction)	進氣門升程（Valvetronic，含自適應和預測）
+Intake valve lift target (filtered)	進氣門升程目標（濾波）
+Lambda actual (from sensor)	Lambda 實際值（來自感測器）
+Lambda sensor current, bank 1 sensor 1	Lambda 感測器電流，第 1 列感測器 1
+Lambda target at the lambda sensor	Lambda 感測器處目標值
+Lambda, bank 1 sensor 1	Lambda，第 1 列感測器 1
+Lambda, bank 2 sensor 1	Lambda，第 2 列感測器 1
+Low fuel pressure raw value (unfiltered)	低壓燃油壓力原始值（未濾波）
+Low pressure fuel sensor: fuel pressure raw value	低壓燃油感測器：燃油壓力原始值
+Mass flow at the intake valve (without correction factor)	進氣門處質量流量（未含修正係數）
+Mean ignition retard by knock control (all cylinders)	爆震控制的平均點火退角（全部汽缸）
+Methanol	甲醇
+Mixture adaptation multiplicative correction	混合氣自適應乘法修正
+Oil availability from fuel used	按燃油消耗計的機油可用度
+Oil availability from operating hours	按運轉小時計的機油可用度
+Oil level (unfiltered) in mm	機油油位（未濾波，mm）
+Oil operating hours	機油運轉小時數
+Oil pressure PWM duty cycle	機油壓力 PWM 工作週期
+Oil pressure actual (absolute)	機油壓力實際值（絕對）
+Oil remaining distance (dipstick)	機油剩餘里程（油尺）
+Oil temperature	機油溫度
+Oil temperature (unfiltered)	機油溫度（未濾波）
+Oil temperature after filter	機油濾芯後機油溫度
+Oil temperature in the sump	油底殼機油溫度
+Oil wear function	機油磨損函數
+Operating hours counter	運轉小時計數
+Outside air temperature	車外溫度
+Particulate filter temperature, bank 1	微粒過濾器溫度，第 1 列
+Particulate filter total load (adapted)	微粒過濾器總載量（自適應）
+Petrol + alcohol in the oil (total mass)	機油中的汽油＋酒精（總質量）
+Pressure before throttle (0...5120 hPa)	節氣門前壓力（0…5120 hPa）
+Programming	程式寫入
+Radiator outlet coolant temperature	散熱器出口冷卻液溫度
+Rail pressure actual (filtered, absolute)	油軌壓力實際值（濾波，絕對）
+Rail pressure control target	油軌壓力控制目標
+Relative air charge	相對空氣充量
+Soot mass in particulate filter, bank 1	微粒過濾器碳煙質量，第 1 列
+Soot mass in the particulate filter	微粒過濾器碳煙質量
+Spark plug distance	火花塞里程
+Spark plug wear model, current values	火花塞磨損模型，目前值
+Spark plug wear, current set (accumulated, normalised)	火花塞磨損，目前一組（累計，正規化）
+Spark plugs: estimated remaining distance	火花塞：預計剩餘里程
+State of health	健康狀態
+Throttle actuator (commanded)	節氣門執行器（指令值）
+Throttle angle above lower stop	節氣門相對下限位的角度
+Throttle position (relative)	節氣門位置（相對）
+Throttle position B	節氣門位置 B
+Time since last refuelling	距上次加油時間
+Ignition angle, cylinder 1	點火角，第 1 缸
+Ignition angle, cylinder 2	點火角，第 2 缸
+Ignition angle, cylinder 3	點火角，第 3 缸
+Ignition angle, cylinder 4	點火角，第 4 缸
+Ignition angle, cylinder 5	點火角，第 5 缸
+Ignition angle, cylinder 6	點火角，第 6 缸
+Injector flow correction (limited), cylinder 1	噴油器流量修正（限幅），第 1 缸
+Injector flow correction (limited), cylinder 2	噴油器流量修正（限幅），第 2 缸
+Injector flow correction (limited), cylinder 3	噴油器流量修正（限幅），第 3 缸
+Injector flow correction (limited), cylinder 4	噴油器流量修正（限幅），第 4 缸
+Injector flow correction (limited), cylinder 5	噴油器流量修正（限幅），第 5 缸
+Injector flow correction (limited), cylinder 6	噴油器流量修正（限幅），第 6 缸
+Misfire counter, cylinder 1	失火計數，第 1 缸
+Misfire counter, cylinder 2	失火計數，第 2 缸
+Misfire counter, cylinder 3	失火計數，第 3 缸
+Misfire counter, cylinder 4	失火計數，第 4 缸
+Misfire counter, cylinder 5	失火計數，第 5 缸
+Misfire counter, cylinder 6	失火計數，第 6 缸
+Rough running, cylinder 1	運轉不平順，第 1 缸
+Rough running, cylinder 2	運轉不平順，第 2 缸
+Rough running, cylinder 3	運轉不平順，第 3 缸
+Rough running, cylinder 4	運轉不平順，第 4 缸
+Rough running, cylinder 5	運轉不平順，第 5 缸
+Rough running, cylinder 6	運轉不平順，第 6 缸
+Voltage	電壓
+ORIGINAL	原廠
+Voltage range	電壓範圍
+Voltage, last 2 min	電壓，最近 2 分鐘
+alternator	發電機
+voltage says:	按電壓判斷：
+12V Battery	12 V 電瓶
+Read voltage / current every	電壓／電流讀取間隔
+Battery type (voltage estimate)	電池類型（電壓估算）
+Flooded (lead-acid)	富液式（鉛酸）
+Swap charge / discharge direction	對調充放電方向
+NO READING	無讀值
+engine off, car awake:	引擎關閉，車輛未休眠：
+about half charged or more	電量約一半或更多
+low - drive or charge soon	偏低，請儘快行駛或充電
+charge the battery	請給電池充電
+voltage estimate (5 min low load)	電壓估算（低負載 5 分鐘後）
+last reading,	最近讀值，
+normal	正常
+Voltage & current	電壓和電流
+this DME gives no current	此 DME 不提供電流
+OUTSIDE TEMP	車外溫度
+VS. ORIGINAL	對比原廠
+VOLTAGE  (V)	電壓（V）
+no current from this DME	此 DME 無電流資料
+Apps	應用程式
+Driver front door decor	駕駛側前門裝飾
+Driver front door handle	駕駛側前門把手
+Driver front door line	駕駛側前門光帶
+Driver front door pocket	駕駛側前門置物格
+Driver rear door decor	駕駛側後門裝飾
+Driver rear door handle	駕駛側後門把手
+Driver rear door line	駕駛側後門光帶
+Driver rear door pocket	駕駛側後門置物格
+Passenger front door decor	乘客側前門裝飾
+Passenger front door handle	乘客側前門把手
+Passenger front door line	乘客側前門光帶
+Passenger front door pocket	乘客側前門置物格
+Passenger rear door decor	乘客側後門裝飾
+Passenger rear door handle	乘客側後門把手
+Passenger rear door line	乘客側後門光帶
+Passenger rear door pocket	乘客側後門置物格
+B-pillar driver	駕駛側 B 柱
+Driver seat back	駕駛座椅椅背
+Console decor driver front	駕駛側前部中控裝飾
+Console line driver front	駕駛側前部中控光帶
+Footwell driver front	駕駛側前腳部空間
+Console decor driver rear	駕駛側後部中控裝飾
+Console line driver rear	駕駛側後部中控光帶
+Footwell driver rear	駕駛側後腳部空間
+B-pillar passenger	乘客側 B 柱
+Passenger seat back	乘客座椅椅背
+Console decor passenger front	乘客側前部中控裝飾
+Console line passenger front	乘客側前部中控光帶
+Footwell passenger front	乘客側前腳部空間
+Console decor passenger rear	乘客側後部中控裝飾
+Console line passenger rear	乘客側後部中控光帶
+Footwell passenger rear	乘客側後腳部空間
+Dash decor centre	中央儀表板裝飾
+Dash line centre	中央儀表板光帶
+Dash decor driver	駕駛側儀表板裝飾
+Dash line driver	駕駛側儀表板光帶
+Dash decor passenger	乘客側儀表板裝飾
+Dash line passenger	乘客側儀表板光帶
+Sunroof front left	天窗左前
+Sunroof front left rear	天窗左前（後部）
+Sunroof front right	天窗右前
+Sunroof front right rear	天窗右前（後部）
+Sunroof rear left	天窗左後
+Sunroof rear left rear	天窗左後（後部）
+Sunroof rear right	天窗右後
+Sunroof rear right rear	天窗右後（後部）
+Gear selector left	左側排檔桿
+Light blade left	左側光刃
+Gear selector right	右側排檔桿
+Light blade right	右側光刃
+Centre stack tray	中控台置物盤
+Console backlit decor	中控背光裝飾
+Console tray	中控置物盤
+Cupholder front	前杯架
+Cupholder rear	後杯架
+Colour rolling from side to side	顏色左右流動
+FLE headlights	FLE 頭燈
+Flashes a second	每秒閃爍次數
+Learn high beam	學習遠光
+Learn stopped	學習已停止
+Light show	燈光秀
+Light show done	燈光秀完成
+Light show on	燈光秀已開啟
+Light show starting...	燈光秀啟動中…
+Light show stopped	燈光秀已停止
+Light show stopped: refused (	燈光秀已停止：被拒絕（
+Only for use on private property.	僅限私人場地使用。
+Passenger	乘客
+Pattern	樣式
+Someone in the car	車內有人
+Start show	開始燈光秀
+Start strobe	開始頻閃
+Strobe done (	頻閃完成（
+Strobe starting...	頻閃啟動中…
+Strobe stopped	頻閃已停止
+Strobe stopped: refused (	頻閃已停止：被拒絕（
+Switched on in the settings	已在設定中開啟
+L Both R	左 兩側 右
+L R Both	左 右 兩側
+Calibration ID	校準 ID
+Calibration verification number	校準驗證號
+Energy flow (converter mode)	能量流（轉換器模式）
+AVERAGE EVERY	平均間隔
+ENGINE TIME	引擎運轉時間
+Exhaust emissions test	排放測試
+NOT RUNNING	未執行
+LIKELY RUNNING	可能執行中
+No CBS records	無 CBS 記錄
+No reply / timeout	無回應／超時
+OIL ASH	機油灰分
+PRESSURE ACROSS	前後壓差
+REGENERATIONS	再生次數
+Regeneration	再生
+Since the last one	距上一次
+Previous	上一個
+TEMPERATURE BEFORE	過濾器前溫度
+From the temperature before the filter	取自過濾器前溫度
+Substitute value	替代值
+Substitute value (modular)	替代值（模組化）
+Manipulated data	被竄改資料
+Unexpected UDS reply	非預期的 UDS 回應
+OK (modular)	正常（模組化）
+Downshift cue (experimental)	降檔提示（實驗性）
+Rev bar (the bar graph tach)	轉速條（長條轉速表）
+RPM readout (a number; 7-segment digits in the digital and VFD layouts)	轉速讀值（數字；數字和 VFD 版面配置中為七段式數字）
+Gearbox mode (D / S / M) by the gear	檔位旁顯示變速箱模式（D / S / M）
+Throttle (accelerator pedal)	油門（踏板）
+Oil temp	機油溫度
+Water temp	水溫
+Gearbox temp	變速箱油溫
+Outside temp (blue at 3 °C and below)	車外溫度（3 °C 及以下顯示藍色）
+Frame rate	畫面更新率
+Show all	顯示全部
+Shift lights and gear only	僅換檔燈和檔位
+Hide (BMW's own HUD)	隱藏（使用原車 HUD）
+RPM readout	轉速讀值
+Readouts refresh (faster: more work for the head unit, experimental)	讀值更新率（越快，車機負載越高，實驗性）
+Outside temp (blue at 3 °C / 37 °F and below)	車外溫度（3 °C / 37 °F 及以下顯示藍色）
+Auto (Barlow on Arc, Ramp and Dial)	自動（弧形、斜坡和表盤樣式使用 Barlow 字型）
+l/100 km	l/100 km
+mpg (UK)	mpg（英制）
+mpg (US)	mpg（美製）
+Advanced	進階
+Bottom right corner	右下角
+Auto (learns from your shifts)	自動（從你的換檔中學習）
+Learning (experimental)	學習（實驗性）
+HUD: look	HUD：外觀
+HUD: readouts	HUD：讀值
+HUD: alerts	HUD：警示
+HUD: place	HUD：位置
+HUD: tyres	HUD：輪胎
+Centre	居中
+Screen	螢幕
+HUD looks	HUD 外觀
+Minimal	極簡
+VFD glow	VFD 螢光
+Vector arcade	向量街機
+Arc (F80 M3/M4)	弧形（F80 M3/M4）
+Ramp (G80 M3/M4)	斜坡（G80 M3/M4）
+Pill	膠囊
+Comfort / Eco	舒適／節能
+Comfort / Eco Pro	舒適／節能 Pro
+SHOWS	顯示內容
+Same as Sport	與運動相同
+Its own	獨立設定
+Don't show	不顯示
+Play on HUD	在 HUD 上播放
+Stop	停止
+Playing on the HUD...	正在 HUD 上播放…
+Stop the car to play it on the HUD	請停車後在 HUD 上播放
+Show on HUD is off (Settings)	「在 HUD 上顯示」已關閉（見設定）
+The HUD needs cluster-render: install Cluster renderer from the MGU Store	HUD 需要 cluster-render：請在 MGU Store 安裝 Cluster renderer
+Redline's HUD is off in Comfort / Eco Pro	Redline 的 HUD 在舒適／節能模式下已關閉
+Redline's HUD is off in Hybrid / Electric	Redline 的 HUD 在油電／純電模式下已關閉
+BMW's own HUD shows instead. Pick Same as Sport or Its own to bring it back	改為顯示原車 HUD。選擇「與運動相同」或「獨立設定」可恢復顯示
+Comfort / Eco Pro uses the Sport HUD. Change anything here to give it its own.	舒適／節能使用運動 HUD。在此更改任意項即可單獨設定。
+Hybrid / Electric uses the Sport HUD. Change anything here to give it its own.	油電／純電使用運動 HUD。在此更改任意項即可單獨設定。
+Changes here only affect Comfort / Eco Pro, its size and place too.	此處的更改僅影響舒適／節能，包括其大小和位置。
+Changes here only affect Hybrid / Electric, its size and place too.	此處的更改僅影響油電／純電，包括其大小和位置。
+LOOK	外觀
+GAUGE	儀表
+READOUTS	讀值
+ALERTS	警示
+PLACE	位置
+Colours, gear font, labels and how the rpm reads	配色、檔位字型、標籤和轉速顯示方式
+The shift lights and their colours (the screen uses them too); tap a part to show or hide it	換檔燈及其顏色（螢幕也使用）；點按某部分可顯示或隱藏
+Up to four show, in this order; a cold or hot one keeps its place. Units: Settings	最多顯示四項，按此順序；冷機或過熱項保持原位。單位在設定中
+After an upshift, on knock, after a standing start; Shake: on the limiter. And the downshift arrows	升檔後、爆震時、靜止起步後；抖動：斷油限制時。以及降檔箭頭
+Where the directions go, when they have no turn; it moves with them. Shown big here	無轉彎時導航提示的位置；它隨之移動。此處放大顯示
+Where the HUD of this setup sits on the glass	此設定的 HUD 在玻璃上的位置
+on: the first	開：第一項
+that have a value show	有數值的才顯示
+Partly outside the windshield	部分超出擋風玻璃
+as measured on one car	按一輛車的實測
+LABELS	標籤
+Clearer	更清晰
+RPM AS	轉速顯示為
+Exact	精確
+Steady	平穩
+Thousands	千轉
+LIGHTS	燈
+COLOURS	配色
+Race	競速
+One colour	單色
+Gear mode	檔位模式
+UNLIT	未亮
+Power bar	功率條
+Knock	爆震
+TEMPS	溫度
+Cold limit	冷機限值
+GRADE	評級
+Burst	動效
+When braking	煞車時
+ALSO	另外
+Knock warning	爆震警告
+Launch time	起步時間
+Shake	抖動
+ARROWS	箭頭
+ARROWS TO	箭頭指向
+Every gear	每個檔位
+Best gear	最佳檔位
+When low	偏低時
+UNIT	單位
+PARTS	部件
+Car	車輛
+MOVE	移動
+SIZE	尺寸
+Smaller	更小
+Bigger	更大
+corner	角落
+centre	居中
+Off: not shown on the HUD	關：不在 HUD 上顯示
+Your tyres now	你目前的輪胎
+A sample	範例
+Your tyres now; on the HUD only while a tyre is low	你目前的輪胎；僅在胎壓偏低時顯示在 HUD 上
+A sample; on the HUD only while a tyre is low	範例；僅在胎壓偏低時顯示在 HUD 上
+HV VOLTS	高壓電池電壓
+PERFECT SHIFT	完美換檔
+HUD: on	HUD：已開啟
+HUD: off after display errors	HUD：顯示出錯後已關閉
+HUD: giving way to BMW's directions	HUD：讓位給 BMW 導航提示
+HUD: giving way to BMW	HUD：讓位給 BMW 原車
+HUD: hidden in Comfort / Eco Pro	HUD：舒適／節能模式下隱藏
+HUD: cluster-render not running · install Cluster renderer from the MGU Store	HUD：cluster-render 未執行 · 請從 MGU Store 安裝 Cluster renderer
+RESET	重置
+NORMAL	正常
+Torque curve (full load)	扭力曲線（全負荷）
+Nothing yet: full-throttle pulls, a few from low rpm, fill it in	暫無資料：多做幾次全油門加速（含低轉速起步）即可補全
+Shift points	換檔點
+Reset all	全部重置
+RPM PER KM/H	每 km/h 轉速
+learning	學習中
+Shift points need full-throttle pulls up to the redline	換檔點需要全油門加速到紅線
+1 of 2 limiter hits seen	已觸及轉速限制 1/2 次
+one more, held half a second, oil warm	再來一次，持續半秒，機油已熱
+learns after two hits of the limiter, each held half a second, oil warm	機油已熱時，兩次觸及轉速限制且各持續半秒後開始學習
+REACTION	反應
+manual	手動
+profile	方案
+CAR	車輛
+Petrol car	汽油車
+Diesel car	柴油車
+Petrol hybrid	汽油油電
+Diesel hybrid	柴油油電
+set by hand	手動設定
+Tyre sensors	輪胎感測器
+No tyre sensors	無輪胎感測器
+Press Reset learned again to forget it all	再按一次「重置學習結果」可清除全部學習內容
+Learning off: values kept	學習已關閉：保留現有數值
+graded	已評級
+vs shift point	對比換檔點
+CRUISE	巡航
+Animations	動畫
+Driving modes	駕駛模式
+Favourites	收藏
+Amber	琥珀色
+Yellow	黃色
+Cyan	青色
+Violet	紫色
+Pink	粉紅色
+Looking for the car's lights...	正在尋找車內燈光…
+The car's lights did not answer	車內燈光無回應
+Original colour (as set in BMW's menu)	原廠顏色（按 BMW 選單設定）
+On in the car:	車內目前：
+Colour for Sport	運動模式顏色
+Colour for Comfort	舒適模式顏色
+Colour for Eco Pro	節能模式顏色
+Colour for Adaptive	自適應模式顏色
+Colour for Hybrid	混合動力模式顏色
+Colour for Electric	純電模式顏色
+Animation for Sport	運動模式動畫
+Animation for Comfort	舒適模式動畫
+Animation for Eco Pro	節能模式動畫
+Animation for Adaptive	自適應模式動畫
+Animation for Hybrid	混合動力模式動畫
+Animation for Electric	純電模式動畫
+Sport will look	運動模式將顯示為
+Comfort will look	舒適模式將顯示為
+Eco Pro will look	節能模式將顯示為
+Adaptive will look	自適應模式將顯示為
+Hybrid will look	混合動力模式將顯示為
+Electric will look	純電模式將顯示為
+Changing Sport's look	正在更改運動模式的外觀
+Changing Comfort's look	正在更改舒適模式的外觀
+Changing Eco Pro's look	正在更改節能模式的外觀
+Changing Adaptive's look	正在更改自適應模式的外觀
+Changing Hybrid's look	正在更改混合動力模式的外觀
+Changing Electric's look	正在更改純電模式的外觀
+It shows whenever Sport is on.	啟用運動模式時顯示。
+It shows whenever Comfort is on.	啟用舒適模式時顯示。
+It shows whenever Eco Pro is on.	啟用節能模式時顯示。
+It shows whenever Adaptive is on.	啟用自適應模式時顯示。
+It shows whenever Hybrid is on.	啟用混合動力模式時顯示。
+It shows whenever Electric is on.	啟用純電模式時顯示。
+In the car	車內
+Whole car	整車
+Upper lights	上部燈光
+Lower lights	下部燈光
+Colouring	著色
+Brightness	亮度
+Upper	上部
+Lower	下部
+Original colour	原廠顏色
+Save favourite	儲存收藏
+Any colour needs the body module, which did not answer.	自訂顏色需要車身模組，但它沒有回應。
+BMW's own colours meanwhile:	期間可用 BMW 原廠顏色：
+Look again	重新尋找
+Animation	動畫
+No animation, a steady colour	無動畫，保持單色
+Slowly brighter and dimmer	緩慢變亮變暗
+Every colour in turn	依次切換所有顏色
+Upper colour to lower colour and back	上部顏色與下部顏色往復漸變
+Colour moving from the dash to the rear	顏色從儀表板流向後部
+Colours: on the Colour tab	顏色：見「顏色」頁
+writes a second	每秒寫入次數
+frames a second	每秒幀數
+BMW's original colour	BMW 原廠顏色
+The Colour tab's colour	「顏色」頁的顏色
+Choose colour	選擇顏色
+Nothing chosen: the Colour tab's colour. Tap Original colour again to undo it.	未選擇：使用「顏色」頁的顏色。再點一次「原廠顏色」可撤銷。
+Empty	空
+Tap to save the look on now	點按儲存目前外觀
+Delete	刪除
+Solid	純色
+Breathing	呼吸
+Rainbow	彩虹
+Smooth fade	平滑漸變
+Colour wave	色彩波浪
+Welcome sweep	迎賓掃光
+the body module refused	車身模組拒絕
+no answer from the body module	車身模組無回應
+refused (security access) · try diagnostic mode: press Start 3 times without the brake, then again	被拒絕（安全存取）· 請嘗試診斷模式：不踩煞車連按 3 次啟動鍵，然後再試一次
+security access · try diagnostic mode (Start 3 times, no brake); else this VIP needs an unlock	安全存取 · 請嘗試診斷模式（不踩煞車連按 3 次啟動鍵）；否則此 VIP 需要解鎖
+Directions	導航提示
+Cluster renderer	Cluster renderer
+Refresh	重新整理
+What Redline and the HUD did lately	Redline 和 HUD 最近的動作
+HUD: waits for the car to be switched on	HUD：等待車輛啟動
+HUD: off in the settings	HUD：已在設定中關閉
+newest first	最新在前
+times UTC	時間為 UTC
+Nothing important in the last	最近無重要事件，範圍
+No log yet in	暫無記錄，目錄：
+Could not read	無法讀取
+Apps may not read	應用程式無權讀取
+not a file	不是檔案
+No cluster-render log here (not installed, or an older Cluster renderer)	此處沒有 cluster-render 記錄（未安裝，或 Cluster renderer 版本較舊）
+cluster-render started	cluster-render 已啟動
+Another ambient app	另一個氣氛燈應用程式
+IterioDev's Comfort tool is running. It changes the ambient lights too, so the colours jump between the two apps. Uninstall it in the Store (Installed, Head-unit tools, Comfort) and use one ambient app at a time.	IterioDev 的 Comfort 工具正在執行。它也會更改氣氛燈，導致兩個應用程式的顏色來回跳變。請在商店中解除安裝它（已安裝 > 車機工具 > Comfort），一次只使用一個氣氛燈應用程式。
+Not set	未設定
+Decor lights (dash, under the door trim) with	裝飾燈（儀表板、門板下）使用
+Lower lights (like BMW)	下部燈光（同 BMW）
+Electric flap (MG1 / V8)	電動閥門（MG1 / V8）
+press: keep  ·  this trip, and trips that had no price, follow it; the others keep theirs	按下：保留 · 本次行程及未設價格的行程跟隨此價格；其他行程保留各自價格
+Low after standing: charge it or have it tested	靜置後偏低：請充電或檢測
+A little low after standing	靜置後略偏低
+Holds its charge well while parked	駐車期間保電良好
+Dips deep while starting: a weak battery or a cold one	啟動時壓降很深：電池老化或溫度過低
+Dips quite far while starting	啟動時壓降較大
+Starts the engine without a deep dip	啟動引擎時壓降不大
+Not charging: have the alternator checked	未在充電：請檢查發電機
+BMW lets the battery rest while cruising: normal	巡航時 BMW 會讓電池休息：正常
+Charging voltage high: have it checked	充電電壓偏高：請檢查
+Engine off: resting voltage	引擎關閉：靜置電壓
+taken, waiting for the start	已記錄，等待啟動
+being read	正在讀取
+Starting: watching the dip	啟動中：監測壓降
+Engine running: reading the charging voltage	引擎運轉：讀取充電電壓
+This start is in the diary	本次啟動已記入記錄
+looking for the voltage	正在尋找電壓
+last start	上次啟動
+this start	本次啟動
+Resting (after standing)	靜置（駐車後）
+Lowest seen while starting	啟動時最低值
+No readings yet	暫無讀值
+NOT ENOUGH STARTS YET	啟動次數還不夠
+A few starts with this page open give a first picture, ten a good one.	開啟此頁面啟動幾次可得到初步判斷，十次則比較可靠。
+Resting, the last 5 starts:	靜置電壓，最近 5 次啟動：
+V on average.	V（平均）。
+Lowest seen while starting:	啟動時最低值：
+Resting voltage steady over the starts.	多次啟動間靜置電壓穩定。
+Resting voltage	靜置電壓
+mV every 10 starts.	mV／每 10 次啟動。
+HAVE IT TESTED	建議檢測
+WATCH IT	請留意
+Before winter or a long trip, have the battery tested.	入冬前或長途旅行前，請檢測電池。
+Fine for now. Short trips and long standing drain it: a long drive or a charger helps.	目前正常。短途和長時間停放會耗電：長途行駛或接充電器可改善。
+Nothing to do. Cold weather lowers every number a little.	無需處理。天冷時各項數值都會略微下降。
+Charge the car reported at the last start:	上次啟動時車輛回報的電量：
+The last starts (	最近幾次啟動（
+The first starts show up here	最初幾次啟動將顯示在這裡
+Resting, after standing	靜置（駐車後）
+What it says	說明
+not BMW's own limits.	並非 BMW 官方限值。
+Care	保養
+months ago	個月前
+Tank now	目前油箱
+in the tank	油箱內
+octane	辛烷值
+(station and octane: Settings)	（加油站和辛烷值：見設定）
+Save refuel	儲存加油記錄
+Not a refuel	不是加油
+Press Next item again: it was not a refuel	再按一次「下一項」：這不是加油
+Reset service saves it. Next item twice: it was not a refuel.	「重置保養項目」儲存此記錄；連按兩次「下一項」：這不是加油。
+No refuel waiting.	沒有待確認的加油。
+After filling up while parked it shows here	停車加完油後，會在這裡
+by itself; one tap saves it.	自動顯示；點按即可儲存。
+refuels saved	次加油已儲存
+, the last	，最近
+Consumption per tank	每箱油耗
+Two refuels are needed for the first number.	至少需要兩次加油才能得出第一個數值。
+Each tank: litres put in against the km since the refuel before.	每箱油：本次加入的升數除以上次加油以來的行駛公里數。
+l/100 km less than	l/100 km 低於
+Litres put in against the km since the refuel before: right when you fill up the same way each time.	加入升數除以上次加油以來的公里數：每次加油方式一致時才準確。
+Parts and mods on the odometer	里程表上的零件和改裝
+Nothing noted yet.	暫無記錄。
+Pick the part or care in Settings > Noted in Garage, then Note it (twice) on this page.	在 設定 > 車庫記錄 中選擇零件或保養項目，再在此頁面點（兩次）「記入」。
+Latest	最近
+km ago	km 前
+Part	零件
+Since	自
+Note a part or care	記錄零件或保養
+Note it	記入
+Press Reset service again to note it	再按一次「重置保養項目」即可記入
+Reset service twice: note it	連按兩次「重置保養項目」：記入
+km a day	km／天
+km around	km，約在
+km next	km（下次）
+waiting for the odometer	等待里程表資料
+Passed	已過
+Milestone	里程節點
+Since the one before	距上一個
+None yet: noted as the odometer passes them	暫無：里程表經過時自動記錄
+Stopped by Stop all: nothing is sent to the car until it ends	已被「全部停止」中止：結束前不會向車輛傳送任何內容
+your own item, not the car's. Mark it done on the Intervals page	你自己的項目，非車輛原有。請在「間隔」頁標記完成
+Intervals	保養間隔
+Garage	車庫
+How it works	使用說明
+Overview	總覽
+Milestones	里程節點
+(own)	（自訂）
+Waiting for the odometer from the car	等待車輛傳送里程表資料
+marked done at	標記完成於
+Your own interval (kept by this app, not BMW's)	你自己的間隔（由本應用程式儲存，非 BMW 官方）
+no odometer	無里程表資料
+not marked	未標記
+Every	每
+Wear since	磨損自
+Last done at	上次完成於
+Press Confirm done to mark it done today.	點「確認完成」即可標記為今天完成。
+Mark done notes it done today, with the odometer. The car's own items are not touched.	「標記完成」會記下今天的日期和里程，不會改動車輛原有項目。
+Mark done	標記完成
+Confirm done	確認完成
+Tap the set that is on the car now, then tap it again to confirm.	點選目前裝在車上的那一套，再點一次確認。
+Press again:	再按一次：
+wheels on the car today	今天裝在車上的車輪
+wheels marked on at	車輪標記裝上於
+No refuel waiting: it shows by itself after filling up while parked	沒有待確認的加油：停車加完油後會自動顯示
+Dropped: not a refuel	已放棄：不是加油
+noted at	記錄於
+How your own pages work	自訂頁面的使用方法
+Your own intervals, next to BMW's.	你的自訂間隔，與 BMW 的並列顯示。
+Set them in Settings (engine oil every 7 000 km, brake fluid every 24 months; 0 is off). Once one is marked done it is also on the Service page, named "(own)".	在設定中設定（例如機油每 7 000 km、煞車油每 24 個月；0 表示關閉）。標記完成後，它也會出現在保養頁面，名稱帶「（自訂）」。
+Mark what was done.	標記已完成的項目。
+Tap the card, then Mark done and Confirm done.	點卡片，再點「標記完成」和「確認完成」。
+On Intervals: Next item picks it, Reset service twice marks it done (the car's items are not reset).	在「間隔」頁：用「下一項」選取，連按兩次「重置保養項目」即標記完成（不會重置車輛原有項目）。
+Saved with today's date and odometer.	儲存今天的日期和里程。
+How hard the driving was.	駕駛的嚴苛程度。
+Every drive is counted in the background: short cold trips, stop and go, hot oil, hard braking, high load. Driving shows the extra wear: an estimate, not BMW data.	每次行駛都在背景統計：短途冷車、走走停停、機油過熱、急煞車、高負載。「駕駛」頁顯示額外磨損：僅為估算，並非 BMW 資料。
+Wheels and the 12 V battery.	車輪和 12 V 電瓶。
+Mark the set that goes on, for km per set and the bolts reminder. With the Battery page open the 12 V voltage is read: resting, starting and charging.	標記裝上的那一套，用於統計每套車輪的里程並提醒檢查螺栓。開啟電池頁時會讀取 12 V 電壓：靜置、啟動和充電。
+The garage.	車庫。
+A refuel is seen by itself (the tank level rising while parked) and saved with one tap. Parts and care from Settings, and every 10 000 km, keep their dates.	加油會被自動辨識（駐車時油箱油位上升），點按即可儲存。設定中的零件和保養項目，以及每 10 000 km 的節點，都會保留日期。
+Read only: the odometer, tank, speed and engine signals the car sends anyway, and the 12 V voltage by UDS while the Battery page shows. Nothing is written to the car.	僅讀取：車輛本來就會傳送的里程表、油箱、車速和引擎訊號，以及電池頁顯示時透過 UDS 讀取的 12 V 電壓。不會向車輛寫入任何內容。
+Press again to mark	再按一次即可標記
+Press again to note:	再按一次即可記入：
+Nothing to mark here: this page only reads	此處無可標記項：本頁僅用於讀取
+Brake pads front	前煞車片
+Brake pads rear	後煞車片
+needs the odometer	需要里程表資料
+not marked yet	尚未標記
+Next:	下次：
+Mark what was done with Mark done	用「標記完成」記錄已做的項目
+tap it, Mark done	點選它，再點「標記完成」
+pick it, Reset service	選取它，再點「重置保養項目」
+Every service marked (	每次保養已標記（
+Item	項目
+Nothing marked yet: Mark done	尚無標記：請點「標記完成」
+between services	保養之間
+Between services	兩次保養之間
+give a chart here:	才會在此顯示圖表：
+Choose another item on Overview.	請在總覽頁選擇其他項目。
+Next item chooses another item.	用「下一項」選擇其他項目。
+so far	至今
+Green: done in time. Yellow: later than the interval. The last bar: since the last service.	綠色：按時完成。黃色：晚於間隔。最後一根長條：距上次保養至今。
+Extra wear since each service	每次保養後的額外磨損
+km recorded	km 已記錄
+not enough driving yet	駕駛資料還不夠
+Bar: extra wear, up to +	長條：額外磨損，最高 +
+Tap one to see why.	點一項檢視原因。
+Next item picks one.	用「下一項」選擇。
+recording began	開始記錄
+How it was driven	駕駛方式
+wears with time and km, not with how you drive:	磨損取決於時間和里程，而非駕駛方式：
+DRIVEN, RECORDED	已行駛，已記錄
+Nothing unusual: this driving is easy on it.	無異常：這種駕駛方式對它很友好。
+White tick: what counts as normal. An estimate from common maintenance guidance, not BMW data.	白色刻度：正常水平。依據通用保養建議估算，並非 BMW 資料。
+Short trips	短途
+% of drives under	% 的行程短於
+Many short trips: the oil and plugs never get properly warm.	短途太多：機油和火花塞始終無法充分升溫。
+Cold engine	冷機
+% of drives with oil under	% 的行程中機油溫度低於
+Oil that stays cold gathers water and fuel and ages faster.	機油長期不熱會積聚水分和燃油，老化更快。
+Stop and go	走走停停
+% of moving time under 20 km/h	% 的行駛時間車速低於 20 km/h
+Crawling traffic: many starts, stops and shifts for few km.	塞車緩行：里程不多，卻有大量起步、停車和換檔。
+Hot oil	機油過熱
+min per 100 km above	分鐘／100 km，高於
+Oil above	機油溫度高於
+°C breaks down faster.	°C 時老化更快。
+Hard braking	急煞車
+hard stops per 100 km	次急煞車／100 km
+Hard stops take more off the pads each time.	每次急煞車都會多磨損煞車片。
+High load	高負載
+% of moving time above 60 % power	% 的行駛時間功率高於 60 %
+Lots of high power heats and loads the oil and plugs.	大功率輸出多會讓機油和火花塞升溫並增加負荷。
+Summer	夏季
+Winter	冬季
+All-season	四季
+On the car now	目前裝在車上
+Mark the set that is on now: it starts counting from today's odometer.	請標記目前裝著的那一套：從今天的里程開始計數。
+CHECK THE WHEEL BOLTS AND PRESSURES NOW	請立即檢查車輪螺栓和胎壓
+AFTER 50 TO 100 KM: CHECK THE WHEEL BOLTS	行駛 50 至 100 km 後：請檢查車輪螺栓
+Tighten them to the torque in your owner's manual, and set the	請按車主手冊規定的扭力擰緊，並調整
+of 100 km since the swap	/ 100 km（換裝以來）
+Bolts and pressures: nothing due	螺栓和胎壓：暫無需檢查
+After a swap, a reminder shows here	換裝後，這裡會顯示提醒
+Next item picks the set, Done now twice marks it on the car today.	用「下一項」選擇套組，連按兩次「現在完成」，即標記為今天裝上車。
+Kilometres and tread	里程和胎紋
+not measured	未測量
+Red line: change below it (summer 3 mm, winter 4 mm, usual advice; the legal minimum is lower). Depth: Settings.	紅線：低於此線應更換（夏胎 3 mm、冬胎 4 mm，為常規建議；法定最小值更低）。胎紋深度：見設定。
+Failing at this moment	此刻故障中
+the last test of it failed	最近一次檢測未通過
+Failed this drive	本次行駛出現故障
+since the ignition was switched on	自點火開啟以來
+failed, not yet confirmed	檢測未通過，尚未確認
+Confirmed	已確認
+stored as a fault	已儲存為故障
+Not tested since cleared	清除後未檢測
+the unit has not checked it yet	控制單元尚未檢測
+Failed since cleared	清除後曾失敗
+at least once since the memory was cleared	自記憶區清除以來至少一次
+Not tested this drive	本次行駛未檢測
+not checked yet since the ignition was on	點火開啟後尚未檢測
+Warning lamp asked for	請求警示燈
+the unit asks for a warning light	控制單元請求點亮警示燈
+snapshot list	快照清單
+snapshot	快照
+extended data	擴展資料
+sheet closed before the end: open it again to read the rest	面板在讀取完成前已關閉：請重新開啟以讀取剩餘內容
+No scan yet: scan first, then open this again.	尚未掃描：請先掃描，再重新開啟此頁。
+Demo data: nothing was read from a car.	示範資料：未從車輛讀取任何內容。
+engine identifiers	引擎識別碼
+no engine unit in the scan	掃描結果中沒有引擎控制單元
+keep this open, then Refresh.	請保持此頁開啟，然後點「重新整理」。
+no scan yet	尚未掃描
+Other unit type:	其他控制單元類型：
+Fault Scanner: no scan yet	故障檢測：尚未掃描
+faults in	個故障，來自
+Gone since the scan of	自以下掃描後已消失：
+Health report	健康報告
+Faults: no scan yet	故障：尚未掃描
+active, in	有效，涉及
+new and	新增，
+gone since	已消失，自
+not sent yet	尚未傳送
+Engine: oil	引擎：機油
+Service: not sent yet	保養：尚未傳送
+Health report as QR	健康報告（QR 碼）
+Faults, battery, engine and service, for a phone camera	故障、電池、引擎和保養資訊，供手機掃描
+A car report to share: open the	可分享的車輛報告：請先開啟
+Fault Scanner page for a minute first,	故障檢測頁面停留一分鐘，
+so the car has sent its values.	讓車輛傳送各項數值。
+Faults as QR	故障（QR 碼）
+The last scan, for a phone camera	最近一次掃描結果，供手機掃描
+Developer report as QR	開發者報告（QR 碼）
+Units, engine values and faults, for developers	控制單元、引擎數值和故障，供開發者使用
+Developer report	開發者報告
+A photo of every page, then	請拍下每一頁，然後
+Bus	匯流排
+Plausibility	合理性
+nothing changed since	自此後無變化
+Tap a fault for its details	點按故障檢視詳情
+Fault details: what a unit kept	故障詳情：控制單元儲存的內容
+Busy with a scan: open it again when the scan is done	正在掃描：掃描完成後請重新開啟
+Could not read it:	無法讀取：
+No text for this code in the database	資料庫中沒有此故障碼的說明文字
+Status, in words	狀態（文字說明）
+Snapshot records	快照記錄
+The unit does not give snapshots (	此控制單元不提供快照（
+No answer to the snapshot list	快照清單無回應
+No snapshot list	無快照清單
+No snapshot stored for this fault	此故障沒有儲存快照
+as a number, record by record	按數值逐條記錄顯示
+Extended data	擴展資料
+Not given (	未提供（
+bytes	位元組
+Counters and mileage live here on	計數器和里程通常存放在這裡，
+most units; which byte is which is	多數控制單元如此；每個位元組的含義
+in BMW's tables, not in this app.	見 BMW 的資料表，而非本應用程式。
+How fast each unit answers us	各控制單元回應有多快
+No answers timed yet.	尚無回應計時資料。
+Each scan, fault detail or name lookup is timed:	每次掃描、檢視故障詳情或查詢名稱都會計時：
+scan once and come back here.	請先掃描一次，再回到這裡。
+x wait	× 等待
+Bar: the average answer time. White tick: the slowest. "wait": the unit said it needs longer (NRC 78).	長條：平均回應時間。白色刻度：最慢一次。「等待」：控制單元表示需要更長時間（NRC 78）。
+Our requests a second	本應用程式每秒請求數
+in the last minute	最近一分鐘內
+What this shows	此頁說明
+Only how this app's own requests are answered:	僅顯示本應用程式自身請求得到的回應情況：
+from the moment one goes out until the unit	從請求發出到控制單元
+replies. The real load on the car's buses is	回覆。車輛匯流排上的實際負載
+not visible to apps, so it is not shown here.	應用程式無法看到，所以此處不顯示。
+Nothing here sends anything by itself.	此頁不會自行傳送任何內容。
+No faults to show	沒有可顯示的故障
+Speed against rpm	車速與轉速
+Oil against coolant	機油與冷卻液
+G against speed change	G 值與車速變化
+Signals on time	訊號準時
+jumped	突變
+Jumped from	突變自
+Learning the gears:	正在學習檔位：
+of at least 2 so far	/ 至少 2 個
+gears learned; checked above 30 km/h	個檔位已學習；30 km/h 以上才檢查
+rpm per km/h	每 km/h 轉速
+On gear	在檔位上
+Shifting	換檔中
+rpm per km/h is on no gear for	每 km/h 轉速不對應任何檔位，持續
+s: a slipping clutch or converter, or a wrong rpm or speed	秒：離合器或扭力變換器打滑，或轉速或車速有誤
+Waiting for oil and coolant	等待機油和冷卻液資料
+C below the coolant after	°C，低於冷卻液，時間為
+min with the coolant warm	分鐘（冷卻液已熱）
+Warming up: compared after 10 min with the coolant at 80 C or more (	暖機中：10 分鐘後且冷卻液達 80 °C 以上時對比（
+so far)	已過）
+Waiting for forward g	等待前向 G 值
+Compared above 20 km/h	20 km/h 以上才對比
+Sent	車輛傳送
+g, the speed change says	g，而車速變化顯示
+g, three times in a row (a steep hill does this too)	g，連續三次（陡坡也會這樣）
+g, from the speed	g（由車速推算）
+Waiting for the outside temperature	等待車外溫度
+C, no sudden jumps	°C，無突變
+Checked while driving	行駛中檢查
+quiet	靜默
+s (usually every	秒（通常每
+rpm, speed and g arrive on time	轉速、車速和 G 值按時到達
+forward g	前向 G 值
+No data yet	暫無資料
+ALL IN AGREEMENT	全部一致
+Two values disagree or one went quiet: look at the card for what and why.	兩個數值不一致或某個訊號停了：請檢視卡片瞭解具體原因。
+Every pair of values that has to agree does.	所有應當一致的數值都一致。
+not checked yet.	尚未檢查。
+found so far: History (Plausibility again)	目前已發現：歷史（再次檢視合理性）
+When a check disagreed: the last 30 minutes	檢查不一致的時刻：最近 30 分鐘
+Found (	已發現（
+newest first)	最新在前）
+How the Plausibility tab works	合理性頁的工作方式
+It compares values that have to agree.	它對比應當一致的數值。
+Speed and rpm must sit on one of your gears; oil and coolant must stay close once warm; the forward g the car sends must match how fast the speed changes; the outside temperature cannot jump.	車速和轉速必須對應你的某個檔位；暖機後機油和冷卻液溫度應接近；車輛傳送的前向 G 值必須與車速變化相符；車外溫度不能突變。
+It watches each signal's rhythm.	它監視每個訊號的節奏。
+rpm, speed and g arrive many times a second while driving. One that goes quiet for five times its usual gap is LATE.	行駛時轉速、車速和 G 值每秒會到達多次。某個訊號的靜默時間達到平常間隔的五倍，就標記為 LATE（遲到）。
+It cannot say which one is wrong.	它無法判斷哪個數值有誤。
+ODD means two values disagree: one of the sensors, a wiring fault, a slipping clutch, a steep hill. Use it as a pointer for a closer look next to the faults, not as a verdict.	ODD 表示兩個數值不一致：可能是感測器、線路故障、離合器打滑或陡坡。請把它當作需要進一步檢查的線索，與故障清單對照，而不是結論。
+It learns your car first.	它會先學習你的車。
+The gears are learned from steady driving (kept between drives); oil and coolant are compared after 10 min with the coolant at 80 C; nothing while parked. It checks while the Fault Scanner is on screen.	檔位會從平穩行駛中學習（跨行程保留）；機油和冷卻液在冷卻液達 80 °C 且過 10 分鐘後對比；駐車時不檢查。僅在故障檢測顯示在螢幕上時才檢查。
+Read only: it uses what the car sends the head unit anyway and asks nothing of any control unit. Settings > Plausibility checks turns it off.	僅讀取：只使用車輛本來就發給車機的資料，不向任何控制單元發出請求。可在 設定 > 合理性檢查 中關閉。
+Time per 10 km	每 10 km 用時
+Hardest braking	最強煞車
+Hard brakes per 100 km	每 100 km 急煞車次數
+Most power	最大功率
+Peak g, any way	峰值 G 值（任意方向）
+Hottest oil	最高機油溫度
+Hottest coolant	最高冷卻液溫度
+Oil warm-up from cold	冷機機油暖機
+List	清單
+Compare	對比
+Before / After	前／後
+The speed line appears after the first minute	車速線在第一分鐘後出現
+Recorded before Warm-Up 1.12: temperatures only	記錄於 Warm-Up 1.12 之前：僅有溫度
+Recorded from the next engine start	從下次引擎啟動起記錄
+Each drive shows up here with its numbers, its speed over time and its temperatures.	每次行程都會顯示在這裡，含各項數值、車速隨時間變化和溫度。
+odometer; short drives: speed added up	里程表；短行程：按車速累計
+% of it moving	其中行駛佔 %
+while moving	行駛中
+stronger than 0.5 g	強於 0.5 g
+HARD BRAKES	急煞車
+Speed over the drive	行程車速
+Most g, and temperatures	最大 G 值和溫度
+GEARBOX OIL	變速箱油
+Oil warm after	機油暖機用時
+min (a cold start)	分鐘（冷啟動）
+lowest and highest of this drive	本次行程的最低值和最高值
+drives	次行程
+CSV: drives.csv in the app's data folder	CSV：應用程式資料夾中的 drives.csv
+A CSV of each drive: Settings	每次行程的 CSV：見設定
+Previous / Next choose a drive	用「上一個／下一個」選擇行程
+Hard brakes	急煞車
+Needs two drives: after the next one they are compared here side by side.	需要兩次行程：下次行程後會在此並排對比。
+Choose a drive with Previous / Next.	用「上一個／下一個」選擇行程。
+after the next one they are compared here side by side.	下次行程後會在此並排對比。
+there is none before this one. Choose a newer one with Previous / Next.	此行程之前沒有記錄。請用「上一個／下一個」選擇更新的行程。
+against	對比
+the average of the	平均值：前
+before it	（此行程之前）
+the one before (	前一次行程（
+all drives	全部行程
+drives of a similar length	長度相近的行程
+drives of a similar average speed	平均車速相近的行程
+Press Mark a change again to mark it now	再按一次「標記改動」即可立即標記
+Nothing marked yet	尚無標記
+After a service, a new part, new tyres or a changed setting, press Mark a change twice.	保養、換新件、換新胎或更改設定後，請連按兩次「標記改動」。
+Pick what it was in Settings > Change to mark. Then drive: this view shows what changed.	在 設定 > 要標記的改動 中選擇改動內容。然後正常行駛：此檢視畫面會顯示變化。
+Each value gets a bar: right of 0 more than before, left less. Green is better, red is worse,	每項數值對應一根長條：在 0 右側表示比之前多，左側表示少。綠色表示更好，紅色表示更差，
+grey is within the normal variation of your drives. Speed, time and power only show as changed:	灰色表示在你行駛的正常波動範圍內。車速、時間和功率只顯示「有變化」：
+they follow the traffic and the right foot more than the part that changed.	它們更多取決於路況和你的右腳，而不是更換的零件。
+marked	已標記
+Previous / Next	上一個／下一個
+before this mark to compare with.	此標記之前，沒有可供對比的內容。
+after this mark yet: drive a few times and the change shows here.	此標記之後還沒有記錄：行駛幾次後，變化會顯示在這裡。
+Nothing better or worse beyond the normal variation. Changed:	沒有超出正常波動的變好或變差。有變化：
+(traffic and driving, see below).	（受路況和駕駛影響，見下文）。
+Nothing changed beyond the normal variation of your drives.	沒有超出你行駛正常波動範圍的變化。
+CHANGE, % OF BEFORE (GREY: NORMAL VARIATION)	變化，佔之前的 %（灰色：正常波動）
+WHAT	項目
+BEFORE	之前
+AFTER	之後
+before,	之前，
+after (	之後（
+few, clearer with more	數量少，越多越清晰
+not recorded on both sides	並非兩側都有記錄
+within normal variation	在正常波動範圍內
+better	更好
+worse	更差
+changed	有變化
+Drives	行程
+ready in ~	預計就緒還需 ~
+oil warm	機油已熱
+not sent by this car yet	此車尚未傳送
+too hot: drive gently	過熱：請輕柔駕駛
+hot: keep an eye on it	偏熱：請留意
+warm, ready	已熱，就緒
+low charge: a long drive charges it	電量低：長途行駛可充電
+charge is a little low	電量略低
+fill up soon	請儘快加油
+under 150 km left	剩餘不足 150 km
+l in the tank	l 油箱存油
+low:	偏低：
+a little low:	略低：
+at target, lowest:	達到目標，最低：
+The car has not sent any temperature yet.	車輛尚未傳送任何溫度資料。
+TOO HOT	過熱
+NOT YET	尚未就緒
+too hot. Drive gently until it comes down.	過熱。請輕柔駕駛，直到溫度降下來。
+still cold. Keep it gentle: no full throttle, no high revs.	仍是冷機。請輕柔駕駛：不要全油門，不要高轉速。
+Everything the car sends is warm. It is ready for harder driving.	車輛傳送的所有溫度都已正常。可以較激烈地駕駛。
+s of gentle driving before switching off	秒輕柔駕駛後再熄火
+s: cooled, ok to switch off	秒：已冷卻，可以熄火
+a cold day, warming takes longer	天氣寒冷，暖機時間更長
+a hot day, watch the temperatures	天氣炎熱，請留意溫度
+of target	佔目標
+ready at	就緒於
+HARD STOP	急煞車
+FULL POWER	全功率
+SPORT STRETCH	運動路段
+SAVED BY HAND	手動儲存
+You braked harder than the hard stop setting for 0.2 s,	煞車力度超過急煞車設定值，持續 0.2 秒，
+The engine gave 85 % of the most power it has shown, for a second.	引擎輸出了已記錄最大功率的 85 %，持續一秒。
+Sport mode was on: the whole stretch, from 60 s before it.	開啟了運動模式：整段路程，從其前 60 秒起。
+You pressed Save last 60 s.	你按了「儲存最近 60 秒」。
+hard stop saves here (	急煞車在此儲存（
+braking  /  accelerating	煞車 / 加速
+The last 60 seconds, kept in memory	最近 60 秒，儲存在記憶體中
+Recording is off	錄製已關閉
+Off until you switch it on in Settings. Then nothing is written to a file until one of the things on the right happens.	在設定中開啟前保持關閉。開啟後，只有右側列出的情況發生時才會寫入檔案。
+Nothing is written to a file until one of the things on the right happens.	只有右側列出的情況發生時才會寫入檔案。
+A recording is saved when	出現以下情況時儲存錄製
+You brake hard	你急煞車
+harder than	強於
+g for 0.2 s,	g，持續 0.2 秒，
+Full power	全功率
+learns your car's power first	先學習你車的功率
+kW, for a second	kW，持續一秒
+Sport mode	運動模式
+the whole stretch, while Sport is on	整段路程，運動模式開啟期間
+Sport is on now	目前為運動模式
+not in Sport now	目前不是運動模式
+You press the button	你按下按鈕
+Save last 60 s: any time, for anything	儲存最近 60 秒：隨時可用，不限場景
+Saved recordings (	已儲存的錄製（
+Nothing saved yet.	暫無儲存。
+Recording is off until you switch it on:	開啟前錄製保持關閉：
+Settings > Save the last minute.	設定 > 儲存最近一分鐘。
+Until then nothing is read or saved.	在此之前不會讀取或儲存任何內容。
+Just drive: when you brake hard,	正常駕駛即可：急煞車時，
+drive in Sport (or at full power,	在運動模式下行駛（或全功率時，
+when that is on) or press Save last 60 s,	如已開啟該功能）或按「儲存最近 60 秒」，
+the recording shows up here.	錄製就會顯示在這裡。
+Next recording (menu) picks another. Replay plays it back.	「下一條錄製」（選單）可切換。「重播」可播放。
+Replay tab: the chosen one in slow motion	重播頁：慢動作播放所選錄製
+The chosen recording	所選錄製
+HARDEST BRAKING	最強煞車
+Could not read the file:	無法讀取檔案：
+Reading the file	正在讀取檔案
+0 s: when Sport was chosen	0 秒：選擇運動模式的時刻
+Calm stretches kept once a second, the busy moments in full (	平穩段每秒保留一條，激烈時刻完整保留（
+rows)	行）
+0 s: the moment it was saved for. Left of it: the 60 s before	0 秒：觸發儲存的時刻。其左側：之前 60 秒
+Replay:	重播：
+Replay	重播
+At this moment	此刻
+Nothing to replay yet.	暫無可重播內容。
+Saved recordings play here: slowed down to 0.25x,	已儲存的錄製可在此重播：慢放至 0.25 倍，
+at real speed or four times faster.	或原速，或四倍速。
+PLAYING	播放中
+Pause	暫停
+To start	回到開頭
+0 s: when Sport was chosen. The white line is where the replay is.	0 秒：選擇運動模式的時刻。白線為目前重播位置。
+0 s: the moment it was saved for (red). The white line is where the replay is.	0 秒：觸發儲存的時刻（紅色）。白線為目前重播位置。
+How the recordings work	錄製的工作方式
++15 s after	之後再加 15 秒
+It is off until you switch it on.	開啟前保持關閉。
+Settings > Save the last minute. Then it records all the time: speed, rpm, g, torque and temperatures, ten times a second. Only the last minute is kept, in memory.	在 設定 > 儲存最近一分鐘 中開啟。開啟後會持續記錄：車速、轉速、G 值、扭力和溫度，每秒十次。記憶體中只保留最近一分鐘。
+It saves only when it matters.	僅在關鍵時刻才儲存。
+A hard stop, a Sport stretch, full power (each on or off in Settings; full power starts off) or the Save last 60 s button.	急煞車、運動路段、全功率（均可在設定中開關；全功率預設關閉）或「儲存最近 60 秒」按鈕。
+You look at it here or on your phone.	可在這裡或手機上檢視。
+Recordings shows each one as charts, Replay plays it back in slow motion. Settings > Recordings as QR gives the list to a phone camera.	「錄製」頁以圖表顯示每條錄製，「重播」頁可慢動作播放。設定 > 錄製（QR 碼）可把清單交給手機掃描。
+It only reads what the car sends anyway. Nothing is asked of or written to any control unit. Kept:	只讀取車輛本來就會傳送的資料，不向任何控制單元發出請求或寫入。保留數量：
+recordings, the oldest go first.	條錄製，最舊的先刪除。
+Last minute	最近一分鐘
+Recordings	錄製
+Save last 60 s	儲存最近 60 秒
+Next recording	下一條錄製
+Recordings:	錄製：
+demo data	示範資料
+The files: the app's data folder, recordings/	檔案位置：應用程式資料夾中的 recordings/
+Back to G-force	返回 G 值儀表
+Accelerating:	加速：
+Braking:	煞車：
+This session (	本次（
+Accelerating	加速
+g, braking	g，煞車
+g, left	g，向左
+g, right	g，向右
+g, over 0.5 g for	g，超過 0.5 g 持續
+Recordings as QR	錄製（QR 碼）
+The saved list, for a phone camera	已儲存清單，供手機掃描
+Point the phone camera at the code:	請用手機相機對準 QR 碼：
+it reads as plain text, no app needed.	它會以純文字形式讀出，無需安裝應用程式。
+The CSV files stay in the car.	CSV 檔案保留在車內。
+Sequence not started:	序列未啟動：
+Sequence starting...	序列啟動中…
+Sequence: the body controller refused the diagnostic session	序列：車身控制器拒絕了診斷工作階段
+Sequence on	序列已開啟
+Sequence stopped:	序列已停止：
+Sequence done (	序列完成（
+s at most)	秒，至多）
+Sequence stopped: refused (	序列已停止：被拒絕（
+Sequence stopped	序列已停止
+Sequence done	序列完成
+Stealth not started:	隱形模式未啟動：
+Stealth starting...	隱形模式啟動中…
+Stealth: the headlights refused the diagnostic session	隱形模式：頭燈拒絕了診斷工作階段
+Stealth: no channel reading from the headlight	隱形模式：無法讀取頭燈通道
+Stealth stopped: refused (	隱形模式已停止：被拒絕（
+Stealth on: headlights dark	隱形模式已開啟：頭燈熄滅
+Stealth stopped:	隱形模式已停止：
+Stealth done (	隱形模式完成（
+Stealth stopped	隱形模式已停止
+no headlight unit answered (Stealth needs LED headlights with their own unit)	頭燈控制單元無回應（隱形模式需要獨立控制單元的 LED 頭燈）
+FLM02 headlights give a channel back after 2 s and take one channel a request, so they cannot be held dark	FLM02 頭燈在 2 秒後會釋放通道，且每次請求只接受一個通道，因此無法保持熄滅
+no lamp control found yet	尚未找到燈光控制
+a sequence needs the body controller's light functions; this car has	序列需要車身控制器的燈光功能；本車
+(the Strobe tab's light show works there)	（「頻閃」頁的燈光秀在本車可用）
+Stopped by Stop all	已被「全部停止」中止
+Sequencer	序列控制
+Stealth	隱形模式
+is running	正在執行
+Cornering left	左轉彎輔助燈
+Cornering right	右轉彎輔助燈
+Front fog	前霧燈
+Indicator left	左方向燈
+Indicator right	右方向燈
+Parking left	左停車燈
+Parking right	右停車燈
+Reverse	倒車燈
+Rear fog	後霧燈
+Welcome	迎賓
+Rear only	僅後部
+Wave	波浪
+Hazard style	警示燈樣式
+Sequence:	序列：
+ms a beat	ms／拍
+Playing on the car	在車上播放
+Preview	預覽
+Parked only, 30 s at most a press.	僅限駐車，每次最長 30 秒。
+Stealth on	隱形模式開啟
+Stealth preview	隱形模式預覽
+Stealth: headlights dark while parked	隱形模式：駐車時頭燈熄滅
+Not possible on this car	此車無法使用
+Possible on this car	此車可以使用
+Headlight units:	頭燈控制單元：
+What goes dark	哪些會熄滅
+The front headlights: low beam, daytime lights and side lights inside them.	前頭燈：其中的近光燈、日行燈和示寬燈。
+What stays on	哪些保持點亮
+Tail lights: the body controller's functions can only switch a lamp on, not off.	尾燈：車身控制器的功能只能點亮燈，不能關閉燈。
+When it ends	何時結束
+Stop, after	停止，時間：
+min, or at once when the car moves or is locked and left.	分鐘後，或在車輛移動、上鎖離開時立即停止。
+Afterwards	結束後
+The channels are written back as they were and the headlights are the car's again.	通道會恢復原狀，頭燈交還給車輛。
+Only for use on private property, parked. Driving without headlights is illegal and dangerous.	僅限駐車時在私人場地使用。不開頭燈行駛既違法又危險。
+Start	開始
+The car standing still (sequence)	車輛靜止（序列）
+Stealth switched on in the settings	已在設定中開啟隱形模式
+The car standing still (Stealth)	車輛靜止（隱形模式）
+Mark before	標記前
+Save window	儲存視窗
+Next window	下一個視窗
+Label it	加上標籤
+Saving...	正在儲存…
+(open a door, switch the A/C, press a button): what it changed shows here.	（開門、開關空調、按一個按鍵）：變化的訊號會顯示在這裡。
+value moved	個數值變化
+values moved	個數值變化
+values on	個數值，來自
+interfaces	個介面
+noisy hidden	已隱藏雜訊
+Before and now	之前與現在
+Changed since the app started	應用程式啟動後發生變化
+Nothing has changed yet. Do it now: open a door, press a button.	尚無變化。現在就做：開一扇門、按一個按鍵。
+Waiting for the car to send something.	等待車輛傳送資料。
+Previous / Next picks a row, Label it names it as "	用「上一個／下一個」選行，「加上標籤」將其命名為"
+(Settings > Signal Hunter: label).	（設定 > 訊號獵手：標籤）。
+Moving right now	此刻正在變化
+All quiet. Do something in the car.	一切平靜。請在車上做點什麼。
+Busiest, last 30 s	最活躍，最近 30 秒
+Changes a second	每秒變化次數
+noise counted too	雜訊也計入
+Found so far (	目前已發現（
+Your labels	你的標籤
+Nothing labelled yet.	尚未加上標籤。
+On What changed, pick the row that moved when you did	在「變化」頁，選出你操作時變化的那一行，
+something, choose its label in Settings (Signal Hunter: label),	在設定中選擇它的標籤（訊號獵手：標籤），
+press Label it. It is kept here and written to the app's	再按「加上標籤」。它會儲存在這裡，並寫入應用程式
+log, so Settings > QR log carries your list too.	記錄，因此 設定 > QR 記錄 也會帶上你的清單。
+Saved windows (	已儲存的視窗（
+None yet.	暫無。
+Press Save window right after	請在事件發生後立即按「儲存視窗」
+something happens: it keeps	它會保留
+s before and	秒之前和
+s after	秒之後
+(Settings: window length).	（設定：視窗長度）。
+changes	次變化
+s more	秒
+Window from	視窗起始於
+Playback	重播
+This window could not be read.	無法讀取此視窗。
+A saved window plays here, change by change.	已儲存的視窗會在這裡逐次變化地重播。
+Previous / Next: one change. Play: at	「上一個／下一個」：一次變化。「播放」：速度
+x (Settings > Signal Hunter: play speed). White line: where the playback is; red: the moment you saved.	倍（設定 > 訊號獵手：播放速度）。白線：目前重播位置；紅線：你儲存的時刻。
+How the Signal Hunter tab works	訊號獵手頁的工作方式
+It listens to what the car already sends the head unit.	它監聽車輛本來就會發給車機的資料。
+status fields the apps here read, on	個應用程式讀取的狀態欄位，來自
+interfaces, split into single values. Not raw CAN: the head unit never shows apps that.	個介面，已拆成單個數值。這不是原始 CAN：車機不會向應用程式開放原始 CAN。
+Mark before, do one thing, read what changed.	先「標記前」，做一件事，再看變化。
+Open a door, switch the A/C, press a button: What changed lists every value that moved since, before and now.	開門、開關空調、按一個按鍵：「變化」頁會列出此後變化的每個數值，包括之前和現在的值。
+Noise is learned and hidden.	雜訊會被學習並隱藏。
+Values that change 3 times in the first 10 quiet seconds, and counters, checksums and clocks by name, are left out (Settings > Signal Hunter: show noisy values).	前 10 秒靜止期內變化 3 次的數值，以及按名稱識別的計數器、檢查碼與時鐘，會被排除（設定 > 訊號獵手：顯示雜訊數值）。
+Label what you found, save a window to replay it.	給發現的訊號加標籤，儲存視窗以便重播。
+Label it keeps a name for a value (and writes it to the log for the QR log). Save window keeps the moment,	「加上標籤」為數值保留名稱（並寫入記錄，供 QR 記錄使用）。「儲存視窗」保留這一刻及前後各
+s after, to step through on Playback.	秒之後，可在「重播」頁逐步檢視。
+It only reads. Nothing is sent to the car, no control unit is asked anything, nothing is set.	只讀取。不向車輛傳送任何內容，不向任何控制單元發出請求，也不設定任何內容。
+Hunter	獵手
+Signal Hunter	訊號獵手
+6 numbers	6 個數字
+HUD on	HUD 開啟
+shift timing: not saved	換檔用時：未儲存
+How long each gear change takes	每次換檔用時多久
+Took	用時
+Lowest g	最低 G 值
+Nm or 0.08 g). Times from the car's signals: a guide.	Nm 或 0.08 g）。用時取自車輛訊號，僅供參考。
+Clear	清除
+How hard the car pulls in each gear	各檔位的加速勁頭
+Pull through the gears under load: one line per gear appears	帶負荷逐檔加速：每個檔位會出現一條線
+Higher line: the car pushes you harder. A gear's line ends where the gearbox shifted up.	線越高：推背感越強。檔位的線在變速箱升檔處結束。
+Strongest pull	最強加速
+Most g	最大 G 值
+rpm/kmh: the gear's ratio as the car	rpm/kmh：車輛實際表現出的檔位速比
+Mode not sent	未傳送模式
+held	保持檔位
+How fast it kicks down when you floor it	深踩油門時降檔有多快
+No kickdown seen yet.	尚未偵測到強制降檔。
+Floor it from part throttle above 15 km/h:	在 15 km/h 以上、部分油門時深踩到底：
+the time from the kick to the lower gear shows here,	從踩下到降檔完成的時間會顯示在這裡，
+per driving mode, and when the gearbox kept the gear.	按駕駛模式區分，以及變速箱保持原檔位的情況。
+drops a gear in	降一個檔用時
+ms on average,	ms（平均），
+ms from the kick to the lower gear.	ms：從踩下到降檔完成。
+Every kickdown so far kept its gear.	到目前為止，每次深踩後變速箱都保持原檔位（未降檔）。
+kickdowns,	次強制降檔，
+held the gear	保持原檔位
+Timed from the jump in engine torque: an estimate	以引擎扭力躍升時刻計時：估算值
+x held	次保持原檔位
+revs start rising	轉速開始上升
+in gear	在該檔
+Last kickdowns (	最近強制降檔（
+Gears	檔位
+Revs up	轉速上升
+New gear	新檔位
+Revs up: kick (torque jump) to the revs rising. New gear: kick to the lower gear engaged.	轉速上升：從踩下（扭力躍升）到轉速上升。新檔位：從踩下到降檔接合。
+under 40 °C	低於 40 °C
+40 to 70 °C	40 至 70 °C
+70 to 90 °C	70 至 90 °C
+over 90 °C	高於 90 °C
+Upshift time against the gearbox oil temperature	升檔用時與變速箱油溫
+No shift with a gearbox oil temperature yet	尚無帶變速箱油溫的換檔資料
+Each dot is an upshift under load; the line in each band is its average. Colder oil: thicker, slower shifts.	每個點是一次帶負荷升檔；每個區間內的線是平均值。油溫越低：油越稠，換檔越慢。
+Per temperature band	按溫度區間
+gearbox oil now	目前變速箱油溫
+upshifts take	升檔用時比熱機時多
+% longer than warm.	%。
+Needs shifts in more than one band to compare.	需要有多個溫度區間的換檔資料才能對比。
+The car has not sent a gearbox oil temperature.	車輛尚未傳送變速箱油溫。
+Shift times	換檔用時
+Pull	加速力
+Kickdown	強制降檔
+Cold vs hot	冷熱對比
+Best stops	最佳煞車
+Latest runs	最近測試
+Results as QR	結果（QR 碼）
+For a phone camera, as plain text	供手機掃描，純文字
+Several pages: one photo each.	多頁：每頁拍一張。
+check the settings	請檢查設定
+the tank is full	油箱已滿
+too much ethanol in the tank: pump fuel only gets	油箱乙醇過多：加油站燃油只能達到
+not enough room: E85 only gets	空間不足：E85 只能達到
+Fuel mix	燃油混合比
+The tank now	目前油箱
+from the car, of	來自車輛，共
+set by hand (the car sent none), of	手動設定（車輛未提供），共
+the mix you last filled	你上次加入的混合比
+Ethanol in it now	目前乙醇含量
+% ethanol, pump fuel:	% 乙醇，加油站燃油：
+l (Settings)	l（設定）
+E85 is often 70 - 85 % (less in winter): check the station's label.	E85 通常為 70 - 85 %（冬季更低）：請檢視加油站標籤。
+To fill up	要加滿
+% ethanol	% 乙醇
+Filled in	已加入
+(not valid)	（無效）
+Dyno runs	馬力機測試
+power in	功率單位
+torque in	扭力單位
+while starting	啟動時
+in its background work	在背景任務中
+drawing its first screen	繪製首個介面時
+soon after starting	啟動後不久
+The app	應用程式
+Went back	已返回
+Reset to defaults	恢復預設設定
+Safe mode reset	安全模式重置
+Try normal start again	再次嘗試正常啟動
+Starting normally ...	正在正常啟動…
+Press again: reset all settings	再按一次：重置全部設定
+Reset settings to defaults	將設定恢復為預設值
+Press again within 5 s to reset. Your settings now are kept in Settings history.	5 秒內再按一次即可重置。你目前的設定會儲存在設定歷史中。
+Settings reset to defaults (	設定已恢復預設（
+changed; the old ones are in Settings history). Now Try normal start again.	項已更改；原設定儲存在設定歷史中）。現在請再次嘗試正常啟動。
+Log as QR	記錄（QR 碼）
+Safe mode	安全模式
+failed to start	啟動失敗
+times in a row, so it started with the basics only.	次，因此只以基礎功能啟動。
+not known	未知
+WHERE IT FAILED	失敗位置
+A SETTING IT NAMES	提到的設定項
+none was caught (it stopped or hung)	未擷取到任何設定（已停止或卡住）
+Nothing runs in the background now, and your saved settings are untouched until you choose.	目前沒有背景任務執行；在你選擇之前，已儲存的設定不會被改動。
+Only my changes	僅我的更改
+Press again to go back	再按一次即可還原
+Go back to before this	還原到此更改之前
+The last	最近
+changes, newest first. Going back is kept here too, so it can be undone.	項更改，最新在前。還原操作也記錄在這裡，因此可以撤銷。
+No changes yet. Every change to a setting is kept here, with what it was before.	暫無更改。每次設定更改都會連同原值記錄在這裡。
+Back to how it was before that change (	還原到該更改之前的狀態（
+This is at the top now, so it can be undone.	此記錄現在位於最上方，因此可以撤銷。
+Nothing to change: the settings are already like that.	無需更改：設定本來就是這樣。
+Stop all	全部停止
+press to resume	按下恢復
+Press again to stop every app	再按一次即可停止所有應用程式
+Stops every app's work on the car	停止所有應用程式對車輛的操作
+changes kept	項更改已保留
+Settings history	設定歷史
+Safe mode: Try normal start again	安全模式：再次嘗試正常啟動
+app start (until it can draw)	應用程式啟動（直到能繪製介面）
+more lines not shown)	行未顯示）
+Next	下一個
+You	你
+Mark	標記
+setting	設定項
+new,	新增，
+gone	已消失
+now,	現在，
+(the first	（前
+above	以上
+Button	按鈕
+Cold starts	冷啟動

@@ -2896,3 +2896,941 @@ Footwell lights white with a door open (the car's own entry light)	开门时脚�
 Footwell lights always the car's (keeps the white reading light)	脚部空间灯始终交由车辆控制（保留白色阅读灯）
 Stops corrected to a flat road	制动距离按平地校正
 Times corrected to a flat road	成绩按平地校正
+Cluster Info	仪表信息
+Cluster Layouts	仪表布局
+Cluster Centre	仪表中央
+Show the panel	显示面板
+Where the Waze map is	Waze 地图所在位置
+Always on the HUD	始终显示在 HUD 上
+Panel position	面板位置
+Bottom of the map	地图底部
+Top of the map	地图顶部
+Panel: first item	面板：第一项
+Panel: second item	面板：第二项
+Panel: third item	面板：第三项
+Battery power (kW, from eDrive Live)	电池功率（kW，来自 eDrive Live）
+Battery charge (%)	电池电量（%）
+Boost pressure (car signal)	增压压力（车辆信号）
+Engine speed (rpm)	发动机转速（rpm）
+Bar after the kW	kW 后面的条形
+On the cluster only	仅显示在仪表上
+On the cluster and HUD	同时显示在仪表和 HUD 上
+Thin kW bar along the bottom	底部细 kW 条
+Turn signal arrows on the HUD	HUD 上的转向灯箭头
+HUD panel and arrows: brightness	HUD 面板和箭头：亮度
+HUD panel and arrows: dimmer at night	HUD 面板和箭头：夜间调暗
+Show on the cluster	在仪表上显示
+Show in the cluster	在仪表中显示
+Show in the cluster centre	在仪表中央显示
+Arm 0-60 timer	准备 0-60 计时
+Vehicle	车辆
+Auto (found from the car)	自动（从车辆读取）
+Plug-in hybrid (charge, electric range, battery power)	插电混动（电量、纯电续航、电池功率）
+Petrol or diesel (boost, timing, torque, fuel rail)	汽油或柴油（增压、点火正时、扭矩、油轨）
+Battery power (kW)	电池功率（kW）
+Fast: between eDrive Live's readings from the car's speed and acceleration	快速：在 eDrive Live 两次读数之间，按车速和加速度推算
+eDrive Live's readings only	仅使用 eDrive Live 的读数
+Page: Temperatures	页面：温度
+Page: Fuel and boost	页面：燃油和增压
+Page: Warm-up	页面：暖机
+Page: Turbo cool-down	页面：涡轮冷却
+Page: eDrive	页面：eDrive
+Page: Engine on / off	页面：发动机启停
+Page: Steering and yaw	页面：转向和横摆
+Page: 0-60 and quarter mile	页面：0-60 和四分之一英里
+Page: Custom page 1	页面：自定义页 1
+Page: Custom page 2	页面：自定义页 2
+Change page by itself	自动翻页
+No (Next page in the app)	否（在应用内翻到下一页）
+Every 5 s	每 5 秒
+Every 10 s	每 10 秒
+Every 15 s	每 15 秒
+Every 30 s	每 30 秒
+Every minute	每分钟
+Look	外观
+Like the factory cluster (thin, no boxes)	仿原厂仪表（线条纤细，无方框）
+Modern (glass cards, bold, glowing)	现代风格（玻璃卡片、粗体、发光）
+Size in the centre	中央区域尺寸
+Between the stock readouts (smaller)	夹在原厂读数之间（较小）
+The whole middle (the stock speed and range cover its edges)	整个中央区域（原厂车速和续航会盖住边缘）
+Tiles on the built-in pages	内置页面上的卡片
+Number and bar	数字加条形
+Arc gauge	弧形表
+Number only	仅数字
+Number size	数字大小
+Shift light and gear at the top	顶部显示换挡灯和挡位
+Shift light: starts at	换挡灯：亮起转速
+Shift light: flashes at	换挡灯：闪烁转速
+Cool-down countdown on every page	每页显示冷却倒计时
+Oil warm at (°C)	机油暖机温度（°C）
+Rev limit while cold	冷机转速上限
+Rev limit when warm	热机转速上限
+Cool-down: hard driving above	冷却：高于此值视为激烈驾驶
+Speed and distance unit	速度和距离单位
+mph and miles	mph 和英里
+km/h and km	km/h 和公里
+Warn: oil above (°C)	警告：机油温度高于（°C）
+Warn: coolant above (°C)	警告：冷却液温度高于（°C）
+Warn: intake air above (°C)	警告：进气温度高于（°C）
+Warn: gearbox above (°C)	警告：变速箱油温高于（°C）
+Warn: battery above (°C)	警告：电池温度高于（°C）
+Warn: low pressure fuel below (bar)	警告：低压燃油压力低于（bar）
+Custom page 1: slots	自定义页 1：栏位
+Custom page 1: tiles	自定义页 1：卡片
+Custom page 1: slot 1	自定义页 1：栏位 1
+Custom page 1: slot 2	自定义页 1：栏位 2
+Custom page 1: slot 3	自定义页 1：栏位 3
+Custom page 1: slot 4	自定义页 1：栏位 4
+Custom page 1: slot 5	自定义页 1：栏位 5
+Custom page 1: slot 6	自定义页 1：栏位 6
+Custom page 2: slots	自定义页 2：栏位
+Custom page 2: tiles	自定义页 2：卡片
+Custom page 2: slot 1	自定义页 2：栏位 1
+Custom page 2: slot 2	自定义页 2：栏位 2
+Custom page 2: slot 3	自定义页 2：栏位 3
+Custom page 2: slot 4	自定义页 2：栏位 4
+Custom page 2: slot 5	自定义页 2：栏位 5
+Custom page 2: slot 6	自定义页 2：栏位 6
+Nothing	无
+Boost (actual)	增压压力（实际）
+Boost (target)	增压压力（目标）
+Lateral g	横向 G 值
+Longitudinal g	纵向 G 值
+Electric range	纯电续航
+Fuel range	燃油续航
+Time zone (the clock)	时区（时钟）
+Korea / Japan (UTC+9)	韩国／日本（UTC+9）
+US Eastern	美国东部
+US Central	美国中部
+US Mountain	美国山区
+Arizona (no DST)	亚利桑那（无夏令时）
+US Pacific	美国太平洋
+Alaska	阿拉斯加
+Hawaii	夏威夷
+Atlantic	大西洋时区
+UTC	UTC
+UK / Ireland / Portugal	英国／爱尔兰／葡萄牙
+Central Europe	中欧
+Eastern Europe	东欧
+Clock	时钟
+12-hour	12 小时制
+24-hour	24 小时制
+Electric range when full (until the car's own is found)	满电续航（读到原车数值前使用）
+Off (stock cluster)	关闭（原厂仪表）
+Analog sport	模拟运动
+Digital round	数字圆盘
+Modern wide	现代宽屏
+Digital dash	数字仪表
+Freedom	自由
+Retro	复古
+Track	赛道
+Pulse	脉冲
+Classic M	经典 M
+Colours	配色
+Follow the drive programme (S / M: sport)	跟随驾驶模式（S / M：运动）
+Efficient	高效
+Background	背景
+Pure black (hides the cluster's gear box)	纯黑（遮住仪表的挡位框）
+Tinted, as designed	按设计着色
+Cluster	仪表
+Standard (X5 and other G models)	标准（X5 及其他 G 系车型）
+M car: two more boxes in the middle, readings moved round them	M 车型：中间多两个框，读数绕开它们排布
+Bottom strip	底部条
+The car's own (ranges, drive mode and gear from the car; the dials centred above it)	原车样式（续航、驾驶模式和挡位来自车辆，表盘居中置于其上）
+The layout's (full screen)	布局自带（全屏）
+Draw around the gear box (Digital dash)	绕挡位框绘制（数字仪表）
+Off: background under the box	关：框下显示背景
+On: nothing under the box (shows the cluster's frame)	开：框下不绘制（露出仪表边框）
+Frame behind the gear box	挡位框后的边框
+Off: the box blends into the black background	关：框与黑色背景融为一体
+On: a grey frame round the box	开：框外加灰色边框
+Centre of the cluster	仪表中央
+Readings (gear, ranges, temperatures)	读数（挡位、续航、温度）
+Waze (Waze on cluster drawn over the layout, else the stock map)	Waze（仪表上有 Waze 时叠加在布局上，否则显示原厂地图）
+Stock (the stock centre content)	原厂（原厂中央内容）
+Red zone from	红区起点
+Needle sweep when it comes up	启动时指针扫动
+psi	psi
+bar	bar
+kPa	kPa
+lb-ft	lb-ft
+Nm	Nm
+kgm	kgm
+mph	mph
+km/h	km/h
+GT3	GT3
+M	M
+1	1
+2	2
+3	3
+4	4
+6	6
+FUEL	燃油
+FUEL RANGE	燃油续航
+BATTERY	电池
+INTAKE	进气
+DRIVE AS YOU LIKE	尽情驾驶
+DRIVE GENTLY	请轻柔驾驶
+TURBOS ARE COOL	涡轮已冷却
+STARTED:	启动于：
+Not set	未设置
+press: keep  ·  this trip, and trips that had no price, follow it; the others keep theirs	按下：保留 · 本次行程及未设价格的行程跟随此价格；其他行程保留各自价格
+Low after standing: charge it or have it tested	静置后偏低：请充电或检测
+A little low after standing	静置后略偏低
+Holds its charge well while parked	驻车期间保电良好
+Dips deep while starting: a weak battery or a cold one	启动时压降很深：电池老化或温度过低
+Dips quite far while starting	启动时压降较大
+Starts the engine without a deep dip	启动发动机时压降不大
+Not charging: have the alternator checked	未在充电：请检查发电机
+BMW lets the battery rest while cruising: normal	巡航时 BMW 会让电池休息：正常
+Charging voltage high: have it checked	充电电压偏高：请检查
+Engine off: resting voltage	发动机关闭：静置电压
+taken, waiting for the start	已记录，等待启动
+being read	正在读取
+Starting: watching the dip	启动中：监测压降
+Engine running: reading the charging voltage	发动机运行：读取充电电压
+This start is in the diary	本次启动已记入日志
+looking for the voltage	正在查找电压
+last start	上次启动
+this start	本次启动
+Resting (after standing)	静置（驻车后）
+Lowest seen while starting	启动时最低值
+No readings yet	暂无读数
+NOT ENOUGH STARTS YET	启动次数还不够
+A few starts with this page open give a first picture, ten a good one.	打开此页面启动几次可得到初步判断，十次则比较可靠。
+Resting, the last 5 starts:	静置电压，最近 5 次启动：
+V on average.	V（平均）。
+Lowest seen while starting:	启动时最低值：
+Resting voltage steady over the starts.	多次启动间静置电压稳定。
+Resting voltage	静置电压
+mV every 10 starts.	mV／每 10 次启动。
+HAVE IT TESTED	建议检测
+WATCH IT	请留意
+Before winter or a long trip, have the battery tested.	入冬前或长途出行前，请检测电池。
+Fine for now. Short trips and long standing drain it: a long drive or a charger helps.	目前正常。短途和长时间停放会耗电：长途行驶或接充电器可改善。
+Nothing to do. Cold weather lowers every number a little.	无需处理。天冷时各项数值都会略微下降。
+Charge the car reported at the last start:	上次启动时车辆上报的电量：
+The last starts (	最近几次启动（
+The first starts show up here	最初几次启动将显示在这里
+Resting, after standing	静置（驻车后）
+What it says	说明
+not BMW's own limits.	并非 BMW 官方限值。
+Care	养护
+months ago	个月前
+Tank now	当前油箱
+in the tank	油箱内
+octane	辛烷值
+(station and octane: Settings)	（加油站和辛烷值：见设置）
+Save refuel	保存加油记录
+Not a refuel	不是加油
+Press Next item again: it was not a refuel	再按一次“下一项”：这不是加油
+Reset service saves it. Next item twice: it was not a refuel.	“重置保养项目”保存此记录；连按两次“下一项”：这不是加油。
+No refuel waiting.	没有待确认的加油。
+After filling up while parked it shows here	停车加完油后，会在这里
+by itself; one tap saves it.	自动显示；点一下即可保存。
+refuels saved	次加油已保存
+, the last	，最近
+Consumption per tank	每箱油耗
+Two refuels are needed for the first number.	至少需要两次加油才能得出第一个数值。
+Each tank: litres put in against the km since the refuel before.	每箱油：本次加入的升数除以上次加油以来的行驶公里数。
+l/100 km less than	l/100 km 低于
+Litres put in against the km since the refuel before: right when you fill up the same way each time.	加入升数除以上次加油以来的公里数：每次加油方式一致时才准确。
+Parts and mods on the odometer	里程表上的零件和改装
+Nothing noted yet.	暂无记录。
+Pick the part or care in Settings > Noted in Garage, then Note it (twice) on this page.	在 设置 > 车库记录 中选择零件或养护项目，再在此页面点（两次）“记入”。
+Latest	最近
+km ago	km 前
+Part	零件
+Since	自
+Note a part or care	记录零件或养护
+Note it	记入
+Press Reset service again to note it	再按一次“重置保养项目”即可记入
+Reset service twice: note it	连按两次“重置保养项目”：记入
+km a day	km／天
+km around	km，约在
+km next	km（下次）
+waiting for the odometer	等待里程表数据
+Passed	已过
+Milestone	里程节点
+Since the one before	距上一个
+None yet: noted as the odometer passes them	暂无：里程表经过时自动记录
+Stopped by Stop all: nothing is sent to the car until it ends	已被“全部停止”中止：结束前不会向车辆发送任何内容
+your own item, not the car's. Mark it done on the Intervals page	你自己的项目，非车辆自带。请在“间隔”页标记完成
+Intervals	保养间隔
+Garage	车库
+How it works	使用说明
+Overview	总览
+Milestones	里程节点
+(own)	（自定义）
+Waiting for the odometer from the car	等待车辆发送里程表数据
+marked done at	标记完成于
+Your own interval (kept by this app, not BMW's)	你自己的间隔（由本应用保存，非 BMW 官方）
+no odometer	无里程表数据
+not marked	未标记
+Every	每
+Wear since	磨损自
+Last done at	上次完成于
+Press Confirm done to mark it done today.	点“确认完成”即可标记为今天完成。
+Mark done notes it done today, with the odometer. The car's own items are not touched.	“标记完成”会记下今天的日期和里程，不会改动车辆自带项目。
+Mark done	标记完成
+Confirm done	确认完成
+Tap the set that is on the car now, then tap it again to confirm.	点选当前装在车上的那一套，再点一次确认。
+Press again:	再按一次：
+wheels on the car today	今天装在车上的车轮
+wheels marked on at	车轮标记装上于
+No refuel waiting: it shows by itself after filling up while parked	没有待确认的加油：停车加完油后会自动显示
+Dropped: not a refuel	已放弃：不是加油
+noted at	记录于
+How your own pages work	自定义页面的使用方法
+Your own intervals, next to BMW's.	你的自定义间隔，与 BMW 的并列显示。
+Set them in Settings (engine oil every 7 000 km, brake fluid every 24 months; 0 is off). Once one is marked done it is also on the Service page, named "(own)".	在设置中设定（例如机油每 7 000 km、制动液每 24 个月；0 表示关闭）。标记完成后，它也会出现在保养页面，名称带“（自定义）”。
+Mark what was done.	标记已完成的项目。
+Tap the card, then Mark done and Confirm done.	点卡片，再点“标记完成”和“确认完成”。
+On Intervals: Next item picks it, Reset service twice marks it done (the car's items are not reset).	在“间隔”页：用“下一项”选中，连按两次“重置保养项目”即标记完成（不会重置车辆自带项目）。
+Saved with today's date and odometer.	保存今天的日期和里程。
+How hard the driving was.	驾驶的严苛程度。
+Every drive is counted in the background: short cold trips, stop and go, hot oil, hard braking, high load. Driving shows the extra wear: an estimate, not BMW data.	每次行驶都在后台统计：短途冷车、走走停停、机油过热、急刹车、高负载。“驾驶”页显示额外磨损：仅为估算，并非 BMW 数据。
+Wheels and the 12 V battery.	车轮和 12 V 电池。
+Mark the set that goes on, for km per set and the bolts reminder. With the Battery page open the 12 V voltage is read: resting, starting and charging.	标记装上的那一套，用于统计每套车轮的里程并提醒检查螺栓。打开电池页时会读取 12 V 电压：静置、启动和充电。
+The garage.	车库。
+A refuel is seen by itself (the tank level rising while parked) and saved with one tap. Parts and care from Settings, and every 10 000 km, keep their dates.	加油会被自动识别（驻车时油箱液位上升），点一下即可保存。设置中的零件和养护项目，以及每 10 000 km 的节点，都会保留日期。
+Read only: the odometer, tank, speed and engine signals the car sends anyway, and the 12 V voltage by UDS while the Battery page shows. Nothing is written to the car.	仅读取：车辆本来就会发送的里程表、油箱、车速和发动机信号，以及电池页显示时通过 UDS 读取的 12 V 电压。不会向车辆写入任何内容。
+Press again to mark	再按一次即可标记
+Press again to note:	再按一次即可记入：
+Nothing to mark here: this page only reads	此处无可标记项：本页仅用于读取
+Brake pads front	前制动片
+Brake pads rear	后制动片
+needs the odometer	需要里程表数据
+not marked yet	尚未标记
+Next:	下次：
+Mark what was done with Mark done	用“标记完成”记录已做的项目
+tap it, Mark done	点选它，再点“标记完成”
+pick it, Reset service	选中它，再点“重置保养项目”
+Every service marked (	每次保养已标记（
+Item	项目
+Nothing marked yet: Mark done	尚无标记：请点“标记完成”
+between services	保养之间
+Between services	两次保养之间
+give a chart here:	才会在此显示图表：
+Choose another item on Overview.	请在总览页选择其他项目。
+Next item chooses another item.	用“下一项”选择其他项目。
+so far	至今
+Green: done in time. Yellow: later than the interval. The last bar: since the last service.	绿色：按时完成。黄色：晚于间隔。最后一根柱：距上次保养至今。
+Extra wear since each service	每次保养后的额外磨损
+km recorded	km 已记录
+not enough driving yet	驾驶数据还不够
+Bar: extra wear, up to +	柱形：额外磨损，最高 +
+Tap one to see why.	点一项查看原因。
+Next item picks one.	用“下一项”选择。
+recording began	开始记录
+How it was driven	驾驶方式
+wears with time and km, not with how you drive:	磨损取决于时间和里程，而非驾驶方式：
+DRIVEN, RECORDED	已行驶，已记录
+Nothing unusual: this driving is easy on it.	无异常：这种驾驶方式对它很友好。
+White tick: what counts as normal. An estimate from common maintenance guidance, not BMW data.	白色刻度：正常水平。依据通用保养建议估算，并非 BMW 数据。
+Short trips	短途
+% of drives under	% 的行程短于
+Many short trips: the oil and plugs never get properly warm.	短途太多：机油和火花塞始终无法充分升温。
+Cold engine	冷机
+% of drives with oil under	% 的行程中机油温度低于
+Oil that stays cold gathers water and fuel and ages faster.	机油长期不热会积聚水分和燃油，老化更快。
+Stop and go	走走停停
+% of moving time under 20 km/h	% 的行驶时间车速低于 20 km/h
+Crawling traffic: many starts, stops and shifts for few km.	拥堵缓行：里程不多，却有大量起步、停车和换挡。
+Hot oil	机油过热
+min per 100 km above	分钟／100 km，高于
+Oil above	机油温度高于
+°C breaks down faster.	°C 时老化更快。
+Hard braking	急刹车
+hard stops per 100 km	次急刹／100 km
+Hard stops take more off the pads each time.	每次急刹都会多磨损制动片。
+High load	高负载
+% of moving time above 60 % power	% 的行驶时间功率高于 60 %
+Lots of high power heats and loads the oil and plugs.	大功率输出多会让机油和火花塞升温并增加负荷。
+Summer	夏季
+Winter	冬季
+All-season	四季
+On the car now	当前装在车上
+Mark the set that is on now: it starts counting from today's odometer.	请标记当前装着的那一套：从今天的里程开始计数。
+CHECK THE WHEEL BOLTS AND PRESSURES NOW	请立即检查车轮螺栓和胎压
+AFTER 50 TO 100 KM: CHECK THE WHEEL BOLTS	行驶 50 至 100 km 后：请检查车轮螺栓
+Tighten them to the torque in your owner's manual, and set the	请按用户手册规定的扭矩拧紧，并调整
+of 100 km since the swap	/ 100 km（换装以来）
+Bolts and pressures: nothing due	螺栓和胎压：暂无需检查
+After a swap, a reminder shows here	换装后，这里会显示提醒
+Next item picks the set, Done now twice marks it on the car today.	用“下一项”选择套组，连按两次“现在完成”，即标记为今天装上车。
+Kilometres and tread	里程和胎纹
+not measured	未测量
+Red line: change below it (summer 3 mm, winter 4 mm, usual advice; the legal minimum is lower). Depth: Settings.	红线：低于此线应更换（夏胎 3 mm、冬胎 4 mm，为常规建议；法定最小值更低）。花纹深度：见设置。
+Failing at this moment	此刻故障中
+the last test of it failed	最近一次检测未通过
+Failed this drive	本次行驶出现故障
+since the ignition was switched on	自点火开启以来
+failed, not yet confirmed	检测未通过，尚未确认
+Confirmed	已确认
+stored as a fault	已存储为故障
+Not tested since cleared	清除后未检测
+the unit has not checked it yet	控制单元尚未检测
+Failed since cleared	清除后曾失败
+at least once since the memory was cleared	自存储器清除以来至少一次
+Not tested this drive	本次行驶未检测
+not checked yet since the ignition was on	点火开启后尚未检测
+Warning lamp asked for	请求警示灯
+the unit asks for a warning light	控制单元请求点亮警示灯
+snapshot list	快照列表
+snapshot	快照
+extended data	扩展数据
+sheet closed before the end: open it again to read the rest	面板在读取完成前已关闭：请重新打开以读取剩余内容
+No scan yet: scan first, then open this again.	尚未扫描：请先扫描，再重新打开此页。
+Demo data: nothing was read from a car.	演示数据：未从车辆读取任何内容。
+engine identifiers	发动机标识符
+no engine unit in the scan	扫描结果中没有发动机控制单元
+keep this open, then Refresh.	请保持此页打开，然后点“刷新”。
+no scan yet	尚未扫描
+Other unit type:	其他控制单元类型：
+Fault Scanner: no scan yet	故障检测：尚未扫描
+faults in	个故障，来自
+Gone since the scan of	自以下扫描后已消失：
+Health report	健康报告
+Faults: no scan yet	故障：尚未扫描
+active, in	有效，涉及
+new and	新增，
+gone since	已消失，自
+not sent yet	尚未发送
+Engine: oil	发动机：机油
+Service: not sent yet	保养：尚未发送
+Health report as QR	健康报告（QR 码）
+Faults, battery, engine and service, for a phone camera	故障、电池、发动机和保养信息，供手机扫码
+A car report to share: open the	可分享的车辆报告：请先打开
+Fault Scanner page for a minute first,	故障检测页面停留一分钟，
+so the car has sent its values.	让车辆发送各项数值。
+Faults as QR	故障（QR 码）
+The last scan, for a phone camera	最近一次扫描结果，供手机扫码
+Developer report as QR	开发者报告（QR 码）
+Units, engine values and faults, for developers	控制单元、发动机数值和故障，供开发者使用
+Developer report	开发者报告
+A photo of every page, then	请拍下每一页，然后
+Bus	总线
+Plausibility	合理性
+nothing changed since	自此后无变化
+Tap a fault for its details	点按故障查看详情
+Fault details: what a unit kept	故障详情：控制单元保存的内容
+Busy with a scan: open it again when the scan is done	正在扫描：扫描完成后请重新打开
+Could not read it:	无法读取：
+No text for this code in the database	数据库中没有此故障码的说明文字
+Status, in words	状态（文字说明）
+Snapshot records	快照记录
+The unit does not give snapshots (	此控制单元不提供快照（
+No answer to the snapshot list	快照列表无响应
+No snapshot list	无快照列表
+No snapshot stored for this fault	此故障没有存储快照
+as a number, record by record	按数值逐条记录显示
+Extended data	扩展数据
+Not given (	未提供（
+bytes	字节
+Counters and mileage live here on	计数器和里程通常存放在这里，
+most units; which byte is which is	多数控制单元如此；每个字节的含义
+in BMW's tables, not in this app.	见 BMW 的数据表，而非本应用。
+How fast each unit answers us	各控制单元响应有多快
+No answers timed yet.	尚无响应计时数据。
+Each scan, fault detail or name lookup is timed:	每次扫描、查看故障详情或查询名称都会计时：
+scan once and come back here.	请先扫描一次，再回到这里。
+x wait	× 等待
+Bar: the average answer time. White tick: the slowest. "wait": the unit said it needs longer (NRC 78).	柱形：平均响应时间。白色刻度：最慢一次。“等待”：控制单元表示需要更长时间（NRC 78）。
+Our requests a second	本应用每秒请求数
+in the last minute	最近一分钟内
+What this shows	此页说明
+Only how this app's own requests are answered:	仅显示本应用自身请求得到的响应情况：
+from the moment one goes out until the unit	从请求发出到控制单元
+replies. The real load on the car's buses is	回复。车辆总线上的实际负载
+not visible to apps, so it is not shown here.	应用无法看到，所以此处不显示。
+Nothing here sends anything by itself.	此页不会自行发送任何内容。
+No faults to show	没有可显示的故障
+Speed against rpm	车速与转速
+Oil against coolant	机油与冷却液
+G against speed change	G 值与车速变化
+Signals on time	信号准时
+jumped	突变
+Jumped from	突变自
+Learning the gears:	正在学习挡位：
+of at least 2 so far	/ 至少 2 个
+gears learned; checked above 30 km/h	个挡位已学习；30 km/h 以上才检查
+rpm per km/h	每 km/h 转速
+On gear	在挡位上
+Shifting	换挡中
+rpm per km/h is on no gear for	每 km/h 转速不对应任何挡位，持续
+s: a slipping clutch or converter, or a wrong rpm or speed	秒：离合器或变矩器打滑，或转速或车速有误
+Waiting for oil and coolant	等待机油和冷却液数据
+C below the coolant after	°C，低于冷却液，时间为
+min with the coolant warm	分钟（冷却液已热）
+Warming up: compared after 10 min with the coolant at 80 C or more (	暖机中：10 分钟后且冷却液达 80 °C 以上时对比（
+so far)	已过）
+Waiting for forward g	等待前向 G 值
+Compared above 20 km/h	20 km/h 以上才对比
+Sent	车辆发送
+g, the speed change says	g，而车速变化显示
+g, three times in a row (a steep hill does this too)	g，连续三次（陡坡也会这样）
+g, from the speed	g（由车速推算）
+Waiting for the outside temperature	等待车外温度
+C, no sudden jumps	°C，无突变
+Checked while driving	行驶中检查
+quiet	静默
+s (usually every	秒（通常每
+rpm, speed and g arrive on time	转速、车速和 G 值按时到达
+forward g	前向 G 值
+No data yet	暂无数据
+ALL IN AGREEMENT	全部一致
+Two values disagree or one went quiet: look at the card for what and why.	两个数值不一致或某个信号停了：请查看卡片了解具体原因。
+Every pair of values that has to agree does.	所有应当一致的数值都一致。
+not checked yet.	尚未检查。
+found so far: History (Plausibility again)	目前已发现：历史（再次查看合理性）
+When a check disagreed: the last 30 minutes	检查不一致的时刻：最近 30 分钟
+Found (	已发现（
+newest first)	最新在前）
+How the Plausibility tab works	合理性页的工作方式
+It compares values that have to agree.	它对比应当一致的数值。
+Speed and rpm must sit on one of your gears; oil and coolant must stay close once warm; the forward g the car sends must match how fast the speed changes; the outside temperature cannot jump.	车速和转速必须对应你的某个挡位；暖机后机油和冷却液温度应接近；车辆发送的前向 G 值必须与车速变化相符；车外温度不能突变。
+It watches each signal's rhythm.	它监视每个信号的节奏。
+rpm, speed and g arrive many times a second while driving. One that goes quiet for five times its usual gap is LATE.	行驶时转速、车速和 G 值每秒会到达多次。某个信号的静默时间达到平常间隔的五倍，就标记为 LATE（迟到）。
+It cannot say which one is wrong.	它无法判断哪个数值有误。
+ODD means two values disagree: one of the sensors, a wiring fault, a slipping clutch, a steep hill. Use it as a pointer for a closer look next to the faults, not as a verdict.	ODD 表示两个数值不一致：可能是传感器、线路故障、离合器打滑或陡坡。请把它当作需要进一步检查的线索，与故障列表对照，而不是结论。
+It learns your car first.	它会先学习你的车。
+The gears are learned from steady driving (kept between drives); oil and coolant are compared after 10 min with the coolant at 80 C; nothing while parked. It checks while the Fault Scanner is on screen.	挡位通过平稳行驶学习（跨行程保留）；机油和冷却液在冷却液达 80 °C 且过 10 分钟后对比；驻车时不检查。仅在故障检测显示在屏幕上时才检查。
+Read only: it uses what the car sends the head unit anyway and asks nothing of any control unit. Settings > Plausibility checks turns it off.	仅读取：只使用车辆本来就发给车机的数据，不向任何控制单元发出请求。可在 设置 > 合理性检查 中关闭。
+Time per 10 km	每 10 km 用时
+Hardest braking	最强制动
+Hard brakes per 100 km	每 100 km 急刹次数
+Most power	最大功率
+Peak g, any way	峰值 G 值（任意方向）
+Hottest oil	最高机油温度
+Hottest coolant	最高冷却液温度
+Oil warm-up from cold	冷机机油暖机
+List	列表
+Compare	对比
+Before / After	前／后
+The speed line appears after the first minute	车速线在第一分钟后出现
+Recorded before Warm-Up 1.12: temperatures only	记录于 Warm-Up 1.12 之前：仅有温度
+Recorded from the next engine start	从下次发动机启动起记录
+Each drive shows up here with its numbers, its speed over time and its temperatures.	每次行程都会显示在这里，含各项数值、车速随时间变化和温度。
+odometer; short drives: speed added up	里程表；短行程：按车速累计
+% of it moving	其中行驶占 %
+while moving	行驶中
+stronger than 0.5 g	强于 0.5 g
+HARD BRAKES	急刹
+Speed over the drive	行程车速
+Most g, and temperatures	最大 G 值和温度
+GEARBOX OIL	变速箱油
+Oil warm after	机油暖机用时
+min (a cold start)	分钟（冷启动）
+lowest and highest of this drive	本次行程的最低值和最高值
+drives	次行程
+CSV: drives.csv in the app's data folder	CSV：应用数据文件夹中的 drives.csv
+A CSV of each drive: Settings	每次行程的 CSV：见设置
+Previous / Next choose a drive	用“上一个／下一个”选择行程
+Hard brakes	急刹
+Needs two drives: after the next one they are compared here side by side.	需要两次行程：下次行程后会在此并排对比。
+Choose a drive with Previous / Next.	用“上一个／下一个”选择行程。
+after the next one they are compared here side by side.	下次行程后会在此并排对比。
+there is none before this one. Choose a newer one with Previous / Next.	此行程之前没有记录。请用“上一个／下一个”选择更新的行程。
+against	对比
+the average of the	平均值：前
+before it	（此行程之前）
+the one before (	前一次行程（
+all drives	全部行程
+drives of a similar length	长度相近的行程
+drives of a similar average speed	平均车速相近的行程
+Press Mark a change again to mark it now	再按一次“标记改动”即可立即标记
+Nothing marked yet	尚无标记
+After a service, a new part, new tyres or a changed setting, press Mark a change twice.	保养、换新件、换新胎或更改设置后，请连按两次“标记改动”。
+Pick what it was in Settings > Change to mark. Then drive: this view shows what changed.	在 设置 > 要标记的改动 中选择改动内容。然后正常行驶：此视图会显示变化。
+Each value gets a bar: right of 0 more than before, left less. Green is better, red is worse,	每项数值对应一根柱：在 0 右侧表示比之前多，左侧表示少。绿色表示更好，红色表示更差，
+grey is within the normal variation of your drives. Speed, time and power only show as changed:	灰色表示在你行驶的正常波动范围内。车速、时间和功率只显示“有变化”：
+they follow the traffic and the right foot more than the part that changed.	它们更多取决于路况和你的右脚，而不是更换的零件。
+marked	已标记
+Previous / Next	上一个／下一个
+before this mark to compare with.	此标记之前，没有可供对比的内容。
+after this mark yet: drive a few times and the change shows here.	此标记之后还没有记录：行驶几次后，变化会显示在这里。
+Nothing better or worse beyond the normal variation. Changed:	没有超出正常波动的变好或变差。有变化：
+(traffic and driving, see below).	（受路况和驾驶影响，见下文）。
+Nothing changed beyond the normal variation of your drives.	没有超出你行驶正常波动范围的变化。
+CHANGE, % OF BEFORE (GREY: NORMAL VARIATION)	变化，占之前的 %（灰色：正常波动）
+WHAT	项目
+BEFORE	之前
+AFTER	之后
+before,	之前，
+after (	之后（
+few, clearer with more	数量少，越多越清晰
+not recorded on both sides	两侧未都有记录
+within normal variation	在正常波动范围内
+better	更好
+worse	更差
+changed	有变化
+Drives	行程
+ready in ~	预计就绪还需 ~
+oil warm	机油已热
+not sent by this car yet	此车尚未发送
+too hot: drive gently	过热：请轻柔驾驶
+hot: keep an eye on it	偏热：请留意
+warm, ready	已热，就绪
+low charge: a long drive charges it	电量低：长途行驶可充电
+charge is a little low	电量略低
+fill up soon	请尽快加油
+under 150 km left	剩余不足 150 km
+l in the tank	l 油箱存油
+low:	偏低：
+a little low:	略低：
+at target, lowest:	达到目标，最低：
+The car has not sent any temperature yet.	车辆尚未发送任何温度数据。
+TOO HOT	过热
+NOT YET	尚未就绪
+too hot. Drive gently until it comes down.	过热。请轻柔驾驶，直到温度降下来。
+still cold. Keep it gentle: no full throttle, no high revs.	仍是冷机。请轻柔驾驶：不要全油门，不要高转速。
+Everything the car sends is warm. It is ready for harder driving.	车辆发送的所有温度都已正常。可以进行较激烈的驾驶。
+s of gentle driving before switching off	秒轻柔驾驶后再熄火
+s: cooled, ok to switch off	秒：已冷却，可以熄火
+a cold day, warming takes longer	天气寒冷，暖机时间更长
+a hot day, watch the temperatures	天气炎热，请留意温度
+of target	占目标
+ready at	就绪于
+HARD STOP	急刹
+FULL POWER	全功率
+SPORT STRETCH	运动路段
+SAVED BY HAND	手动保存
+You braked harder than the hard stop setting for 0.2 s,	制动力度超过急刹设定值，持续 0.2 秒，
+The engine gave 85 % of the most power it has shown, for a second.	发动机输出了已记录最大功率的 85 %，持续一秒。
+Sport mode was on: the whole stretch, from 60 s before it.	开启了运动模式：整段路程，从其前 60 秒起。
+You pressed Save last 60 s.	你按了“保存最近 60 秒”。
+hard stop saves here (	急刹在此保存（
+braking  /  accelerating	制动 / 加速
+The last 60 seconds, kept in memory	最近 60 秒，保存在内存中
+Recording is off	录制已关闭
+Off until you switch it on in Settings. Then nothing is written to a file until one of the things on the right happens.	在设置中开启前保持关闭。开启后，只有右侧列出的情况发生时才会写入文件。
+Nothing is written to a file until one of the things on the right happens.	只有右侧列出的情况发生时才会写入文件。
+A recording is saved when	出现以下情况时保存录制
+You brake hard	你急刹车
+harder than	强于
+g for 0.2 s,	g，持续 0.2 秒，
+Full power	全功率
+learns your car's power first	先学习你车的功率
+kW, for a second	kW，持续一秒
+Sport mode	运动模式
+the whole stretch, while Sport is on	整段路程，运动模式开启期间
+Sport is on now	当前为运动模式
+not in Sport now	当前不是运动模式
+You press the button	你按下按钮
+Save last 60 s: any time, for anything	保存最近 60 秒：随时可用，不限场景
+Saved recordings (	已保存的录制（
+Nothing saved yet.	暂无保存。
+Recording is off until you switch it on:	开启前录制保持关闭：
+Settings > Save the last minute.	设置 > 保存最近一分钟。
+Until then nothing is read or saved.	在此之前不会读取或保存任何内容。
+Just drive: when you brake hard,	正常驾驶即可：急刹时，
+drive in Sport (or at full power,	在运动模式下行驶（或全功率时，
+when that is on) or press Save last 60 s,	如已开启该功能）或按“保存最近 60 秒”，
+the recording shows up here.	录制就会显示在这里。
+Next recording (menu) picks another. Replay plays it back.	“下一条录制”（菜单）可切换。“回放”可播放。
+Replay tab: the chosen one in slow motion	回放页：慢动作播放所选录制
+The chosen recording	所选录制
+HARDEST BRAKING	最强制动
+Could not read the file:	无法读取文件：
+Reading the file	正在读取文件
+0 s: when Sport was chosen	0 秒：选择运动模式的时刻
+Calm stretches kept once a second, the busy moments in full (	平稳段每秒保留一条，激烈时刻完整保留（
+rows)	行）
+0 s: the moment it was saved for. Left of it: the 60 s before	0 秒：触发保存的时刻。其左侧：之前 60 秒
+Replay:	回放：
+Replay	回放
+At this moment	此刻
+Nothing to replay yet.	暂无可回放内容。
+Saved recordings play here: slowed down to 0.25x,	已保存的录制可在此回放：慢放至 0.25 倍，
+at real speed or four times faster.	或原速，或四倍速。
+PLAYING	播放中
+Pause	暂停
+To start	回到开头
+0 s: when Sport was chosen. The white line is where the replay is.	0 秒：选择运动模式的时刻。白线为当前回放位置。
+0 s: the moment it was saved for (red). The white line is where the replay is.	0 秒：触发保存的时刻（红色）。白线为当前回放位置。
+How the recordings work	录制的工作方式
++15 s after	之后再加 15 秒
+It is off until you switch it on.	开启前保持关闭。
+Settings > Save the last minute. Then it records all the time: speed, rpm, g, torque and temperatures, ten times a second. Only the last minute is kept, in memory.	在 设置 > 保存最近一分钟 中开启。开启后会持续记录：车速、转速、G 值、扭矩和温度，每秒十次。内存中只保留最近一分钟。
+It saves only when it matters.	仅在关键时刻才保存。
+A hard stop, a Sport stretch, full power (each on or off in Settings; full power starts off) or the Save last 60 s button.	急刹、运动路段、全功率（均可在设置中开关；全功率默认关闭）或“保存最近 60 秒”按钮。
+You look at it here or on your phone.	可在这里或手机上查看。
+Recordings shows each one as charts, Replay plays it back in slow motion. Settings > Recordings as QR gives the list to a phone camera.	“录制”页以图表显示每条录制，“回放”页可慢动作播放。设置 > 录制（QR 码）可把列表交给手机扫码。
+It only reads what the car sends anyway. Nothing is asked of or written to any control unit. Kept:	只读取车辆本来就会发送的数据，不向任何控制单元发出请求或写入。保留数量：
+recordings, the oldest go first.	条录制，最旧的先删除。
+Last minute	最近一分钟
+Recordings	录制
+Save last 60 s	保存最近 60 秒
+Next recording	下一条录制
+Recordings:	录制：
+demo data	演示数据
+The files: the app's data folder, recordings/	文件位置：应用数据文件夹中的 recordings/
+Back to G-force	返回 G 值仪表
+Accelerating:	加速：
+Braking:	制动：
+This session (	本次（
+Accelerating	加速
+g, braking	g，制动
+g, left	g，向左
+g, right	g，向右
+g, over 0.5 g for	g，超过 0.5 g 持续
+Recordings as QR	录制（QR 码）
+The saved list, for a phone camera	已保存列表，供手机扫码
+Point the phone camera at the code:	请用手机相机对准二维码：
+it reads as plain text, no app needed.	它会以纯文本形式读出，无需安装应用。
+The CSV files stay in the car.	CSV 文件保留在车内。
+Sequence not started:	序列未启动：
+Sequence starting...	序列启动中…
+Sequence: the body controller refused the diagnostic session	序列：车身控制器拒绝了诊断会话
+Sequence on	序列已开启
+Sequence stopped:	序列已停止：
+Sequence done (	序列完成（
+s at most)	秒，至多）
+Sequence stopped: refused (	序列已停止：被拒绝（
+Sequence stopped	序列已停止
+Sequence done	序列完成
+Stealth not started:	隐形模式未启动：
+Stealth starting...	隐形模式启动中…
+Stealth: the headlights refused the diagnostic session	隐形模式：大灯拒绝了诊断会话
+Stealth: no channel reading from the headlight	隐形模式：无法读取大灯通道
+Stealth stopped: refused (	隐形模式已停止：被拒绝（
+Stealth on: headlights dark	隐形模式已开启：大灯熄灭
+Stealth stopped:	隐形模式已停止：
+Stealth done (	隐形模式完成（
+Stealth stopped	隐形模式已停止
+no headlight unit answered (Stealth needs LED headlights with their own unit)	大灯控制单元无响应（隐形模式需要自带控制单元的 LED 大灯）
+FLM02 headlights give a channel back after 2 s and take one channel a request, so they cannot be held dark	FLM02 大灯在 2 秒后会释放通道，且每次请求只接受一个通道，因此无法保持熄灭
+no lamp control found yet	尚未找到灯光控制
+a sequence needs the body controller's light functions; this car has	序列需要车身控制器的灯光功能；本车
+(the Strobe tab's light show works there)	（“频闪”页的灯光秀在本车可用）
+Stopped by Stop all	已被“全部停止”中止
+Sequencer	序列控制
+Stealth	隐形模式
+is running	正在运行
+Cornering left	左转弯辅助灯
+Cornering right	右转弯辅助灯
+Front fog	前雾灯
+Indicator left	左转向灯
+Indicator right	右转向灯
+Parking left	左驻车灯
+Parking right	右驻车灯
+Reverse	倒车灯
+Rear fog	后雾灯
+Welcome	迎宾
+Rear only	仅后部
+Wave	波浪
+Hazard style	双闪样式
+Sequence:	序列：
+ms a beat	ms／拍
+Playing on the car	在车上播放
+Preview	预览
+Parked only, 30 s at most a press.	仅限驻车，每次最长 30 秒。
+Stealth on	隐形模式开启
+Stealth preview	隐形模式预览
+Stealth: headlights dark while parked	隐形模式：驻车时大灯熄灭
+Not possible on this car	此车无法使用
+Possible on this car	此车可以使用
+Headlight units:	大灯控制单元：
+What goes dark	哪些会熄灭
+The front headlights: low beam, daytime lights and side lights inside them.	前大灯：其中的近光灯、日间行车灯和示宽灯。
+What stays on	哪些保持点亮
+Tail lights: the body controller's functions can only switch a lamp on, not off.	尾灯：车身控制器的功能只能点亮灯，不能关闭灯。
+When it ends	何时结束
+Stop, after	停止，时间：
+min, or at once when the car moves or is locked and left.	分钟后，或在车辆移动、上锁离开时立即停止。
+Afterwards	结束后
+The channels are written back as they were and the headlights are the car's again.	通道会恢复原状，大灯交还给车辆。
+Only for use on private property, parked. Driving without headlights is illegal and dangerous.	仅限驻车时在私人场地使用。不开大灯行驶既违法又危险。
+Start	开始
+The car standing still (sequence)	车辆静止（序列）
+Stealth switched on in the settings	已在设置中开启隐形模式
+The car standing still (Stealth)	车辆静止（隐形模式）
+Mark before	标记前
+Save window	保存窗口
+Next window	下一个窗口
+Label it	添加标签
+Saving...	正在保存…
+(open a door, switch the A/C, press a button): what it changed shows here.	（开门、开关空调、按一个按键）：变化的信号会显示在这里。
+value moved	个数值变化
+values moved	个数值变化
+values on	个数值，来自
+interfaces	个接口
+noisy hidden	已隐藏噪声信号
+Before and now	之前与现在
+Changed since the app started	应用启动后发生变化
+Nothing has changed yet. Do it now: open a door, press a button.	尚无变化。现在就做：开一扇门、按一个按键。
+Waiting for the car to send something.	等待车辆发送数据。
+Previous / Next picks a row, Label it names it as "	用“上一个／下一个”选行，“添加标签”将其命名为"
+(Settings > Signal Hunter: label).	（设置 > 信号猎手：标签）。
+Moving right now	此刻正在变化
+All quiet. Do something in the car.	一切平静。请在车上做点什么。
+Busiest, last 30 s	最活跃，最近 30 秒
+Changes a second	每秒变化次数
+noise counted too	噪声信号也计入
+Found so far (	目前已发现（
+Your labels	你的标签
+Nothing labelled yet.	尚未添加标签。
+On What changed, pick the row that moved when you did	在“变化”页，选出你操作时变化的那一行，
+something, choose its label in Settings (Signal Hunter: label),	在设置中选择它的标签（信号猎手：标签），
+press Label it. It is kept here and written to the app's	再按“添加标签”。它会保存在这里，并写入应用
+log, so Settings > QR log carries your list too.	日志，因此 设置 > QR 日志 也会带上你的列表。
+Saved windows (	已保存的窗口（
+None yet.	暂无。
+Press Save window right after	请在事件发生后立即按“保存窗口”
+something happens: it keeps	它会保留
+s before and	秒之前和
+s after	秒之后
+(Settings: window length).	（设置：窗口长度）。
+changes	次变化
+s more	秒
+Window from	窗口起始于
+Playback	回放
+This window could not be read.	无法读取此窗口。
+A saved window plays here, change by change.	已保存的窗口会在这里逐次变化地回放。
+Previous / Next: one change. Play: at	“上一个／下一个”：一次变化。“播放”：速度
+x (Settings > Signal Hunter: play speed). White line: where the playback is; red: the moment you saved.	倍（设置 > 信号猎手：播放速度）。白线：当前回放位置；红线：你保存的时刻。
+How the Signal Hunter tab works	信号猎手页的工作方式
+It listens to what the car already sends the head unit.	它监听车辆本来就会发给车机的数据。
+status fields the apps here read, on	个应用读取的状态字段，来自
+interfaces, split into single values. Not raw CAN: the head unit never shows apps that.	个接口，已拆成单个数值。这不是原始 CAN：车机不会向应用开放原始 CAN。
+Mark before, do one thing, read what changed.	先“标记前”，做一件事，再看变化。
+Open a door, switch the A/C, press a button: What changed lists every value that moved since, before and now.	开门、开关空调、按一个按键：“变化”页会列出此后变化的每个数值，包括之前和现在的值。
+Noise is learned and hidden.	噪声会被学习并隐藏。
+Values that change 3 times in the first 10 quiet seconds, and counters, checksums and clocks by name, are left out (Settings > Signal Hunter: show noisy values).	前 10 秒静止期内变化 3 次的数值，以及按名称识别的计数器、校验和与时钟，会被排除（设置 > 信号猎手：显示噪声数值）。
+Label what you found, save a window to replay it.	给发现的信号加标签，保存窗口以便回放。
+Label it keeps a name for a value (and writes it to the log for the QR log). Save window keeps the moment,	“添加标签”为数值保留名称（并写入日志，供 QR 日志使用）。“保存窗口”保留这一刻及前后各
+s after, to step through on Playback.	秒之后，可在“回放”页逐步查看。
+It only reads. Nothing is sent to the car, no control unit is asked anything, nothing is set.	只读取。不向车辆发送任何内容，不向任何控制单元发出请求，也不设置任何内容。
+Hunter	猎手
+Signal Hunter	信号猎手
+6 numbers	6 个数字
+HUD on	HUD 开启
+shift timing: not saved	换挡用时：未保存
+How long each gear change takes	每次换挡用时多久
+Took	用时
+Lowest g	最低 G 值
+Nm or 0.08 g). Times from the car's signals: a guide.	Nm 或 0.08 g）。用时取自车辆信号，仅供参考。
+Clear	清除
+How hard the car pulls in each gear	各挡位的加速劲头
+Pull through the gears under load: one line per gear appears	带负荷逐挡加速：每个挡位会出现一条线
+Higher line: the car pushes you harder. A gear's line ends where the gearbox shifted up.	线越高：推背感越强。挡位的线在变速箱升挡处结束。
+Strongest pull	最强加速
+Most g	最大 G 值
+rpm/kmh: the gear's ratio as the car	rpm/kmh：车辆实际表现出的挡位速比
+Mode not sent	未发送模式
+held	保持挡位
+How fast it kicks down when you floor it	深踩油门时降挡有多快
+No kickdown seen yet.	尚未检测到强制降挡。
+Floor it from part throttle above 15 km/h:	在 15 km/h 以上、部分油门时深踩到底：
+the time from the kick to the lower gear shows here,	从踩下到降挡完成的时间会显示在这里，
+per driving mode, and when the gearbox kept the gear.	按驾驶模式区分，以及变速箱保持原挡位的情况。
+drops a gear in	降一个挡用时
+ms on average,	ms（平均），
+ms from the kick to the lower gear.	ms：从踩下到降挡完成。
+Every kickdown so far kept its gear.	到目前为止，每次深踩后变速箱都保持原挡位（未降挡）。
+kickdowns,	次强制降挡，
+held the gear	保持原挡位
+Timed from the jump in engine torque: an estimate	以发动机扭矩跃升时刻计时：估算值
+x held	次保持原挡位
+revs start rising	转速开始上升
+in gear	在该挡
+Last kickdowns (	最近强制降挡（
+Gears	挡位
+Revs up	转速上升
+New gear	新挡位
+Revs up: kick (torque jump) to the revs rising. New gear: kick to the lower gear engaged.	转速上升：从踩下（扭矩跃升）到转速上升。新挡位：从踩下到降挡接合。
+under 40 °C	低于 40 °C
+40 to 70 °C	40 至 70 °C
+70 to 90 °C	70 至 90 °C
+over 90 °C	高于 90 °C
+Upshift time against the gearbox oil temperature	升挡用时与变速箱油温
+No shift with a gearbox oil temperature yet	尚无带变速箱油温的换挡数据
+Each dot is an upshift under load; the line in each band is its average. Colder oil: thicker, slower shifts.	每个点是一次带负荷升挡；每个区间内的线是平均值。油温越低：油越稠，换挡越慢。
+Per temperature band	按温度区间
+gearbox oil now	当前变速箱油温
+upshifts take	升挡用时比热机时多
+% longer than warm.	%。
+Needs shifts in more than one band to compare.	需要有多个温度区间的换挡数据才能对比。
+The car has not sent a gearbox oil temperature.	车辆尚未发送变速箱油温。
+Shift times	换挡用时
+Pull	加速力
+Kickdown	强制降挡
+Cold vs hot	冷热对比
+Best stops	最佳制动
+Latest runs	最近测试
+Results as QR	结果（QR 码）
+For a phone camera, as plain text	供手机扫码，纯文本
+Several pages: one photo each.	多页：每页拍一张。
+check the settings	请检查设置
+the tank is full	油箱已满
+too much ethanol in the tank: pump fuel only gets	油箱乙醇过多：加油站燃油只能达到
+not enough room: E85 only gets	空间不足：E85 只能达到
+Fuel mix	燃油混合比
+The tank now	当前油箱
+from the car, of	来自车辆，共
+set by hand (the car sent none), of	手动设置（车辆未提供），共
+the mix you last filled	你上次加入的混合比
+Ethanol in it now	当前乙醇含量
+% ethanol, pump fuel:	% 乙醇，加油站燃油：
+l (Settings)	l（设置）
+E85 is often 70 - 85 % (less in winter): check the station's label.	E85 通常为 70 - 85 %（冬季更低）：请查看加油站标签。
+To fill up	要加满
+% ethanol	% 乙醇
+Filled in	已加入
+(not valid)	（无效）
+Dyno runs	马力机测试
+power in	功率单位
+torque in	扭矩单位
+while starting	启动时
+in its background work	在后台任务中
+drawing its first screen	绘制首个界面时
+soon after starting	启动后不久
+The app	应用
+Went back	已返回
+Reset to defaults	恢复默认设置
+Safe mode reset	安全模式重置
+Try normal start again	再次尝试正常启动
+Starting normally ...	正在正常启动…
+Press again: reset all settings	再按一次：重置全部设置
+Reset settings to defaults	将设置恢复为默认值
+Press again within 5 s to reset. Your settings now are kept in Settings history.	5 秒内再按一次即可重置。你当前的设置会保存在设置历史中。
+Settings reset to defaults (	设置已恢复默认（
+changed; the old ones are in Settings history). Now Try normal start again.	项已更改；原设置保存在设置历史中）。现在请再次尝试正常启动。
+Log as QR	日志（QR 码）
+Safe mode	安全模式
+failed to start	启动失败
+times in a row, so it started with the basics only.	次，因此只以基础功能启动。
+not known	未知
+WHERE IT FAILED	失败位置
+A SETTING IT NAMES	提到的设置项
+none was caught (it stopped or hung)	未捕获到任何设置（已停止或卡住）
+Nothing runs in the background now, and your saved settings are untouched until you choose.	当前没有后台任务运行；在你选择之前，已保存的设置不会被改动。
+Only my changes	仅我的更改
+Press again to go back	再按一次即可还原
+Go back to before this	还原到此更改之前
+The last	最近
+changes, newest first. Going back is kept here too, so it can be undone.	项更改，最新在前。还原操作也记录在这里，因此可以撤销。
+No changes yet. Every change to a setting is kept here, with what it was before.	暂无更改。每次设置更改都会连同原值记录在这里。
+Back to how it was before that change (	还原到该更改之前的状态（
+This is at the top now, so it can be undone.	此记录现在位于最上方，因此可以撤销。
+Nothing to change: the settings are already like that.	无需更改：设置本来就是这样。
+Stop all	全部停止
+press to resume	按下恢复
+Press again to stop every app	再按一次即可停止所有应用
+Stops every app's work on the car	停止所有应用对车辆的操作
+changes kept	项更改已保留
+Settings history	设置历史
+Safe mode: Try normal start again	安全模式：再次尝试正常启动
+app start (until it can draw)	应用启动（直到能绘制界面）
+more lines not shown)	行未显示）
+You	你
+Mark	标记
+setting	设置项
+new,	新增，
+gone	已消失
+now,	现在，
+(the first	（前
+above	以上
+Button	按钮
+Cold starts	冷启动

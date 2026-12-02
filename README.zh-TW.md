@@ -8,6 +8,8 @@
 
 > 本文以 [簡體中文 README](README.zh-CN.md) 為底稿，保留章節、範例、參數和媒體，並採用台灣車用術語。原作者及第三方版權歸各自權利人所有。另見 [翻譯署名與來源](NOTICE.zh-CN.md)。
 
+> 不熟悉 root 權限、SSH 和建置？[幫您安裝 iDrive 7 應用程式](https://idriveapps.com/)：BMW iDrive 7 自訂應用程式，由 iDriveApps 提供。
+
 <p align="center">
   <img alt="60 fps" src="https://img.shields.io/badge/frame%20rate-60%20fps-2ea44f?style=for-the-badge">
   <img alt="OpenGL ES 2" src="https://img.shields.io/badge/render-OpenGL%20ES%202-1c6dd0?style=for-the-badge">

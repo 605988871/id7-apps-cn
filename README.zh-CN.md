@@ -6,6 +6,8 @@
 
 <p align="center"><b>Translation by：抖音 小白科技杂物社 · BiliBili 小白151 · GitHub <a href="https://github.com/JackieZ123430">JackieZ123430</a></b></p>
 
+> 不熟悉 root 权限、SSH 和构建？[帮您安装 iDrive 7 应用](https://idriveapps.com/)：BMW iDrive 7 自定义应用，由 iDriveApps 提供。
+
 > 本文完整翻译自同一提交中的 [英文 README](README.en.md)，保留原文的章节、示例、参数和媒体。原作者及第三方版权归各自权利人所有；中文翻译署名不替代原项目版权。另见 [翻译署名与来源](NOTICE.zh-CN.md)。
 
 <p align="center">
