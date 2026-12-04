@@ -3834,3 +3834,7 @@ now,	现在，
 above	以上
 Button	按钮
 Cold starts	冷启动
+xDrive: Cancel hold 4 s	xDrive：长按巡航取消键 4 秒
+Off · the steering wheel is not read	关闭 · 不读取方向盘按键
+Learn · hold Cancel 3 s, release	学习 · 长按 Cancel 键 3 秒后松开
+On · hold Cancel 4 s: xDrive off / on	开启 · 长按 Cancel 键 4 秒：关闭 / 开启 xDrive
