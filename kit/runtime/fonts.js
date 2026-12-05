@@ -45,10 +45,15 @@ function get(name, size, text) {
  * needs one stretch of 2976 rows; once the English atlases of the apps running before it (HUD,
  * cluster, numbers) took more than 1120 rows of each column, it no longer fitted and every app's
  * Hangul was blank ("glyph atlas texture full") while Latin text still showed. Pieces of at most
- * PIECE_H rows fit in the gaps. Each piece is its own atlas (its own id, the same for every app
- * with this font file); the software path and measuring keep the whole atlas.
+ * PIECE_H rows each fit in the space the other apps' atlases left. Each piece is its own atlas (its
+ * own id, the same for every app with this font file); the software path and measuring keep the whole atlas.
+ *
+ * A 1024 x 1731 CJK atlas split at 512 needs four stretches of ~480 rows. On a car where the HUD,
+ * cluster and other apps already used most of both 4096-row columns, only the two middle stretches
+ * fitted: the first and last pieces silently failed ("glyph atlas texture full") and their glyphs
+ * vanished while the rest of the Chinese text showed. Pieces of <= 256 rows fit in what is left.
  */
-const PIECE_H = 512;
+const PIECE_H = 256;
 
 function pieces(f) {
     if (f._pieces !== undefined) return f._pieces;
