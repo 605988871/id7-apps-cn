@@ -2,7 +2,7 @@
   "id": "cn_redline",
   "title": "Redline",
   "description": "全屏转速表，含换挡灯、挡位、换挡评分与冷车转速保护；HUD 由 @biscotit 提供",
-  "version": "2.1.10",
+  "version": "2.1.13",
   "vendor": "custom",
   "autostart": true,
   "loggingId": "OA97",
@@ -472,6 +472,28 @@
         500,
         800,
         1000
+      ],
+      "group": "Shift point"
+    },
+    {
+      "key": "shiftBand",
+      "label": "Yellow shift band on the rev bar (warm engine)",
+      "type": "number",
+      "unit": "rpm",
+      "default": -1,
+      "labels": {
+        "-1": "Off",
+        "0": "From the shift point to the redline",
+        "500": "500 rpm before the shift point",
+        "1000": "1000 rpm before the shift point",
+        "1500": "1500 rpm before the shift point"
+      },
+      "steps": [
+        -1,
+        0,
+        500,
+        1000,
+        1500
       ],
       "group": "Shift point"
     },

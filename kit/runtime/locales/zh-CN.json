@@ -3826,5 +3826,10 @@
   "xDrive: Cancel hold 4 s": "xDrive：长按巡航取消键 4 秒",
   "Off · the steering wheel is not read": "关闭 · 不读取方向盘按键",
   "Learn · hold Cancel 3 s, release": "学习 · 长按 Cancel 键 3 秒后松开",
-  "On · hold Cancel 4 s: xDrive off / on": "开启 · 长按 Cancel 键 4 秒：关闭 / 开启 xDrive"
+  "On · hold Cancel 4 s: xDrive off / on": "开启 · 长按 Cancel 键 4 秒：关闭 / 开启 xDrive",
+  "Distance and speed": "距离与速度",
+  "Fuel volume (with miles: consumption in mpg)": "燃油体积（使用英里时：油耗以 mpg 显示）",
+  "Lambda shown as": "空燃比 λ 显示方式",
+  "Pressure unit (boost, oil, fuel, tyres)": "压力单位（增压、机油、燃油、胎压）",
+  "Yellow shift band on the rev bar (warm engine)": "转速条上的黄色换挡区（热车时）"
 }
