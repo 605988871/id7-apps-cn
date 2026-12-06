@@ -3843,3 +3843,5 @@ Fuel volume (with miles: consumption in mpg)	燃油体积（使用英里时：�
 Lambda shown as	空燃比 λ 显示方式
 Pressure unit (boost, oil, fuel, tyres)	压力单位（增压、机油、燃油、胎压）
 Yellow shift band on the rev bar (warm engine)	转速条上的黄色换挡区（热车时）
+Quick flasher pulls that start the strobe	拨钮快速拨动启动闪烁的次数
+Battery Control at every start (plug-in hybrid)	每次启动时开启电池控制（插电混动）

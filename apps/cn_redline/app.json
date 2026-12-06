@@ -2,7 +2,7 @@
   "id": "cn_redline",
   "title": "Redline",
   "description": "全屏转速表，含换挡灯、挡位、换挡评分与冷车转速保护；HUD 由 @biscotit 提供",
-  "version": "2.1.13",
+  "version": "2.1.15",
   "vendor": "custom",
   "autostart": true,
   "loggingId": "OA97",
@@ -49,7 +49,12 @@
     },
     "de.bmw.infrastructure.VehicleCondition": {
       "_optional": "the car switched off: the HUD back to Cluster functions",
-      "VehicleCondition": "s"
+      "VehicleCondition": "s",
+      "vehicleConditionNoCrc": "s"
+    },
+    "de.bmw.powertrain.Powertrain": {
+      "_optional": "the gear the cluster shows (a manual's only one, issue #301)",
+      "dataDisplayGearboxSecure": "s"
     },
     "de.bmw.infotainment.misc.MDrive": {
       "_optional": "M Setup engine mode for the HUD, and the gearbox programme for shift grades and learning",
