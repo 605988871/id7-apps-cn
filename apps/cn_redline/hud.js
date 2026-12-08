@@ -388,7 +388,7 @@ function optsFrom(settings, drive) {
         // fuel use from the engine unit (fuel.js), off unless switched on; l/100 km, mpg (UK / US) or km/l
         fuel: settings.get('hudShowFuel') === true,
         fuelUnit: ['mpguk', 'mpgus', 'kml'].indexOf(settings.get('hudFuelUnit')) >= 0 ? settings.get('hudFuelUnit') : 'l100',
-        // the lead vehicle ahead (read-only GapVehicleAhead): gap distance and relative speed
+        // the lead vehicle ahead (read-only GapVehicleAhead): gap distance
         headway: settings.get('hudShowHeadway') === true,
         torqueUnit: ['lbft', 'kgm'].indexOf(settings.get('hudTorqueUnit')) >= 0 ? settings.get('hudTorqueUnit') : 'nm',
         powerUnit: ['kw', 'ps'].indexOf(settings.get('hudPowerUnit')) >= 0 ? settings.get('hudPowerUnit') : 'hp',
@@ -536,17 +536,12 @@ function readoutsFor(d, gb, boost, sp, o, x, hw) {
     if (o.outside && isNum(x.outside)) items.push({ label: 'OUTSIDE', value: Math.round(o.fahrenheit ? x.outside * 9 / 5 + 32 : x.outside) + '°', tone: x.outside <= 3 ? 'cold' : 'text' });
     // tyres: TYRES and the four pressures (hud-draw's 2x2 block), or the worst one where readouts are a label and a value
     if (o.tyres) { const ty = TyresMod.readout(x.tyres, o.tyreUnit); if (ty) items.push(ty); }
-    // lead vehicle (Cockpit+ tracker): gap distance as the main number, signed relative speed underneath.
-    // Time headway is disabled (see lead_vehicle.js), so the HUD shows only distance and relative speed.
+    // lead vehicle (Cockpit+ tracker): gap distance only. Time headway and relative speed are
+    // disabled (see lead_vehicle.js), so this is a single plain readout.
     if (o.headway && hw && hw.active) {
-        const dist = hw.gapM, rel = hw.relSpeedKmh;
+        const dist = hw.gapM;
         const value = isNum(dist) ? (o.mph ? Math.round(dist * 3.28084) + ' ft' : Math.round(dist) + ' m') : '';
-        let sub = '';
-        if (isNum(rel) && Math.abs(rel) >= (o.mph ? 2 : 3)) {
-            const r = o.mph ? rel * 0.621371 : rel;
-            sub = (r > 0 ? '+' : '') + Math.round(r) + (o.mph ? ' mph' : '');
-        }
-        items.push({ label: 'GAP', value: value, tone: 'text', sub: sub, headway: true });
+        items.push({ label: 'GAP', value: value, tone: 'text', headway: true });
     }
     electricalItems(o, x).forEach((it) => items.push(it));
     // four fit the row legibly: the last plain readout gives way first, so a warning keeps its place

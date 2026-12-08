@@ -3834,7 +3834,7 @@
   "Yellow shift band on the rev bar (warm engine)": "转速条上的黄色换挡区（热车时）",
   "Quick flasher pulls that start the strobe": "拨钮快速拨动启动闪烁的次数",
   "Battery Control at every start (plug-in hybrid)": "每次启动时开启电池控制（插电混动）",
-  "Lead vehicle gap (distance and relative speed)": "车距和相对速度",
+  "Lead vehicle gap": "车距",
   "This car sends lead vehicle data (found by the app)": "该车发送前车数据（由应用检测）",
   "Lead gap": "车距"
 }

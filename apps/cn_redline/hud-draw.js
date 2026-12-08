@@ -333,8 +333,8 @@ function drawReadouts(cv, x0, x1, y, items, P, layer, clear) {
             return;
         }
         cv.text(it.value, cx, y + 40, 26 * Math.max(0.8, k), Theme.toneCol(it.tone, P, P.text), { align: 'center', font: 'bold' });
-        // the lead vehicle readout: signed relative speed under the gap distance, small enough
-        // to fit the 130 px picture (the value sits at y+40; this line's baseline is y+56)
+        // an optional second line under the value, small enough to fit the 130 px picture
+        // (the value sits at y+40; this line's baseline is y+56). The gap readout has no sub now.
         if (it.sub) cv.text(it.sub, cx, y + 56, 10 * Math.max(0.85, k), withAlpha(Theme.toneCol(it.tone, P, P.text), 0.85), { align: 'center', font: 'bold' });
     });
 }

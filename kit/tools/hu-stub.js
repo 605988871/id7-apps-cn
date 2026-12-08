@@ -381,10 +381,9 @@ function runLive(stage, dataDir) {
     const S = Object.assign({}, SCALE, (spec.config && spec.config.scaling) || {});
     const raw = (k, v) => Math.round((v - (S[k].offset || 0)) / S[k].factor);
     let manual = null;
-    // Lead vehicle simulation (redline's headway readout): the panel gives a target gap in metres
+    // Lead vehicle simulation (redline's gap readout): the panel gives a target gap in metres
     // (0 = no car ahead) and a closing speed in km/h (negative = approaching). Every tick we move
-    // the gap by that speed, so the app's own tracker derives the relative speed from the distance
-    // differences exactly as it does on the car - the emulator never sends a ready-made speed.
+    // the gap by that speed and send GapVehicleAhead events; the app reads the distance only.
     let leadGapNow = null, leadGapSet = null;
     setInterval(() => {
         const v = manual;

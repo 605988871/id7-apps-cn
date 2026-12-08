@@ -34,7 +34,7 @@
  *   powerlog.js  the car's own power and fuel displays, logged raw while those readouts are on (scale learning)
  *   electrical.js  12 V and hybrid battery readouts for the HUD (car signals and read-only UDS)
  *   tyres.js     tyre pressures, targets and temperatures from the car's signals (Redline's own reading)
- *   lead_vehicle.js  lead vehicle gap / time headway / relative speed from GapVehicleAhead (Cockpit+ port)
+ *   lead_vehicle.js  lead vehicle gap from GapVehicleAhead (Cockpit+ port; time/relative speed disabled)
  *   hud-tyres.js the tyre widget: the car from above with its four tyres, in the directions' corner
  *   cluster_render_client.js  vendored unchanged from robertnisipeanu/idrive-apps (MPL-2.0)
  *
@@ -1288,7 +1288,7 @@ async function runRedline(ctx) {
             // 'sport', 'comfort', 'eco', 'hybrid' or null (unknown, the demo data): the HUD shows as set up
             driveMode: () => (car.data().demo ? null : hudDriveMode()),
             boost: () => (boost.moved && Date.now() - boost.t < 2000 && !car.data().demo ? boost.v : null),
-            // the lead vehicle gap for the HUD readout (time headway, distance, relative speed)
+            // the lead vehicle gap for the HUD readout (distance only; time/relative speed disabled)
             headway: () => (car.data().demo ? null : lead.value(car.data().speed)),
             // torque, pedal, g, outside for the extra readouts (none from the demo data)
             extras: () => (car.data().demo ? null : Object.assign(electrical.value(), { tyres: tyres.value() }, {

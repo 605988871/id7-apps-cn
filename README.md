@@ -891,9 +891,8 @@ settings live (saved in `preview/emu/<id>/`), and feeds the vehicle signals: **D
 (`sim.js`, setting `demo` on) or **Manual** sliders, sent as raw values (section 7) so that
 `car.js` scales them as in the car. Two more sliders drive Redline's headway readout: **Lead gap**
 (distance in metres, 0 = no car ahead) and **Closing speed** (km/h, negative = approaching). The
-emulator moves the gap by that speed at 20 Hz and sends `GapVehicleAhead` events; Redline's own
-tracker derives the relative speed from the changing distance, as on the car, so the HUD's GAP
-readout (distance and relative speed) can be checked without a drive. Turn the readout on under *HUD looks → readouts* (it appears
+emulator moves the gap by that speed at 20 Hz and sends `GapVehicleAhead` events, so the HUD's GAP
+readout (distance only) can be checked without a drive. Turn the readout on under *HUD looks → readouts* (it appears
 once the first gap arrives). Menu screens and the HMI's bar buttons (Doom's menu, the
 standard layout) are buttons in the panel. The panel docks left, right or at the bottom (its own control, or
 `?panel=left|right|bottom`); narrow windows put it at the bottom.

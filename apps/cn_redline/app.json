@@ -2,7 +2,7 @@
   "id": "cn_redline",
   "title": "Redline",
   "description": "全屏转速表，含换挡灯、挡位、换挡评分与冷车转速保护；HUD 由 @biscotit 提供",
-  "version": "2.1.16",
+  "version": "2.1.17",
   "vendor": "custom",
   "autostart": true,
   "loggingId": "OA97",
@@ -1423,7 +1423,7 @@
     },
     {
       "key": "hudShowHeadway",
-      "label": "Lead vehicle gap (distance and relative speed)",
+      "label": "Lead vehicle gap",
       "type": "bool",
       "default": false,
       "when": {

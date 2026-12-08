@@ -100,9 +100,9 @@ The panel docks at the bottom, left or right (its own control at the top, or
   the car's raw signal values (section 7 of the README), so `car.js` scales them as in the car.
   The **Lead gap** and **Closing speed** sliders drive Redline's HUD gap readout: set a gap
   above 0 to create a car ahead (0 = none), and a negative closing speed to have it approach. The
-  emulator advances the distance and sends `de.bmw.dass.GapVehicleAhead` events at 20 Hz; the app's
-  tracker derives the closing speed from the distance differences and shows GAP with the distance
-  and relative speed (time headway is disabled). Enable *HUD looks → readouts → Lead gap* to see it.
+  emulator advances the distance and sends `de.bmw.dass.GapVehicleAhead` events at 20 Hz; the app
+  shows GAP with the distance (time headway and relative speed are disabled).
+  Enable *HUD looks → readouts → Lead gap* to see it.
 - **Settings:** the app's settings, applied at once. They are saved in `preview/emu/<id>/`.
 - **Log:** the app's log, the builds and the renderer's messages.
 

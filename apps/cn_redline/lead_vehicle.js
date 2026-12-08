@@ -4,12 +4,12 @@
  *
  * Ported from Hyperionism/idrive7-cockpit-plus (GPL-3.0), apps/id7_cockpit_plus/signals.js
  * LeadVehicleTracker (v0.9.24). The car reports distance; the closing speed is the smoothed
- * derivative of that distance. The upstream time-headway calculation is kept commented out
- * in snapshot() (the HUD shows only distance and relative speed).
+ * derivative of that distance. Both the upstream time-headway and the closing-speed calculations
+ * are kept commented out (the HUD shows only the gap distance).
  *
  *   const lead = LeadVehicle.start();
  *   merged['de.bmw.dass.GapVehicleAhead'] = lead.handlers();   // main.js's signal watch
- *   lead.value(car.data().speed) -> { active, gapM, headwaySec (null), relSpeedKmh, ... }
+ *   lead.value(car.data().speed) -> { active, gapM, headwaySec (null), relSpeedKmh (null), ... }
  *
  * No target, a new object ID, or data older than LEAD_STALE_MS clears the reading. Nothing here
  * writes to the car: the three events are subscribed read-only.
@@ -45,6 +45,9 @@ class LeadVehicleTracker {
 
     _updateDistance(gapM, objId, nowMs) {
         if (typeof gapM !== 'number' || !isFinite(gapM) || gapM < 0.4 || gapM > 260) return;
+        // Relative speed is disabled: the upstream closing-speed calculation is kept below,
+        // commented out so it can be restored without re-deriving the smoothing.
+        /*
         const sameObj = (objId === null || this.objId === null || objId === this.objId);
         if (!sameObj) {
             this.relSpeedKmh = null;
@@ -69,6 +72,7 @@ class LeadVehicleTracker {
             this._refGapM = gapM;
             this._refMs = nowMs;
         }
+        */
         if (objId !== null) this.objId = objId;
         this.gapM = gapM;
         this.lastValidMs = nowMs;
@@ -146,7 +150,7 @@ class LeadVehicleTracker {
             active: active,
             gapM: active ? this.gapM : null,
             headwaySec: null,
-            relSpeedKmh: active ? this.relSpeedKmh : null,
+            relSpeedKmh: null,   // disabled: only the gap distance is shown
             objId: this.objId,
             vehType: this.vehType,
             rawGap8: this.rawGap8,
@@ -155,7 +159,7 @@ class LeadVehicleTracker {
             status: this.status,
         };
         if (!active) return base;
-        // Time headway is disabled: only gap distance and relative speed are shown on the HUD.
+        // Time headway is disabled: only the gap distance is shown on the HUD.
         // Kept commented out so it can be restored without re-deriving the formula.
         // const spd = (typeof egoSpeedKmh === 'number' && isFinite(egoSpeedKmh)) ? egoSpeedKmh : 0;
         // // below 12 km/h the quotient is noise (9.9 s at walking pace): leave it out
