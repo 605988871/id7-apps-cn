@@ -388,6 +388,8 @@ function optsFrom(settings, drive) {
         // fuel use from the engine unit (fuel.js), off unless switched on; l/100 km, mpg (UK / US) or km/l
         fuel: settings.get('hudShowFuel') === true,
         fuelUnit: ['mpguk', 'mpgus', 'kml'].indexOf(settings.get('hudFuelUnit')) >= 0 ? settings.get('hudFuelUnit') : 'l100',
+        // the lead vehicle ahead (read-only GapVehicleAhead): gap distance and relative speed
+        headway: settings.get('hudShowHeadway') === true,
         torqueUnit: ['lbft', 'kgm'].indexOf(settings.get('hudTorqueUnit')) >= 0 ? settings.get('hudTorqueUnit') : 'nm',
         powerUnit: ['kw', 'ps'].indexOf(settings.get('hudPowerUnit')) >= 0 ? settings.get('hudPowerUnit') : 'hp',
         smartTemps: settings.get('hudTempsMode') !== 'always',
@@ -489,7 +491,7 @@ const roundTo = (v, step) => Math.round(v / step) * step;
  * a cold, warming or hot temperature (and the cold limit) keeps its place.
  * Fast values are rounded (torque to 5, 1 in kgm, throttle to 5 %, g to 0.05) so the row doesn't flicker.
  */
-function readoutsFor(d, gb, boost, sp, o, x) {
+function readoutsFor(d, gb, boost, sp, o, x, hw) {
     const items = [];
     x = x || {};
     if (o.speed && isNum(x.kmh)) items.push({ label: o.mph ? 'MPH' : 'KM/H', value: String(Math.round(Math.max(0, x.kmh) * (o.mph ? 0.621371 : 1))), tone: 'text' });
@@ -534,6 +536,18 @@ function readoutsFor(d, gb, boost, sp, o, x) {
     if (o.outside && isNum(x.outside)) items.push({ label: 'OUTSIDE', value: Math.round(o.fahrenheit ? x.outside * 9 / 5 + 32 : x.outside) + '°', tone: x.outside <= 3 ? 'cold' : 'text' });
     // tyres: TYRES and the four pressures (hud-draw's 2x2 block), or the worst one where readouts are a label and a value
     if (o.tyres) { const ty = TyresMod.readout(x.tyres, o.tyreUnit); if (ty) items.push(ty); }
+    // lead vehicle (Cockpit+ tracker): gap distance as the main number, signed relative speed underneath.
+    // Time headway is disabled (see lead_vehicle.js), so the HUD shows only distance and relative speed.
+    if (o.headway && hw && hw.active) {
+        const dist = hw.gapM, rel = hw.relSpeedKmh;
+        const value = isNum(dist) ? (o.mph ? Math.round(dist * 3.28084) + ' ft' : Math.round(dist) + ' m') : '';
+        let sub = '';
+        if (isNum(rel) && Math.abs(rel) >= (o.mph ? 2 : 3)) {
+            const r = o.mph ? rel * 0.621371 : rel;
+            sub = (r > 0 ? '+' : '') + Math.round(r) + (o.mph ? ' mph' : '');
+        }
+        items.push({ label: 'GAP', value: value, tone: 'text', sub: sub, headway: true });
+    }
     electricalItems(o, x).forEach((it) => items.push(it));
     // four fit the row legibly: the last plain readout gives way first, so a warning keeps its place
     // (on a cold start with boost, limit, oil, water and gearbox on, the gearbox goes)
@@ -945,7 +959,8 @@ function start(ctx, src) {
         const now = Date.now();
         const ok = JSON.stringify(o);
         if (ok !== ro.o || now - ro.t >= (o.readoutMs || READOUT_MS) || now < ro.t) {
-            ro.v = readoutsFor(d, gb, o.boost && src.boost ? src.boost() : null, sp, o, src.extras ? src.extras() : null);
+            ro.v = readoutsFor(d, gb, o.boost && src.boost ? src.boost() : null, sp, o,
+                src.extras ? src.extras() : null, src.headway ? src.headway() : null);
             ro.t = now; ro.o = ok;
         }
         return ro.v;
@@ -1182,7 +1197,7 @@ function start(ctx, src) {
         return [moving && isNum(d.rpm) ? Math.round(d.rpm / step) : '-', gearText(d), f.down || 0, c.shift, c.limiter, (c.shift || c.limiter) ? f.blink : '',
             moving ? Math.round(c.from / 25) : '', moving ? Math.round(c.at / 25) : '', f.shift, f.redline, f.max, moving ? Math.round((f.peak || 0) / 25) : '',
             f.chip ? f.chip.verdict + (f.chip.text || '') + age : '', f.shake ? f.shake.join(',') : '', f.mode || '',
-            f.readouts.map((r) => r.label + r.value + r.tone + (r.tyres ? r.tyres.join('/') : '')).join(','),
+            f.readouts.map((r) => r.label + r.value + r.tone + (r.sub || '') + (r.tyres ? r.tyres.join('/') : '')).join(','),
             o.style, o.palette, o.gear, o.rpm, o.bar, o.lights, o.gt3, o.dim, o.lightStyle, o.clearLabels, o.gearFont].join('|');
     }
 

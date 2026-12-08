@@ -1,0 +1,132 @@
+'use strict';
+
+// Redline HUD lead vehicle readout (the Cockpit+ tracker port):
+//   node kit/tools/test_redline_headway.js
+// - the tracker: distance scaling, relative speed from distance differences, target changes,
+//   invalid qualifiers and stale data (time headway is disabled);
+// - the live reader sets hudHeadwaySeen on the first real gap;
+// - readoutsFor: gap distance as the main value and signed relative speed in the sub line,
+//   no time headway, imperial units and no readout when there is no target;
+// - the HUD still draws with the second line, and app.json declares the signal, settings and translation.
+
+const fs = require('fs');
+const path = require('path');
+const TH = require('./redline_test_harness');
+const ROOT = TH.ROOT, APP = path.join(ROOT, 'apps', 'cn_redline');
+TH.hookKit();
+const Lead = require(path.join(APP, 'lead_vehicle'));
+const Hud = require(path.join(APP, 'hud'));
+const Draw = require(path.join(APP, 'hud-draw'));
+const { Canvas } = require(path.join(ROOT, 'kit', 'runtime', 'canvas'));
+const tally = TH.counter(), ok = tally.ok;
+
+const FRONT = (id, gx, q, sx) => ({
+    frontVehicleObjectID: id,
+    frontVehicleGapX: gx,
+    qualifierEventDataFunctionFrontVehicle: q === undefined ? 1 : q,
+    frontVehicleSpeedX: sx,
+});
+
+/* ---------- the tracker ---------- */
+{
+    const t = new Lead.LeadVehicleTracker();
+    t.feedDataFront(FRONT(7, 640, 1), 1000);                 // 640 * 0.0625 = 40 m
+    let s = t.snapshot(72, 1000);
+    ok(s.active && Math.abs(s.gapM - 40) < 0.01, 'gapX 640 reads as 40 m (' + s.gapM + ')');
+    ok(s.headwaySec === null, 'time headway is disabled (always null)');
+
+    t.feedDataFront(FRONT(7, 576, 1), 1400);                 // 36 m, 400 ms later: closing 36 km/h
+    s = t.snapshot(72, 1400);
+    ok(Math.abs(s.relSpeedKmh + 36) < 0.01, 'gap shrinking 4 m in 0.4 s reads as -36 km/h (' + s.relSpeedKmh + ')');
+    ok(Math.abs(s.gapM - 36) < 0.01, 'the newer gap is used');
+
+    t.feedDataFront(FRONT(9, 800, 1), 1800);                 // a new object: no carried-over closing speed
+    s = t.snapshot(72, 1800);
+    ok(s.relSpeedKmh === null && Math.abs(s.gapM - 50) < 0.01, 'a new object ID clears relative speed');
+    ok(!t.snapshot(72, 1800 + Lead.LEAD_STALE_MS + 1).active, 'no target after 2.5 s without data');
+}
+{
+    const t = new Lead.LeadVehicleTracker();
+    t.feedDataFront(FRONT(1, 640, 1), 1000);
+    t.feedDataFront(FRONT(1, 640, 2), 1100);                 // qualifier 2: not available
+    ok(!t.snapshot(72, 1100).active, 'qualifier 2 clears the target');
+    t.feedDataFront(FRONT(1, 4090, 1), 1200);
+    ok(!t.snapshot(72, 1200).active, 'gapX 4090 clears the target');
+    t.feedDataFront(FRONT(250, 640, 1), 1300);
+    ok(!t.snapshot(72, 1300).active, 'object ID 250 clears the target');
+    const lowRate = new Lead.LeadVehicleTracker();
+    lowRate.feedGapAhead({ statusMeasurementVehicleDrivingAhead: 1, gapVehicleDrivingAhead: 25 }, 1000);
+    ok(Math.abs(lowRate.snapshot(90, 1000).gapM - 25) < 0.01, 'GapVehicleDrivingAhead is the low-rate fallback');
+}
+{
+    let seen = 0, seenVal = false;
+    const settings = { get: (k) => (k === 'hudHeadwaySeen' ? seenVal : false),
+        set: (k, v) => { if (k === 'hudHeadwaySeen' && v === true) { seenVal = true; seen++; } } };
+    const r = Lead.start({ settings: settings });
+    const h = r.handlers()[Lead.IFACE];
+    h.DataFrontVehicle(FRONT(4, 480, 1));
+    ok(seen === 1, 'the first real gap sets hudHeadwaySeen once');
+    h.DataFrontVehicle(FRONT(4, 448, 1));
+    ok(seen === 1, 'later gaps do not set hudHeadwaySeen again');
+    ok(r.value(60).active && typeof r.value(60).gapM === 'number', 'the live reader exposes a snapshot');
+}
+
+/* ---------- the readout ---------- */
+const spec = JSON.parse(fs.readFileSync(path.join(APP, 'app.json'), 'utf8'));
+const def = {}; spec.settings.forEach((s) => { if (s.key) def[s.key] = s.default; });
+const settingsOf = (over) => ({ get: (k) => (over && k in over ? over[k] : def[k]) });
+const oAll = Hud.optsFrom(settingsOf({ hudShowHeadway: true }));
+// only the headway readout, so the four-item cap cannot hide it
+const o = Object.assign({}, oAll, {
+    headway: true, speed: false, rpm: false, boost: false, torque: false, power: false,
+    throttle: false, g: false, limit: false, knock: false, fuel: false, oil: false,
+    coolant: false, gearbox: false, outside: false, tyres: false, soc12: false,
+    volt12: false, hvSoc: false, hvPower: false, hvBar: false, hvTemp: false, hvVolt: false,
+});
+const d = { rpm: 5000 }, sp = { rpm: 6000, cold: false };
+const gapOf = (hw, opts) => Hud.readoutsFor(d, null, null, sp, opts || o, {}, hw)[0];
+const live = { active: true, gapM: 36, headwaySec: null, relSpeedKmh: -12 };
+{
+    const it = gapOf(live);
+    ok(!!it && it.label === 'GAP' && it.value === '36 m', 'gap distance is the main number (' + (it && it.value) + ')');
+    ok(it.sub === '-12', 'signed relative speed sits underneath (' + (it && it.sub) + ')');
+    ok(it.tone === 'text', 'no headway warning colours now that time is gone');
+    ok(/\d+ m$/.test(it.value) && it.sub.indexOf('s') < 0, 'no time headway is displayed');
+    const imp = gapOf(live, Object.assign({}, o, { mph: true }));
+    ok(imp.value.indexOf('ft') >= 0 && imp.sub.indexOf('mph') >= 0, 'imperial units (' + imp.value + ' / ' + imp.sub + ')');
+    const noRel = gapOf(Object.assign({}, live, { relSpeedKmh: null }));
+    ok(noRel.value === '36 m' && noRel.sub === '', 'no relative speed: only the distance shows');
+    const opening = gapOf(Object.assign({}, live, { relSpeedKmh: 15 }));
+    ok(opening.sub === '+15', 'a positive relative speed shows a + sign (' + opening.sub + ')');
+    ok(Hud.readoutsFor(d, null, null, sp, o, {}, { active: false }).length === 0, 'no target: no readout at all');
+    ok(Hud.readoutsFor(d, null, null, sp, Object.assign({}, o, { headway: false }), {}, live).length === 0, 'the switch is off by default');
+}
+
+/* ---------- drawing and declarations ---------- */
+{
+    const mk = (it) => ({
+        d: { rpm: 5200, gear: 3, stage: 'D' }, shift: 5550, redline: 6550, max: 8000, blink: false,
+        down: 0, peak: 0, cue: { from: 4050, at: 5550, shift: false, limiter: false },
+        readouts: it ? [it] : [], mode: null, opts: o,
+    });
+    const lit = (cv) => { let n = 0; for (let i = 3; i < cv.d.length; i += 4) if (cv.d[i]) n++; return n; };
+    const withSub = new Canvas(Draw.IW, Draw.IH), without = new Canvas(Draw.IW, Draw.IH);
+    try {
+        Draw.drawLayer(withSub, mk({ label: 'GAP', value: '36 m', tone: 'text', sub: '-12' }), 'fg');
+        Draw.drawLayer(without, mk({ label: 'GAP', value: '36 m', tone: 'text' }), 'fg');
+        ok(lit(withSub) > lit(without), 'the sub line puts pixels on the HUD');
+    } catch (e) { ok(false, 'the HUD draws the headway readout: ' + e.message); }
+    const sig = spec.signals['de.bmw.dass.GapVehicleAhead'];
+    ok(!!sig && sig.DataFrontVehicle === 's' && sig.GapVehicleDrivingAhead === 's' && sig.DataFrontVehicleExtended === 's',
+        'app.json subscribes the three GapVehicleAhead events read-only');
+    ok(!!sig._optional, 'the signal is optional (a car without ACC still accepts the app)');
+    const keys = spec.settings.map((s) => s.key);
+    ok(keys.indexOf('hudShowHeadway') >= 0 && keys.indexOf('hudHeadwaySeen') >= 0, 'the switch and the hidden seen flag are declared');
+    ['zh-CN', 'zh-TW'].forEach((lang) => {
+        const tr = JSON.parse(fs.readFileSync(path.join(ROOT, 'kit', 'runtime', 'locales', lang + '.json'), 'utf8'));
+        ok(!!tr['Lead vehicle gap (distance and relative speed)'], lang + ' translates the switch');
+    });
+}
+
+console.log(tally.fails ? 'FAILED ' + tally.fails + '/' + tally.checks : 'PASS ' + tally.checks + ' checks');
+process.exitCode = tally.fails ? 1 : 0;

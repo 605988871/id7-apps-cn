@@ -29,7 +29,7 @@ const tally = TH.counter(), ok = tally.ok;
 const spec = JSON.parse(fs.readFileSync(path.join(APP, 'app.json'), 'utf8'));
 const declared = {};
 spec.settings.forEach((s) => { if (s.key) declared[s.key] = s; });
-const src = ['hud.js', 'hud-draw.js', 'main.js', 'hud-tyres.js', 'tyres.js'].map((f) => fs.readFileSync(path.join(APP, f), 'utf8')).join('\n');
+const src = ['hud.js', 'hud-draw.js', 'main.js', 'hud-tyres.js', 'tyres.js', 'lead_vehicle.js'].map((f) => fs.readFileSync(path.join(APP, f), 'utf8')).join('\n');
 const used = {};
 src.replace(/settings\.(?:get|set)\('(hud[A-Za-z]*)'/g, (m, k) => { used[k] = true; return m; });
 src.replace(/on\('(hud[A-Za-z]*)'\)/g, (m, k) => { used[k] = true; return m; });

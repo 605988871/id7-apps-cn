@@ -3772,5 +3772,8 @@
   "(the first": "（前",
   "above": "以上",
   "Button": "按鈕",
-  "Cold starts": "冷啟動"
+  "Cold starts": "冷啟動",
+  "Lead vehicle gap (distance and relative speed)": "車距與相對速度",
+  "This car sends lead vehicle data (found by the app)": "此車傳送前車資料（由應用程式偵測）",
+  "Lead gap": "車距"
 }

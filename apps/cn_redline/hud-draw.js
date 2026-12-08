@@ -304,9 +304,10 @@ function drawDown(cv, cx, y, n, k, col) {
 }
 
 /**
- * The readouts row from x0 to x1 at y: items [{ label, value, tone }] (tone: 'text' | 'cold' | 'warm' |
- * 'hot'), as many columns as items (4 at most: hud.js keeps it there), slightly smaller beyond 3. Labels
- * are bg, values fg. The Recovery / Power meter (an item with .bar) is not in the row: drawBarMeter / drawGraphMeter.
+ * The readouts row from x0 to x1 at y: items [{ label, value, tone, sub? }] (tone: 'text' | 'cold' |
+ * 'warm' | 'hot'), as many columns as items (4 at most: hud.js keeps it there), slightly smaller beyond 3.
+ * Labels are bg, values (and an optional second, smaller line of detail) fg. The Recovery / Power meter
+ * (an item with .bar) is not in the row: drawBarMeter / drawGraphMeter.
  */
 function drawReadouts(cv, x0, x1, y, items, P, layer, clear) {
     items = items.filter((it) => !it.bar);
@@ -332,6 +333,9 @@ function drawReadouts(cv, x0, x1, y, items, P, layer, clear) {
             return;
         }
         cv.text(it.value, cx, y + 40, 26 * Math.max(0.8, k), Theme.toneCol(it.tone, P, P.text), { align: 'center', font: 'bold' });
+        // the lead vehicle readout: signed relative speed under the gap distance, small enough
+        // to fit the 130 px picture (the value sits at y+40; this line's baseline is y+56)
+        if (it.sub) cv.text(it.sub, cx, y + 56, 10 * Math.max(0.85, k), withAlpha(Theme.toneCol(it.tone, P, P.text), 0.85), { align: 'center', font: 'bold' });
     });
 }
 /**

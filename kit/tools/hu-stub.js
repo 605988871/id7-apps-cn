@@ -381,6 +381,11 @@ function runLive(stage, dataDir) {
     const S = Object.assign({}, SCALE, (spec.config && spec.config.scaling) || {});
     const raw = (k, v) => Math.round((v - (S[k].offset || 0)) / S[k].factor);
     let manual = null;
+    // Lead vehicle simulation (redline's headway readout): the panel gives a target gap in metres
+    // (0 = no car ahead) and a closing speed in km/h (negative = approaching). Every tick we move
+    // the gap by that speed, so the app's own tracker derives the relative speed from the distance
+    // differences exactly as it does on the car - the emulator never sends a ready-made speed.
+    let leadGapNow = null, leadGapSet = null;
     setInterval(() => {
         const v = manual;
         if (!v) return;
@@ -392,6 +397,35 @@ function runLive(stage, dataDir) {
         hu.feed('de.bmw.infotainment.vehicle.CDS', 'statusEngineTemperature', { temperatureEngineDrive: raw('temp', v.coolant), temperatureEngineOilDrive: raw('temp', v.oil) });
         hu.feed('de.bmw.infrastructure.VehicleInformation', 'statusGearboxDrive', { statusActualGearDrive: gear, statusActualStageDrive: /^D/.test(v.gear) ? 'D' : v.gear });
         hu.feed('de.bmw.infotainment.drivingexcitement.FES', 'statusActualValueTorque2', { actualValueTorqueCrankshaft: raw('torque', v.torque) });
+
+        const gapSet = isFinite(Number(v.gap)) ? Number(v.gap) : 0;
+        const rel = isFinite(Number(v.leadRel)) ? Number(v.leadRel) : 0;
+        if (gapSet > 0) {
+            if (leadGapSet !== gapSet || leadGapNow === null) leadGapNow = gapSet;   // the slider (re)sets the distance
+            leadGapNow = Math.max(2, Math.min(250, leadGapNow + rel / 3.6 * 0.05));
+            leadGapSet = gapSet;
+            const gx = Math.round(leadGapNow / 0.0625);   // the car's 1/16 m count
+            hu.feed('de.bmw.dass.GapVehicleAhead', 'DataFrontVehicle', {
+                frontVehicleObjectID: 7, frontVehicleGapX: gx,
+                qualifierEventDataFunctionFrontVehicle: 1, frontVehicleSpeedX: 0,
+            });
+            hu.feed('de.bmw.dass.GapVehicleAhead', 'GapVehicleDrivingAhead', {
+                statusMeasurementVehicleDrivingAhead: 1, gapVehicleDrivingAhead: leadGapNow,
+            });
+            hu.feed('de.bmw.dass.GapVehicleAhead', 'DataFrontVehicleExtended', {
+                frontVehicleExtendedObjectType: 'PKW',
+            });
+        } else {
+            // gap 0: no target ahead (invalid qualifier + measured-nothing status)
+            hu.feed('de.bmw.dass.GapVehicleAhead', 'DataFrontVehicle', {
+                frontVehicleObjectID: 7, frontVehicleGapX: 4090,
+                qualifierEventDataFunctionFrontVehicle: 2,
+            });
+            hu.feed('de.bmw.dass.GapVehicleAhead', 'GapVehicleDrivingAhead', {
+                statusMeasurementVehicleDrivingAhead: 0,
+            });
+            leadGapNow = null; leadGapSet = null;
+        }
     }, 50);
 
     process.on('message', (m) => {

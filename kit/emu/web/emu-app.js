@@ -350,9 +350,10 @@ function syncSettings() {
 const SIG = [
   ['rpm', 'Engine', 0, 9000, 50, 'rpm'], ['speed', 'Speed', 0, 320, 1, 'km/h'], ['coolant', 'Coolant', -20, 130, 1, '°C'], ['oil', 'Oil', -20, 150, 1, '°C'],
   ['torque', 'Torque', 0, 900, 5, 'Nm'], ['gLong', 'g long', -1.5, 1.5, 0.01, 'g'], ['gLat', 'g lat', -1.5, 1.5, 0.01, 'g'],
+  ['gap', 'Lead gap (0 = none)', 0, 200, 1, 'm'], ['leadRel', 'Closing speed (- = nearer)', -80, 80, 1, 'km/h'],
 ];
 const GEARS = ['P', 'R', 'N', 'D1', 'D2', 'D3', 'D4', 'D5', 'D6', 'D7', 'D8'];
-const sig = { mode: 'demo', v: { rpm: 900, speed: 0, coolant: 90, oil: 95, gear: 'P', gLong: 0, gLat: 0, torque: 40 } };
+const sig = { mode: 'demo', v: { rpm: 900, speed: 0, coolant: 90, oil: 95, gear: 'P', gLong: 0, gLat: 0, torque: 40, gap: 0, leadRel: 0 } };
 function buildSignals() {
   const box = $('#sliders');
   SIG.forEach(([k, label, min, max, step, unit]) => {

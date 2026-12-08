@@ -2,7 +2,7 @@
   "id": "cn_redline",
   "title": "Redline",
   "description": "全屏转速表，含换挡灯、挡位、换挡评分与冷车转速保护；HUD 由 @biscotit 提供",
-  "version": "2.1.15",
+  "version": "2.1.15_1",
   "vendor": "custom",
   "autostart": true,
   "loggingId": "OA97",
@@ -141,6 +141,12 @@
       "_instances": "AndroidAutoProjectedManagerInst1",
       "projectedGuidanceActive": "rs",
       "projectedGuidanceMetadataAvailable": "rs"
+    },
+    "de.bmw.dass.GapVehicleAhead": {
+      "_optional": "lead vehicle distance on the HUD, from the driver-assistance front-vehicle detection (radar / KAFAS camera); also present on cars without ACC",
+      "GapVehicleDrivingAhead": "s",
+      "DataFrontVehicle": "s",
+      "DataFrontVehicleExtended": "s"
     }
   },
   "screens": [
@@ -1416,6 +1422,25 @@
       "group": "HUD: readouts"
     },
     {
+      "key": "hudShowHeadway",
+      "label": "Lead vehicle gap (distance and relative speed)",
+      "type": "bool",
+      "default": false,
+      "when": {
+        "hud": [
+          "on",
+          "test"
+        ],
+        "hudAll": [
+          true
+        ],
+        "hudHeadwaySeen": [
+          true
+        ]
+      },
+      "group": "HUD: readouts"
+    },
+    {
       "key": "hudShowLimit",
       "label": "Cold-engine shift limit",
       "type": "bool",
@@ -1787,6 +1812,13 @@
     {
       "key": "hudTyresSeen",
       "label": "This car sends tyre pressures (found by the app)",
+      "type": "bool",
+      "default": false,
+      "hidden": true
+    },
+    {
+      "key": "hudHeadwaySeen",
+      "label": "This car sends lead vehicle data (found by the app)",
       "type": "bool",
       "default": false,
       "hidden": true

@@ -34,6 +34,7 @@
  *   powerlog.js  the car's own power and fuel displays, logged raw while those readouts are on (scale learning)
  *   electrical.js  12 V and hybrid battery readouts for the HUD (car signals and read-only UDS)
  *   tyres.js     tyre pressures, targets and temperatures from the car's signals (Redline's own reading)
+ *   lead_vehicle.js  lead vehicle gap / time headway / relative speed from GapVehicleAhead (Cockpit+ port)
  *   hud-tyres.js the tyre widget: the car from above with its four tyres, in the directions' corner
  *   cluster_render_client.js  vendored unchanged from robertnisipeanu/idrive-apps (MPL-2.0)
  *
@@ -67,6 +68,7 @@ const TwinDme = require('./kit/twin_dme');
 const PowerLog = require('./powerlog');
 const Electrical = require('./electrical');
 const Tyres = require('./tyres');
+const LeadVehicle = require('./lead_vehicle');
 const QuietLog = require('./quietlog');
 const HudTyres = require('./hud-tyres');
 const LaunchScore = require('./launch');
@@ -184,6 +186,8 @@ async function runRedline(ctx) {
         // temperature (°C); each { v, t }, used while under 2 s old (outside: 10 min). (The accelerator
         // pedal is left out until its scaling is checked: Live Data's guess read 60-96 % at a light touch.)
         const extra = { gLat: { v: null, t: 0 }, gLong: { v: null, t: 0 }, outside: { v: null, t: 0 } };
+        // the lead vehicle ahead (ACC radar / camera), read-only; its first real gap makes the HUD switch visible
+        const lead = LeadVehicle.start({ settings: settings });
         const keep = (e, v) => { e.v = v; e.t = Date.now(); };
         const fresh = (e, ms) => (e.v !== null && Date.now() - e.t < ms ? e.v : null);
         // M Setup's engine mode or the driving mode, whichever changed last (on a car where M1 / M2 or the mode
@@ -252,7 +256,7 @@ async function runRedline(ctx) {
         // the phone ringing: the HUD tach steps aside for BMW's call card (issue #181)
         const call = Call.start({ log });
         const merged = {};
-        [{ [Engine.SIGNAL[0]]: engine.handlers() }, gearbox.handlers(), electrical.handlers(), tyres.handlers(), torqueWatch, powerLog.handlers(), call.handlers()].forEach((set) => {
+        [{ [Engine.SIGNAL[0]]: engine.handlers() }, gearbox.handlers(), electrical.handlers(), tyres.handlers(), lead.handlers(), torqueWatch, powerLog.handlers(), call.handlers()].forEach((set) => {
             Object.keys(set).forEach((iface) => { merged[iface] = Object.assign(merged[iface] || {}, set[iface]); });
         });
         car = new Car(ctx, ['rpm', 'speed', 'temps', 'gear', 'clusterGear', 'condition'], merged);
@@ -913,7 +917,8 @@ async function runRedline(ctx) {
                     ['G-force', o.g, () => P.set('hudShowG', !o.g)],
                     ['Knock', o.knock, () => P.set('hudShowKnock', !o.knock)],
                     ['Fuel', o.fuel, () => P.set('hudShowFuel', !o.fuel)],
-                ].concat(tyres.seen() ? [['Tyres', o.tyres, () => P.set('hudShowTyres', !o.tyres)]] : []));
+                ].concat(tyres.seen() ? [['Tyres', o.tyres, () => P.set('hudShowTyres', !o.tyres)]] : [],
+                    lead.seen() ? [['Lead gap', o.headway, () => P.set('hudShowHeadway', !o.headway)]] : []));
                 switches(cv, t, R2, 'Temps', [
                     ['Oil', o.oil, () => P.set('hudShowOil', !o.oil)],
                     ['Coolant', o.coolant, () => P.set('hudShowWater', !o.coolant)],
@@ -1283,6 +1288,8 @@ async function runRedline(ctx) {
             // 'sport', 'comfort', 'eco', 'hybrid' or null (unknown, the demo data): the HUD shows as set up
             driveMode: () => (car.data().demo ? null : hudDriveMode()),
             boost: () => (boost.moved && Date.now() - boost.t < 2000 && !car.data().demo ? boost.v : null),
+            // the lead vehicle gap for the HUD readout (time headway, distance, relative speed)
+            headway: () => (car.data().demo ? null : lead.value(car.data().speed)),
             // torque, pedal, g, outside for the extra readouts (none from the demo data)
             extras: () => (car.data().demo ? null : Object.assign(electrical.value(), { tyres: tyres.value() }, {
                 torque: Date.now() - torque.t < 2000 ? torque.v : null,

@@ -865,6 +865,8 @@ kit/tools/make_gif.sh docs/media/redline.gif redline 6 6 --set coldGuard=false  
 node kit/tools/emu.js redline                  # -> http://localhost:8077
 node kit/tools/emu.js doom --port 8080 --bg hmi-screenshot.png
 node kit/tools/emu.js car_vitals --no-touch    # a renderer without touch routing
+node kit/tools/emu.js redline --preview-only   # no car SDK: stage an offline build, then run it
+node kit/tools/emu.js redline --no-build       # reuse the dist/<id> already on disk, skip build.py
 ```
 
 `emu.js` builds the app, runs it live with the real runtime on a stubbed head unit, and plays the
@@ -887,7 +889,12 @@ computer only (127.0.0.1), and only pages it serves itself.
 The side panel switches the app, shows the log and the renderer's numbers, changes the app's
 settings live (saved in `preview/emu/<id>/`), and feeds the vehicle signals: **Demo drive**
 (`sim.js`, setting `demo` on) or **Manual** sliders, sent as raw values (section 7) so that
-`car.js` scales them as in the car. Menu screens and the HMI's bar buttons (Doom's menu, the
+`car.js` scales them as in the car. Two more sliders drive Redline's headway readout: **Lead gap**
+(distance in metres, 0 = no car ahead) and **Closing speed** (km/h, negative = approaching). The
+emulator moves the gap by that speed at 20 Hz and sends `GapVehicleAhead` events; Redline's own
+tracker derives the relative speed from the changing distance, as on the car, so the HUD's GAP
+readout (distance and relative speed) can be checked without a drive. Turn the readout on under *HUD looks → readouts* (it appears
+once the first gap arrives). Menu screens and the HMI's bar buttons (Doom's menu, the
 standard layout) are buttons in the panel. The panel docks left, right or at the bottom (its own control, or
 `?panel=left|right|bottom`); narrow windows put it at the bottom.
 

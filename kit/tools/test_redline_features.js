@@ -44,6 +44,7 @@ const NOT_ON = {
     hudShowLimit: { layouts: ['minimal', 'wings'], why: 'no readouts row' },
     hudShowTyres: { layouts: ['minimal', 'wings'], why: 'no readouts row' },
     hudTyreUnit: { layouts: ['minimal', 'wings'], why: 'no readouts row' },
+    hudShowHeadway: { layouts: ['minimal', 'wings'], why: 'no readouts row' },
     hudShowBattSoc: { layouts: ['minimal', 'wings'], why: 'no readouts row' },
     hudShowBattVolt: { layouts: ['minimal', 'wings'], why: 'no readouts row' },
     hudShowHvSoc: { layouts: ['minimal', 'wings'], why: 'no readouts row' },
@@ -64,7 +65,8 @@ const D = { rpm: 5637, gear: 3, stage: 'D', oil: 95, coolant: 90 };
 // (the electrical values too: a plug-in hybrid; test_redline_hud.js checks a petrol car shows none of the hybrid ones)
 // the tyres (as the demo has them: one a little under its target, one well under)
 const TY = Hud.demoAt(0).tyres;
-const X = { tyres: TY, torque: 400, gLat: 0.4, gLong: 0.3, outside: 2, pedal: 60, knock: 3, soc12: 82, v12: 14.2, hvSoc: 64, hvKw: -18, hvTemp: 27, hvVolt: 352, fuelLph: 9.6, kmh: 80 };
+const X = { tyres: TY, torque: 400, gLat: 0.4, gLong: 0.3, outside: 2, pedal: 60, knock: 3, soc12: 82, v12: 14.2, hvSoc: 64, hvKw: -18, hvTemp: 27, hvVolt: 352, fuelLph: 9.6, kmh: 80,
+    headway: { active: true, gapM: 36, headwaySec: 1.8, relSpeedKmh: -12 } };
 function picture(over, style, state) {
     const settings = { get: (k) => (k in over ? over[k] : def[k]) };
     const o = Object.assign({}, Hud.optsFrom(settings), { style: style });
@@ -76,7 +78,7 @@ function picture(over, style, state) {
         d: d, shift: 6200, redline: 6550, max: 8000, blink: true, cue: cue, down: 1, peak: o.peak ? 6400 : 0,
         chip: state === 'graded' && o.chip !== 'off' ? { verdict: 'SPOT ON', age: 150, burst: o.chip === 'burst' } : null,
         shake: o.shake && lim ? [2, 1] : null,
-        readouts: Hud.readoutsFor(d, 85, 1.1, { rpm: 6200, cold: true }, o, X), mode: o.mode ? 'M' : null, opts: o,
+        readouts: Hud.readoutsFor(d, 85, 1.1, { rpm: 6200, cold: true }, o, X, X.headway), mode: o.mode ? 'M' : null, opts: o,
     };
     const cv = new Canvas(Draw.IW, Draw.IH);
     Draw.drawHud(cv, f);
@@ -84,7 +86,7 @@ function picture(over, style, state) {
 }
 const shot = (over, style) => Buffer.concat(['count', 'shift', 'limiter', 'graded'].map((st) => picture(over, style, st)));
 // a readout setting is checked with only its readout on (the row holds four), temperatures always shown
-const NONE = { hudShowSpeed: false, hudShowRpm: false, hudBoost: false, hudShowOil: false, hudShowWater: false, hudShowGearbox: false, hudShowLimit: false, hudShowOutside: false,
+const NONE = { hudShowSpeed: false, hudShowRpm: false, hudBoost: false, hudShowOil: false, hudShowWater: false, hudShowGearbox: false, hudShowLimit: false,     hudShowOutside: false, hudShowHeadway: false,
     hudShowTorque: false, hudShowPower: false, hudShowG: false, hudShowKnock: false, hudTempsMode: 'always' };
 // the hybrid readouts are checked on a car that has shown a hybrid battery
 const HY = { hudHybridSeen: true };
@@ -94,6 +96,7 @@ const ALONE = {
     hudShowOil: { hudShowOil: true }, hudShowWater: { hudShowWater: true }, hudShowGearbox: { hudShowGearbox: true }, hudTempUnit: { hudShowOil: true },
     hudShowOutside: {}, hudShowLimit: { hudShowLimit: true }, hudTempsMode: { hudShowOil: true, hudTempsMode: 'smart' }, hudShowKnock: {},
     hudShowTyres: {}, hudTyreUnit: { hudShowTyres: true },
+    hudShowHeadway: { hudHeadwaySeen: true },
     hudShowBattSoc: {}, hudShowBattVolt: {}, hudShowHvSoc: HY, hudShowHvPower: HY, hudShowHvTemp: HY, hudShowHvVolt: HY,
     hudShowHvBar: HY, hudShowFuel: {}, hudFuelUnit: { hudShowFuel: true },
 };
@@ -103,7 +106,7 @@ const ctxOf = (key) => (ALONE[key] ? Object.assign({}, NONE, ALONE[key]) : {});
 // hudHybridSeen: found by the app, not a choice (it only lets the hybrid switches work: test_redline_hud.js)
 // the tyre widget's settings: its own picture in the directions' corner, not the tach's (test_redline_hud.js,
 // test_redline_running.js); hudTyresSeen: found by the app
-const SKIP = ['hudHybridSeen', 'hudTyresSeen', 'hudTyreWidget', 'hudTyreCar', 'hudTyreTarget', 'hudTyreTemp', 'hudAll', 'hudKnockWarn', 'hudLaunch', 'hudComfortMode', 'hudHybridMode', 'hud', 'hudSize', 'hudX', 'hudY', 'hudFps', 'hudReadoutRate', 'hudLead', 'hudHandBack', 'hudComfort', 'hudStyle',
+const SKIP = ['hudHybridSeen', 'hudTyresSeen', 'hudHeadwaySeen', 'hudTyreWidget', 'hudTyreCar', 'hudTyreTarget', 'hudTyreTemp', 'hudAll', 'hudKnockWarn', 'hudLaunch', 'hudComfortMode', 'hudHybridMode', 'hud', 'hudSize', 'hudX', 'hudY', 'hudFps', 'hudReadoutRate', 'hudLead', 'hudHandBack', 'hudComfort', 'hudStyle',
     // the directions: their own layer (test_redline_hud_nav.js), not the tach's picture
     'hudNav', 'hudNavX', 'hudNavY'];
 const variants = [];

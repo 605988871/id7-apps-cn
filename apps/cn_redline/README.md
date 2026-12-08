@@ -288,6 +288,7 @@ below list them by what they do.
 | Boost unit | bar / psi / kPa |
 | Oil, Water, Gearbox temperature | on / off each |
 | Cold-engine shift limit | on / off (the LIMIT readout while the cold guard holds the shift point down) |
+| Lead vehicle gap | off (default) / on, on cars that send `de.bmw.dass.GapVehicleAhead`: gap distance as the main number and signed relative speed underneath (time headway is disabled). The tracker is ported from Cockpit+ (GPL-3.0); closing speed is derived from the distance, not read from the car |
 | Launch time | on (default) / off: after a standing start, the 0-100 km/h (0-60 mph) time and its difference to your best, for 3 s ([Launch score](#launch-score)) |
 | Knock warning | on (default) / off: KNOCK when the engine pulls timing ([Knock](#knock)) |
 | Knock retard | off (default) / on: the degrees knock control takes, only while it takes some |

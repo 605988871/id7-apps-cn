@@ -62,12 +62,19 @@ const BG = (() => { const b = opt('--bg', null); return b ? path.resolve(b) : nu
 // touch routing offered by the renderer (the Store's mgu-render: on; --no-touch or the page's switch: a renderer without
 // it, where the kit draws the slim bar over the HMI's own buttons and every tap is the HMI's)
 const Touch = { on: (() => { const i = args.indexOf('--no-touch'); if (i < 0) return true; args.splice(i, 1); return false; })() };
+// A PC without the car's oap-sdk can still run the emulator from an offline preview build: build.py
+// --preview-only writes dist/<id> without a SDK, and the stub head unit runs it unchanged. Default
+// stays the real build (the emulator is normally used with the SDK extracted from the unit).
+const Preview = (() => { const i = args.indexOf('--preview-only'); if (i < 0) return false; args.splice(i, 1); return true; })();
+// Reuse the dist/<id> that is already on disk (e.g. one just built with --preview-only) without
+// running build.py at all. Useful when a build would replace an existing staged app, or offline.
+const NoBuild = (() => { const i = args.indexOf('--no-build'); if (i < 0) return false; args.splice(i, 1); return true; })();
 const HOSTS = ['localhost:' + PORT, '127.0.0.1:' + PORT];
 const listApps = () => fs.readdirSync(path.join(ROOT, 'apps')).filter((d) => fs.existsSync(path.join(ROOT, 'apps', d, 'app.json'))).sort();
 /** { id: title } from each app's app.json (the HMI's tile labels) */
 const appTitles = () => listApps().reduce((o, id) => { try { o[id] = JSON.parse(fs.readFileSync(path.join(ROOT, 'apps', id, 'app.json'), 'utf8')).title || id; } catch (e) { o[id] = id; } return o; }, {});
 let appId = args[0];
-if (!appId || listApps().indexOf(appId) < 0) { console.error('usage: node kit/tools/emu.js <app> [--port 8077] [--bg file.png] [--no-touch]\napps: ' + listApps().join(' ')); process.exit(2); }
+if (!appId || listApps().indexOf(appId) < 0) { console.error('usage: node kit/tools/emu.js <app> [--port 8077] [--bg file.png] [--no-touch] [--preview-only] [--no-build]\napps: ' + listApps().join(' ')); process.exit(2); }
 // The Python on Windows is `python` (python.org) or the `py` launcher; `python3` is often only the Store stub.
 const PYTHON = process.platform === 'win32' ? 'python' : 'python3';
 // (a short path: Unix socket paths are limited to ~104 bytes). On Windows, Node's net server cannot
@@ -518,8 +525,8 @@ setInterval(() => {
 }, 1000).unref();
 
 /* ---------------- the page's messages ---------------- */
-const Sig = { mode: 'demo', v: { rpm: 900, speed: 0, coolant: 90, oil: 95, gear: 'P', gLong: 0, gLat: 0, torque: 40 } };
-const SIG_KEYS = ['rpm', 'speed', 'coolant', 'oil', 'gLong', 'gLat', 'torque'];
+const Sig = { mode: 'demo', v: { rpm: 900, speed: 0, coolant: 90, oil: 95, gear: 'P', gLong: 0, gLat: 0, torque: 40, gap: 0, leadRel: 0 } };
+const SIG_KEYS = ['rpm', 'speed', 'coolant', 'oil', 'gLong', 'gLat', 'torque', 'gap', 'leadRel'];
 function onPage(ws, m) {
     switch (m.t) {
     case 'tick': {
@@ -620,9 +627,23 @@ function build() {
         return;
     }
     App.waiting = null;
+    // --no-build: run the staged dist/<id> as it is (no build.py, no SDK, no deleting the old app).
+    const staged = path.join(ROOT, 'dist', id);
+    if (NoBuild) {
+        if (!fs.existsSync(path.join(staged, 'source', 'javascript', 'kit', 'app-spec.json'))) {
+            setStatus('build-error', 'no staged app at dist/' + id + ': build it first (build.py ' + id + ' --preview-only)', id);
+            unlockBuild(); return;
+        }
+        appLog('info', 'emu: using the staged app at dist/' + id + ' (--no-build)');
+        start(id);
+        setTimeout(() => { if (!App.building && !App.loading) unlockBuild(); }, 15000);
+        return;
+    }
     setStatus('building');
     let outText = '';
-    const p = App.building = spawn(PYTHON, [path.join(ROOT, 'kit', 'tools', 'build.py'), id], { cwd: ROOT });
+    const buildArgs = [path.join(ROOT, 'kit', 'tools', 'build.py'), id];
+    if (Preview) buildArgs.push('--preview-only');
+    const p = App.building = spawn(PYTHON, buildArgs, { cwd: ROOT });
     p.stdout.on('data', (d) => { outText += d; });
     p.stderr.on('data', (d) => { outText += d; });
     p.on('error', (e) => { outText += String(e); });
