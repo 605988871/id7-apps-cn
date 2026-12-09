@@ -2,7 +2,7 @@
   "id": "cn_edrive",
   "title": "eDrive",
   "description": "真实纯电续航（插电混动及 iX3 等纯电车）、实时电池功率、电芯与空调功耗、高压电池健康度（SOH）与能量、上次充电、充电记录、12 V 电池（电量、电压、运行状态、能量回收、历史记录）及主屏小组件；48 V 轻混车型显示 48 V 电池与 DC/DC 转换器",
-  "version": "2.11.21",
+  "version": "2.11.23",
   "autostart": true,
   "vendor": "custom",
   "loggingId": "OA9C",
@@ -425,6 +425,9 @@
       "type": "bool",
       "default": false
     },
+    {"key": "lowSocMode", "label": "Sport at a low charge (plug-in hybrid)", "type": "choice", "default": "off", "options": [["off", "Off"], ["sport", "Sport"], ["sportInd", "Sport Individual"], ["sportPlus", "Sport Plus"]]},
+    {"key": "lowSocAt", "label": "Low charge: switch at", "type": "number", "unit": "%", "default": 20, "steps": [10, 15, 20, 25, 30, 40, 50]},
+    {"key": "lowSocFrom", "label": "Low charge: switch from", "type": "choice", "default": "both", "options": [["both", "Electric and Hybrid"], ["electric", "Electric only"], ["hybrid", "Hybrid only"]]},
     {
       "key": "poll",
       "label": "Read charge every",

@@ -3848,3 +3848,10 @@ Battery Control at every start (plug-in hybrid)	每次启动时开启电池控�
 Lead vehicle gap	车距
 This car sends lead vehicle data (found by the app)	该车发送前车数据（由应用检测）
 Lead gap	车距
+Sport Plus	运动+
+Electric and Hybrid	纯电与混合动力
+Electric only	仅纯电
+Hybrid only	仅混合动力
+Low charge: switch at	低电量时切换点
+Low charge: switch from	低电量时从哪种模式切换
+Sport at a low charge (plug-in hybrid)	低电量时切换到运动模式（插电混动）

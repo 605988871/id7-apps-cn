@@ -2,7 +2,7 @@
   "id": "cn_live_data",
   "title": "Live Data",
   "description": "只读显示车辆及各控制单元的实时数据、带油耗成本的行车电脑，以及自定义仪表盘界面，其中一个可作主屏小组件",
-  "version": "1.2.15",
+  "version": "1.2.16",
   "vendor": "custom",
   "loggingId": "OA9D",
   "iconGlyph": "gauge",
@@ -90,6 +90,8 @@
       "statusTyreTemperature": "rs",
       "statusTargetTyrePressure": "rs"
     },
+    "de.bmw.infotainment.displaydataserver.DisplayDataServer": {"_optional": "the cluster's display data: its gear, raw (issue #301)", "functionalLibraryData": "rs"},
+    "de.bmw.infotainment.displaydata.DisplayDataServer2": {"_optional": "the cluster's display data: its gear, raw (issue #301)", "functionalLibraryData": "rs"},
     "de.bmw.powertrain.Powertrain": {
       "ActualValueRPMWheel": "s", "dataDisplayGearboxSecure": "s"
     },

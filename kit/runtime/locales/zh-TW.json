@@ -3775,5 +3775,12 @@
   "Cold starts": "冷啟動",
   "Lead vehicle gap": "車距",
   "This car sends lead vehicle data (found by the app)": "此車傳送前車資料（由應用程式偵測）",
-  "Lead gap": "車距"
+  "Lead gap": "車距",
+  "Sport Plus": "運動+",
+  "Electric and Hybrid": "純電與混合動力",
+  "Electric only": "僅純電",
+  "Hybrid only": "僅混合動力",
+  "Low charge: switch at": "低電量時切換點",
+  "Low charge: switch from": "低電量時從哪種模式切換",
+  "Sport at a low charge (plug-in hybrid)": "低電量時切換到運動模式（插電混動）"
 }
