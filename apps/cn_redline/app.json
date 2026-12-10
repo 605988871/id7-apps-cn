@@ -52,6 +52,7 @@
       "VehicleCondition": "s",
       "vehicleConditionNoCrc": "s"
     },
+    "de.bmw.infotainment.displaydataserver.DisplayDataServer": {"_optional": "the gear in the cluster's display data (a G8x manual's, issue #301)", "functionalLibraryData": "rs"},
     "de.bmw.powertrain.Powertrain": {
       "_optional": "the gear the cluster shows (a manual's only one, issue #301)",
       "dataDisplayGearboxSecure": "s"
