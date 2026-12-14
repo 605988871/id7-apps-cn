@@ -2,6 +2,12 @@
   "id": "cn_doom",
   "title": "Doom",
   "description": "在 iDrive 上运行 Doom（Freedoom: Phase 1）。主功能表含全部设置；游戏以全分辨率填满整屏，用 iDrive 旋钮操作；按 BACK 返回功能表并自动存档",
+  "texts": {
+    "zh-CN": {
+      "title": "毁灭战士",
+      "description": "在 iDrive 上运行 Doom（Freedoom: Phase 1）。支持全分辨率全屏显示和 iDrive 控制器操作。按返回键回到菜单并自动存档。"
+    }
+  },
   "version": "1.7.33",
   "vendor": "custom",
   "loggingId": "OA9F",
