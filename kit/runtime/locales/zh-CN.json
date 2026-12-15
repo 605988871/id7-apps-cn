@@ -3843,5 +3843,16 @@
   "Hybrid only": "仅混合动力",
   "Low charge: switch at": "低电量时切换点",
   "Low charge: switch from": "低电量时从哪种模式切换",
-  "Sport at a low charge (plug-in hybrid)": "低电量时切换到运动模式（插电混动）"
+  "Sport at a low charge (plug-in hybrid)": "低电量时切换到运动模式（插电混动）",
+  "How long the flasher stalk is held to stop the strobe": "拨钮按住多久停止闪烁",
+  "HUD setup on this hybrid": "本车混动车型的 HUD 设置",
+  "With Cluster functions' map on the HUD": "与仪表功能地图同时显示在 HUD 上",
+  "Indicators under the tach (turn signals, Auto Hold)": "转速表下方的指示灯（转向灯、自动驻车）",
+  "Indicators: colour": "指示灯：颜色",
+  "Indicators: the other arrow while one blinks": "指示灯：一侧闪烁时另一侧箭头",
+  "Indicators: gap between the arrows": "指示灯：箭头间距",
+  "Indicators: size": "指示灯：大小",
+  "Indicators: left / right": "指示灯：左右位置",
+  "Indicators: up / down": "指示灯：上下位置",
+  "Hybrid power reads (faster: more requests to the battery unit)": "混动功率读取频率（越快：向电池单元请求越多）"
 }
