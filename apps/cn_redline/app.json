@@ -2,7 +2,7 @@
   "id": "cn_redline",
   "title": "Redline",
   "description": "全屏转速表，含换挡灯、挡位、换挡评分与冷车转速保护；HUD 由 @biscotit 提供",
-  "version": "2.1.22",
+  "version": "2.1.24",
   "vendor": "custom",
   "autostart": true,
   "loggingId": "OA97",
@@ -1043,6 +1043,35 @@
       "group": "Units"
     },
     {
+      "key": "hudClockUnit",
+      "label": "Time on the HUD",
+      "type": "choice",
+      "default": "24",
+      "when": {
+        "hud": [
+          "on",
+          "test"
+        ],
+        "hudIndicators": [
+          true
+        ],
+        "hudIndMiddle": [
+          "clock"
+        ]
+      },
+      "options": [
+        [
+          "24",
+          "24 h"
+        ],
+        [
+          "12",
+          "12 h"
+        ]
+      ],
+      "group": "Units"
+    },
+    {
       "key": "hudPalette",
       "label": "HUD colours",
       "type": "choice",
@@ -1307,6 +1336,79 @@
       "group": "HUD: gauge"
     },
     {
+      "key": "hudIndMiddle",
+      "label": "Indicators: between the arrows",
+      "type": "choice",
+      "default": "hold",
+      "when": {
+        "hud": [
+          "on",
+          "test"
+        ],
+        "hudAll": [
+          true
+        ],
+        "hudIndicators": [
+          true
+        ]
+      },
+      "group": "HUD: indicators",
+      "options": [
+        [
+          "hold",
+          "Auto Hold"
+        ],
+        [
+          "clock",
+          "Time"
+        ],
+        [
+          "frost",
+          "Snowflake at 3 °C or colder"
+        ],
+        [
+          "off",
+          "Nothing"
+        ]
+      ]
+    },
+    {
+      "key": "hudIndClockColour",
+      "label": "Indicators: colour of the time",
+      "type": "choice",
+      "default": "white",
+      "when": {
+        "hud": [
+          "on",
+          "test"
+        ],
+        "hudAll": [
+          true
+        ],
+        "hudIndicators": [
+          true
+        ],
+        "hudIndMiddle": [
+          "clock"
+        ]
+      },
+      "group": "HUD: indicators",
+      "options": [
+        [
+          "white",
+          "White"
+        ],
+        [
+          "grey",
+          "Grey"
+        ],
+        [
+          "arrows",
+          "As the arrows"
+        ]
+      ]
+    },
+    {
       "key": "hudIndColour",
       "label": "Indicators: colour",
       "type": "choice",
@@ -1430,11 +1532,20 @@
       "group": "HUD: indicators",
       "steps": [
         50,
-        75,
+        60,
+        70,
+        80,
+        90,
         100,
-        125,
+        110,
+        120,
+        130,
+        140,
         150,
-        175,
+        160,
+        170,
+        180,
+        190,
         200
       ]
     },

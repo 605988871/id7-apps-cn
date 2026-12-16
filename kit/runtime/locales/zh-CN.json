@@ -3854,5 +3854,8 @@
   "Indicators: size": "指示灯：大小",
   "Indicators: left / right": "指示灯：左右位置",
   "Indicators: up / down": "指示灯：上下位置",
-  "Hybrid power reads (faster: more requests to the battery unit)": "混动功率读取频率（越快：向电池单元请求越多）"
+  "Hybrid power reads (faster: more requests to the battery unit)": "混动功率读取频率（越快：向电池单元请求越多）",
+  "Indicators: between the arrows": "指示灯：箭头之间",
+  "Indicators: colour of the time": "指示灯：时间颜色",
+  "Time on the HUD": "HUD 上的时间"
 }

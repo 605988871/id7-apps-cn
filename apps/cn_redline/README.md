@@ -65,9 +65,11 @@ aside and comes back when the route ends or the map goes off (issue #322).
 *Indicators* (HUD looks, Gauge, Show; off by default) puts a small strip under the tach: the turn signals as green
 arrows blinking with the car's (both with the hazards), and Auto Hold as an **A** in a ring, green while it holds the
 car and grey while it is on. Nothing on, nothing shown. Where there is no room under the tach (moved down, or BMW's
-speed or the directions in the way) it goes over it or beside it. The *Indicators* tab on HUD looks sets its look: the colour
+speed or the directions in the way) it goes over it or beside it. The *Indicators* tab on HUD looks sets what goes between the arrows (*Middle*: Auto Hold, the time
+in 24 or 12 h (Units), white, grey or in the arrows' colour, a snowflake at 3 °C or colder outside, or nothing; with the time or a snowflake the strip shows
+without a turn signal too) and its look: the colour
 (green, white, amber or blue), the other arrow while one blinks (off, or both arrows shown dim grey or white with the
-blinking one over its own), the gap between the arrows, its size, and Left / Right, Up / Down to move it from where
+blinking one over its own), the gap between the arrows, its size (50 to 200 % in steps of 10), and Left / Right, Up / Down to move it from where
 it goes by itself (anywhere on the HUD, as its top right corner; moved, it no longer steps aside for anything). The turn signals come from
 `Light.StatusFunctionsIndicators` (as Ambient Config's turn glow); Auto Hold from
 `VehicleStabilizationManagement.StandStillFunction` `statusAutoH`, not yet seen on a car: the log has
@@ -312,7 +314,6 @@ below list them by what they do.
 | Boost unit | bar / psi / kPa |
 | Oil, Water, Gearbox temperature | on / off each |
 | Cold-engine shift limit | on / off (the LIMIT readout while the cold guard holds the shift point down) |
-| Lead vehicle gap | off (default) / on, on cars that send `de.bmw.dass.GapVehicleAhead`: the gap distance only (time headway and relative speed are disabled). The tracker is ported from Cockpit+ (GPL-3.0) |
 | Launch time | on (default) / off: after a standing start, the 0-100 km/h (0-60 mph) time and its difference to your best, for 3 s ([Launch score](#launch-score)) |
 | Knock warning | on (default) / off: KNOCK when the engine pulls timing ([Knock](#knock)) |
 | Knock retard | off (default) / on: the degrees knock control takes, only while it takes some |

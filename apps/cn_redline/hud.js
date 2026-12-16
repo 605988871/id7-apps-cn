@@ -911,7 +911,12 @@ function start(ctx, src) {
     const dropSignals = () => { if (cr && sigLayer) cr.drop(sigLayer); sigLayer = 0; sigLast = ''; };
     const drawSignals = (playing) => {
         const on = settings.get('hudIndicators') === true && src.indicators;
-        const w = on ? HudSignals.viewOf(playing ? { turn: 'left', hold: 'holding', turnAt: 0 } : src.indicators(), Date.now()) : null;
+        if (!on) { if (sigLayer) dropSignals(); return; }
+        // its middle (hudIndMiddle): the snowflake needs the outside temperature (with the car's data only)
+        const st = sigLook || HudSignals.styleOf(settings);
+        const ex = st.middle === 'frost' && !playing && src.extras ? src.extras() : null;
+        const env = { outside: playing ? -2 : ex && ex.outside };
+        const w = HudSignals.viewOf(playing ? { turn: 'left', hold: 'holding', turnAt: 0 } : src.indicators(), Date.now(), st, env);
         if (!w) { if (sigLayer) dropSignals(); return; }
         if (!sigLayer) {
             if (monoMs() - sigFailedAt < NAV_RETRY_MS) return;
@@ -1387,7 +1392,7 @@ function start(ctx, src) {
     settings.onChange(safe('setting', (key) => {
         if (key === 'hudFps' && timer) { clearInterval(timer); timer = setInterval(tick, Math.round(1000 / fps())); log.info('hud: ' + fps() + ' fps'); return; }
         // the indicators' look: their layer made again (its size, place and colours) with the next frame
-        if (/^hudInd/.test(key)) { dropSignals(); return; }
+        if (/^hudInd/.test(key) || key === 'hudClockUnit') { dropSignals(); return; }
         if (HUD_KEYS.indexOf(key) < 0 && shown !== 'test') { first = true; return; }
         if (shown === 'test' && key !== 'hud') shown = '';         // redraw the pattern with the tach moved
         apply();
