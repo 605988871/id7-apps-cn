@@ -34,7 +34,7 @@ const used = {};
 src.replace(/settings\.(?:get|set)\('(hud[A-Za-z]*)'/g, (m, k) => { used[k] = true; return m; });
 src.replace(/on\('(hud[A-Za-z]*)'\)/g, (m, k) => { used[k] = true; return m; });
 Object.keys(used).forEach((k) => ok(declared[k], 'setting ' + k + ' is used but not in app.json'));
-Object.keys(declared).filter((k) => /^hud/.test(k)).forEach((k) => ok(used[k] || k === 'hudAll' || /hudLead|hudFps|hudSize|hudX|hudY|hudUnlit|hudStyle|hudPalette|hudChip|hudPeak|hudShake|hudLightStyle|hudTempsMode|hudTempUnit|hudBoostUnit|hudTorqueUnit|hudPowerUnit|hudHybridMode|hudHybridSetup|hudInd[A-Z]/.test(k) && src.indexOf("'" + k + "'") >= 0,
+Object.keys(declared).filter((k) => /^hud/.test(k)).forEach((k) => ok(used[k] || k === 'hudAll' || /hudLead|hudFps|hudSize|hudX|hudY|hudUnlit|hudStyle|hudPalette|hudChip|hudPeak|hudShake|hudLightStyle|hudTempsMode|hudTempUnit|hudBoostUnit|hudTorqueUnit|hudPowerUnit|hudHybridMode|hudHybridSetup|hudInd[A-Z]|hudIndicators/.test(k) && src.indexOf("'" + k + "'") >= 0,
     'setting ' + k + ' is in app.json but never read'));
 
 const settingsOf = (over) => ({
@@ -354,7 +354,7 @@ for (let t = 0; t < Hud.DEMO_MS * 3; t += 37) {
         && HS.autoHoldOf({ statusAutoH: 'AUTOH_NICHT_AKTIVIERT' }) === null && HS.autoHoldOf({ statusAutoH: 3 }) === null, 'Auto Hold: holding, on, off, no value');
     let t = 1000;
     const lines = [], ind = HS.start({ log: { info: (l) => lines.push(l) }, now: () => t }), h = ind.handlers();
-    ok(Object.keys(h).join() === 'de.bmw.body.Light,de.bmw.chassis.VehicleStabilizationManagement', 'one watch for each of its two interfaces');
+    ok(Object.keys(h).sort().join() === 'de.bmw.body.Light,de.bmw.chassis.VehicleStabilizationManagement,de.bmw.infotainment.vehicle.CDS2', 'its three interfaces, merged into the app\'s one watch each (main.js)');
     Object.keys(h).forEach((i) => ok(spec.signals[i] && Object.keys(h[i]).every((f) => spec.signals[i][f]), i + ': in app.json'));
     ok(HS.viewOf(ind.value(), t) === null, 'nothing on: nothing drawn');
     h['de.bmw.body.Light'].StatusFunctionsIndicators({ activeFunctionIndicateDirection: 'DAUERBLINKEN_LINKS' });
@@ -363,6 +363,27 @@ for (let t = 0; t < Hud.DEMO_MS * 3; t += 37) {
     w = HS.viewOf(ind.value(), t + HS.BLINK_MS / 2);
     ok(w && !w.left && !w.right, 'and dark for the blink\'s other half, the strip still there');
     ok(HS.viewOf(ind.value(), t + HS.BLINK_MS).left, 'and lit again');
+    // the car's lamp beat (Light.Indicators, the fifth comment on #323): the lit half restarts when the lamp comes on
+    // or on the car's sync, so the arrows keep in step with the cluster; the failed-bulb beat blinks twice as fast
+    const L = h['de.bmw.body.Light'];
+    t += 200; L.Indicators({ statusIndicateDirection: 'BLINKER_LINKS_EIN', statusIndicateDirectionStop: 'BLINKTAKT_LAEUFT_WEITER', frequencyIndicateDirection: 'NORMAL_MINUS_BLINKTAKT' });
+    ok(ind.value().turnAt === t && HS.viewOf(ind.value(), t + HS.BLINK_MS / 2 - 10).left, 'the lamp lit: the blink starts again from it');
+    t += 300; L.Indicators({ statusIndicateDirection: 'BLINKER_LINKS_EIN', statusIndicateDirectionStop: 'BLINKTAKT_LAEUFT_WEITER', frequencyIndicateDirection: 'NORMAL_MINUS_BLINKTAKT' });
+    ok(ind.value().turnAt === t - 300, 'the lamp still lit, no sync: the beat kept');
+    t += 100; L.Indicators({ statusIndicateDirection: 1, statusIndicateDirectionStop: 1, frequencyIndicateDirection: 1 });
+    ok(ind.value().turnAt === t, 'the car\'s sync (by number): restarted');
+    t += 330; L.Indicators({ statusIndicateDirection: 'BEIDE_BLINKER_AUS', statusIndicateDirectionStop: 'BLINKTAKT_LAEUFT_WEITER' });
+    ok(ind.value().turnAt === t - 330, 'the lamp off: nothing restarted');
+    t += 330; L.Indicators({ statusIndicateDirection: 'BLINKER_LINKS_EIN', statusIndicateDirectionStop: 'BLINKTAKT_LAEUFT_WEITER', frequencyIndicateDirection: 'DEFEKT_MINUS_BLINKTAKT' });
+    ok(ind.value().turnAt === t && ind.value().fast && HS.viewOf(ind.value(), t + HS.BLINK_MS / 4 + 10).left === false
+        && HS.viewOf(ind.value(), t + HS.BLINK_MS / 2 + 10).left === false, 'lit again: restarted; no period measured yet: the next flash waits for its edge');
+    ind.value().known = true;
+    ok(HS.viewOf(ind.value(), t + HS.BLINK_MS / 2 + 10).left, 'a period known: the failed-bulb beat played twice as fast');
+    ind.value().known = false;
+    L.Indicators({ statusIndicateDirection: 'BLINKER_LINKS_EIN', statusIndicateDirectionStop: 'BLINKTAKT_LAEUFT_WEITER', frequencyIndicateDirection: 'NORMAL_MINUS_BLINKTAKT' });
+    L.Indicators(null); L.Indicators('x'); L.Indicators({});
+    ok(!ind.value().fast && lines.filter((l) => /indicators: lamp/.test(l)).length >= 4, 'odd values: no harm; each raw value logged once');
+    t = 1000; ind.value().turnAt = t;
     h['de.bmw.chassis.VehicleStabilizationManagement'].StandStillFunction({ statusAutoH: 'AUTOH_AKTIVIERT_UND_HAELT_FAHRZEUG' });
     h['de.bmw.chassis.VehicleStabilizationManagement'].StandStillFunction({ statusAutoH: 'AUTOH_AKTIVIERT_UND_HAELT_FAHRZEUG' });
     ok(lines.filter((l) => /auto hold/.test(l)).length === 1, 'each Auto Hold value logged once');
@@ -446,6 +467,67 @@ for (let t = 0; t < Hud.DEMO_MS * 3; t += 37) {
     ok(cgr && cgr[0] < 170 && cgr[0] > 140, 'Time: grey (' + cgr + ')');
     ok(declared.hudIndClockColour && declared.hudIndClockColour.default === 'white' && declared.hudIndClockColour.when.hudIndMiddle[0] === 'clock', 'the time\'s colour: a setting, shown with the time in the middle');
     ok(/key === 'hudClockUnit'/.test(require('fs').readFileSync(require('path').join(__dirname, '../../apps/cn_redline/hud.js'), 'utf8')), '12 / 24 h: the strip drawn again');
+    // the sixth comment on #323: Comfort's own indicators (shown or not, and their look), Sport's kept
+    {
+        const store = { hudIndColour: 'green', hudIndicators: true, hudComfortMode: 'own' }, base = settingsOf(store);
+        const ps = { get: base.get, set: (k, v) => { store[k] = v; } };
+        const cv2 = Hud.profileView(ps, 'comfort');
+        cv2.set('hudIndColour', 'blue'); cv2.set('hudIndGap', 'close'); cv2.set('hudIndicators', false);
+        const sp = Hud.profileView(ps, 'sport');
+        ok(HS.styleOf(cv2).colour === 'blue' && HS.styleOf(cv2).gap === 'close' && cv2.get('hudIndicators') === false
+            && HS.styleOf(sp).colour === 'green' && HS.styleOf(sp).gap === 'normal' && sp.get('hudIndicators') === true, 'indicators: Comfort\'s own look and switch, Sport\'s kept');
+        ok(['hudIndicators', 'hudIndMiddle', 'hudIndColour', 'hudIndClockColour', 'hudIndIdle', 'hudIndGap', 'hudIndSize', 'hudIndX', 'hudIndY'].every((k) => Hud.PROFILE_KEYS.indexOf(k) >= 0), 'indicators: every setting a setup\'s own');
+    }
+    // the blink measured, then played (#323, 2026-12-16): the car's period from its lamp edges, kept for the next drive
+    {
+        const os = require('os'), dir = fs.mkdtempSync(path.join(os.tmpdir(), 'blink-'));
+        let tt = 5000; const ll = [];
+        const b = HS.start({ log: { info: (l) => ll.push(l) }, now: () => tt, dataDir: dir }), bh = b.handlers()['de.bmw.body.Light'];
+        ok(b.value().periodMs === HS.BLINK_MS, 'nothing measured yet: ' + HS.BLINK_MS + ' ms');
+        bh.StatusFunctionsIndicators({ activeFunctionIndicateDirection: 'DAUERBLINKEN_RECHTS' });
+        const lamp = (on) => bh.Indicators({ statusIndicateDirection: on ? 'BLINKER_RECHTS_EIN' : 'BEIDE_BLINKER_AUS', statusIndicateDirectionStop: 'BLINKTAKT_LAEUFT_WEITER', frequencyIndicateDirection: 'NORMAL_MINUS_BLINKTAKT' });
+        [0, 735, 745, 740, 738, 900].forEach((d, i) => { tt += d; lamp(true); tt += 300; lamp(false); tt -= 300; });
+        ok(Math.abs(b.value().periodMs - 740) <= 5, 'the car\'s period: the line through its edges (' + b.value().periodMs + ' ms; one late edge doesn\'t move it)');
+        const at = b.value().turnAt, w1 = HS.viewOf(b.value(), at + 360, HS.styleOf(settingsOf())), w2 = HS.viewOf(b.value(), at + 380, HS.styleOf(settingsOf()));
+        ok(w1.right && !w2.right, 'played at its period: lit for half of it (' + b.value().periodMs / 2 + ' ms)');
+        ok(HS.viewOf(b.value(), at + 360 - 40, HS.styleOf(settingsOf({ hudIndShift: 40 })) ).right === true && HS.viewOf(b.value(), at + 380 - 40, HS.styleOf(settingsOf({ hudIndShift: 40 }))).right === false, 'blink earlier by 40 ms: the edges come 40 ms sooner');
+        const kept = JSON.parse(fs.readFileSync(path.join(dir, 'blink.json'), 'utf8')).ms;
+        ok(Math.abs(kept - b.value().periodMs) < 10, 'kept for the next drive (' + kept + ' ms; saved again when it moves 10 ms or more)');
+        const ll2 = [], b2 = HS.start({ log: { info: (l) => ll2.push(l) }, now: () => tt, dataDir: dir });
+        ok(b2.value().periodMs === kept && ll2.some((l) => /measured before/.test(l)), 'the next drive starts with it');
+        bh.StatusFunctionsIndicators({ activeFunctionIndicateDirection: 'BLINKEN_AUS' });
+        ok(ll.some((l) => /lamp beat seen/.test(l)), 'the log says the car sent its beat');
+        // a car that sends no lamp edges: the turn signal's start and the period it has, said once in the log
+        const ll3 = []; let t3 = 0;
+        const b3 = HS.start({ log: { info: (l) => ll3.push(l) }, now: () => t3 }), bh3 = b3.handlers()['de.bmw.body.Light'];
+        bh3.StatusFunctionsIndicators({ activeFunctionIndicateDirection: 'DAUERBLINKEN_LINKS' });
+        t3 = 3500; b3.value(); b3.value();
+        ok(ll3.filter((l) => /no lamp beat/.test(l)).length === 1 && b3.value().periodMs === HS.BLINK_MS, 'no edges from the car: ' + HS.BLINK_MS + ' ms from the start, said once');
+        // a car with no lamp message but CDS2's statusIndicate (#323): its beat measured the same way
+        {
+            const l4 = []; let t4 = 10000;
+            const b4 = HS.start({ log: { info: (l) => l4.push(l) }, now: () => t4 }), h4 = b4.handlers();
+            ok(!!(h4['de.bmw.infotainment.vehicle.CDS2'] && h4['de.bmw.infotainment.vehicle.CDS2'].statusIndicate), 'CDS2 statusIndicate watched (merged with the g-force fields in main.js)');
+            h4['de.bmw.body.Light'].StatusFunctionsIndicators({ activeFunctionIndicateDirection: 'DAUERBLINKEN_LINKS' });
+            const cds = (n) => h4['de.bmw.infotainment.vehicle.CDS2'].statusIndicate({ statusIndicateDirection: n });
+            [0, 690, 692, 688, 690, 691].forEach((d) => { t4 += d; cds(1); t4 += 345; cds(0); t4 -= 345; });
+            ok(Math.abs(b4.value().periodMs - 690) <= 3 && b4.value().edges === 6, 'CDS2: the car\'s period from its on / off (' + b4.value().periodMs + ' ms, ' + b4.value().edges + ' edges)');
+            const at4 = b4.value().turnAt;
+            ok(HS.viewOf(b4.value(), at4 + 330, HS.styleOf(settingsOf())).left && !HS.viewOf(b4.value(), at4 + 360, HS.styleOf(settingsOf())).left, 'CDS2: played in step with it');
+            t4 += 100; cds(255);
+            ok(b4.value().edges === 6, 'CDS2 255 (no value): nothing');
+            ok(l4.some((l) => /lamp \(CDS2\) 1/.test(l)) && l4.some((l) => /lamp beat seen/.test(l)), 'CDS2: its values and the beat in the log');
+            // a car sending both: the first source of a signal is used, the other left alone (no mixed delays)
+            const b5 = HS.start({ now: () => t4 }), h5 = b5.handlers();
+            h5['de.bmw.body.Light'].StatusFunctionsIndicators({ activeFunctionIndicateDirection: 'DAUERBLINKEN_RECHTS' });
+            const lamp5 = (on) => h5['de.bmw.body.Light'].Indicators({ statusIndicateDirection: on ? 'BLINKER_RECHTS_EIN' : 'BEIDE_BLINKER_AUS', statusIndicateDirectionStop: 'BLINKTAKT_LAEUFT_WEITER', frequencyIndicateDirection: 'NORMAL_MINUS_BLINKTAKT' });
+            const cds5 = (n) => h5['de.bmw.infotainment.vehicle.CDS2'].statusIndicate({ statusIndicateDirection: n });
+            [0, 740, 740, 740].forEach((d) => { t4 += d; lamp5(true); t4 += 120; cds5(2); t4 += 250; lamp5(false); cds5(0); t4 -= 370; });
+            ok(b5.value().edges === 4 && Math.abs(b5.value().lastEdge - t4) < 1, 'both sent: the lamp message\'s edges only (' + b5.value().edges + ')');
+        }
+        // (Node 8, the car's: no fs.rmSync)
+        fs.readdirSync(dir).forEach((f) => fs.unlinkSync(path.join(dir, f))); fs.rmdirSync(dir);
+    }
     const sizes = declared.hudIndSize.steps;
     ok(sizes[0] === 50 && sizes[sizes.length - 1] === 200 && sizes.every((v, i) => !i || v - sizes[i - 1] === 10), 'size: 50 to 200 % in steps of 10');
     ok(declared.hudClockUnit && declared.hudClockUnit.group === 'Units' && declared.hudClockUnit.default === '24', 'the time: 24 h unless Units says 12 h');
@@ -661,6 +743,9 @@ for (let t = 0; t < Hud.DEMO_MS * 3; t += 37) {
         'place: down to 40 %, right to +280, down to +220 (and no further)');
     // Minimal's dots can go up over BMW's own ramp (2026-11-10, an X3 M40i): Up reaches -120, and the empty top of its
     // picture isn't counted as off the glass
+    // #325: bigger (up to 200 %: the scene's whole width) and higher (-140: the scene's top)
+    ok(at({ hudSize: 200 }).w === 800 && at({ hudSize: 200 }).x === 0 && at({ hudSize: 250 }).w === 800 && at({ hudY: -140 }).y === 0 && at({ hudY: -200 }).y === 0
+        && declared.hudSize.steps.slice(-1)[0] === 200 && declared.hudY.steps[0] === -140, 'place: up to 200 % and -140 (' + JSON.stringify(at({ hudSize: 200, hudY: -140 })) + ')');
     ok(at({ hudY: -120 }).y === 20 && Hud.outsideGlass(at({ hudY: -60 }), 'minimal').top === 11 && Hud.outsideGlass(at({ hudY: -40 }), 'minimal').top === undefined, 'place: Minimal up to -120, only its empty top (above the D / S / M letter) not counted off the glass');
     // reaction time: a slow climb takes the lead as asked; a fast one only the 800 rpm it really had
     ok(Hud.reactionMs({ rate: 1000, target: 6000, lead: 300 }, 6000) === 300, 'reaction: on time at 1000 rpm/s');

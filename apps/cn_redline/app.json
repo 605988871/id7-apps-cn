@@ -2,7 +2,7 @@
   "id": "cn_redline",
   "title": "Redline",
   "description": "全屏转速表，含换挡灯、挡位、换挡评分与冷车转速保护；HUD 由 @biscotit 提供",
-  "version": "2.1.24",
+  "version": "2.1.28",
   "vendor": "custom",
   "autostart": true,
   "loggingId": "OA97",
@@ -35,9 +35,10 @@
       "DataPowerTrain2": "s"
     },
     "de.bmw.infotainment.vehicle.CDS2": {
-      "_optional": "g-force on the HUD",
+      "_optional": "g-force on the HUD, and the turn signal's beat where the car has no lamp message",
       "statusLongitudinalAccelerationMassCenter": "rs",
-      "statusLateralAccelerationMassCenter": "rs"
+      "statusLateralAccelerationMassCenter": "rs",
+      "statusIndicate": "s"
     },
     "de.bmw.infrastructure.EnvironmentalInformation": {
       "_optional": "outside temperature on the HUD",
@@ -154,7 +155,8 @@
     },
     "de.bmw.body.Light": {
       "_optional": "the HUD's turn signal arrows",
-      "StatusFunctionsIndicators": "s"
+      "StatusFunctionsIndicators": "s",
+      "Indicators": "s"
     },
     "de.bmw.chassis.VehicleStabilizationManagement": {
       "_optional": "the HUD's Auto Hold sign",
@@ -1409,6 +1411,49 @@
       ]
     },
     {
+      "key": "hudIndShift",
+      "label": "Indicators: blink earlier by (to match the cluster)",
+      "type": "number",
+      "unit": "ms",
+      "default": 0,
+      "labels": {
+        "0": "As the car"
+      },
+      "when": {
+        "hud": [
+          "on",
+          "test"
+        ],
+        "hudAll": [
+          true
+        ],
+        "hudIndicators": [
+          true
+        ]
+      },
+      "steps": [
+        -200,
+        -160,
+        -120,
+        -80,
+        -60,
+        -40,
+        -20,
+        0,
+        20,
+        40,
+        60,
+        80,
+        100,
+        120,
+        160,
+        200,
+        250,
+        300
+      ],
+      "group": "HUD: indicators"
+    },
+    {
       "key": "hudIndColour",
       "label": "Indicators: colour",
       "type": "choice",
@@ -2309,7 +2354,14 @@
         100,
         110,
         120,
-        130
+        130,
+        140,
+        150,
+        160,
+        170,
+        180,
+        190,
+        200
       ],
       "group": "HUD: place"
     },
@@ -2375,6 +2427,7 @@
         ]
       },
       "steps": [
+        -140,
         -120,
         -100,
         -80,

@@ -2,7 +2,7 @@
   "id": "cn_dyno",
   "title": "Virtual Dyno",
   "description": "由全油门加速得出的功率与扭矩曲线，可保存并对比",
-  "version": "1.6.15",
+  "version": "1.7.0",
   "vendor": "custom",
   "loggingId": "OA98",
   "iconGlyph": "dyno",
@@ -26,6 +26,20 @@
     },
     "de.bmw.infotainment.drivingexcitement.FES": {
       "statusActualValueTorque2": "rs"
+    },
+    "de.bmw.infrastructure.EnvironmentalInformation": {
+      "_optional": "the outside temperature (air density, correction to standard air)",
+      "ExteriorTemperature": "s"
+    },
+    "com.harman.infotainment.systemfunctions.tasu.tasu.InternalTasu": {
+      "_optional": "the outside air pressure from the engine unit (air density, correction to standard air)",
+      "_instances": "SystemFunctionsInternalTasuInst1",
+      "_methods": [
+        "sendTasuRequest"
+      ],
+      "_broadcasts": [
+        "sendTasuResponse"
+      ]
     }
   },
   "screens": [
@@ -125,6 +139,42 @@
         18,
         20,
         25
+      ]
+    },
+    {
+      "key": "calc",
+      "label": "Calculation",
+      "type": "choice",
+      "default": "classic",
+      "options": [
+        [
+          "classic",
+          "As before 1.7 (the acceleration sensor alone)"
+        ],
+        [
+          "full",
+          "1.7 model, being tried on cars: spinning parts, road slope, the sensor anchored to the wheel speed"
+        ]
+      ]
+    },
+    {
+      "key": "air",
+      "label": "Correct to standard air",
+      "type": "choice",
+      "default": "off",
+      "options": [
+        [
+          "off",
+          "Off (no engine unit requests)"
+        ],
+        [
+          "sae",
+          "SAE J1349 (pressure from the engine unit)"
+        ],
+        [
+          "din",
+          "DIN 70020"
+        ]
       ]
     },
     {

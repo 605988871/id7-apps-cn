@@ -3871,3 +3871,12 @@ Hybrid power reads (faster: more requests to the battery unit)	混动功率读�
 Indicators: between the arrows	指示灯：箭头之间
 Indicators: colour of the time	指示灯：时间颜色
 Time on the HUD	HUD 上的时间
+
+Police: flashes on one side before the other	警灯：先闪一侧再闪另一侧
+Strobe: flashes a second (Max: about 5)	频闪：每秒闪烁次数（最多约 5）
+Strobe: how long each flash is lit	频闪：每次点亮时长
+Tyre sensor details (ID, battery, state)	胎压传感器详情（ID、电量、状态）
+Calculation	计算方式
+Correct to standard air	按标准大气校正
+Indicators: blink earlier by (to match the cluster)	指示灯：提前闪烁（与仪表同步）
+Engine page refresh	发动机页面刷新
