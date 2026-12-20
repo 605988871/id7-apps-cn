@@ -3880,3 +3880,9 @@ Calculation	计算方式
 Correct to standard air	按标准大气校正
 Indicators: blink earlier by (to match the cluster)	指示灯：提前闪烁（与仪表同步）
 Engine page refresh	发动机页面刷新
+Indicators: blind spot warnings (beside the arrows)	指示灯：侧后方预警（箭头旁）
+Readouts: a place of their own (their own size and position)	读数：独立布局（单独设置大小与位置）
+Readouts: left / right	读数：左右位置
+Readouts: size	读数：大小
+Readouts: up / down	读数：上下位置
+This car has the blind spot warning (found by the app)	本车有侧后方预警（应用检测到）
