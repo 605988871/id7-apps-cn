@@ -7,7 +7,7 @@
       "title": "换挡转速"
     }
   },
-  "version": "2.1.35",
+  "version": "2.2.2",
   "vendor": "custom",
   "autostart": true,
   "loggingId": "OA97",
@@ -370,6 +370,57 @@
       ]
     },
     {
+      "key": "hudMEnabled",
+      "label": "Enable M mode in HUD",
+      "type": "bool",
+      "default": false,
+      "when": {
+        "hud": [
+          "on",
+          "test"
+        ]
+      }
+    },
+    {
+      "key": "hudMMode",
+      "label": "In M Mode SPORT / TRACK",
+      "type": "choice",
+      "default": "hide",
+      "when": {
+        "hud": [
+          "on",
+          "test"
+        ],
+        "hudAll": [
+          true
+        ],
+        "hudMEnabled": [
+          true
+        ]
+      },
+      "aliases": {
+        "nogauge": "custom"
+      },
+      "options": [
+        [
+          "hide",
+          "Don't show"
+        ],
+        [
+          "custom",
+          "Custom"
+        ]
+      ],
+      "group": "HUD: place"
+    },
+    {
+      "key": "hudMSetup",
+      "label": "M Mode HUD layout",
+      "type": "object",
+      "default": {},
+      "hidden": true
+    },
+    {
       "key": "hudWithMap",
       "label": "With Cluster functions' map on the HUD",
       "type": "choice",
@@ -431,6 +482,45 @@
           "Off"
         ]
       ]
+    },
+    {
+      "key": "hudNavSize",
+      "label": "Directions: size",
+      "type": "number",
+      "unit": "%",
+      "default": 100,
+      "when": {
+        "hud": [
+          "on",
+          "test"
+        ],
+        "hudNav": [
+          "route",
+          "near"
+        ],
+        "advanced": [
+          true
+        ]
+      },
+      "steps": [
+        50,
+        60,
+        70,
+        80,
+        90,
+        100,
+        110,
+        120,
+        130,
+        140,
+        150,
+        160,
+        170,
+        180,
+        190,
+        200
+      ],
+      "group": "Advanced"
     },
     {
       "key": "hudNavX",
@@ -1960,25 +2050,6 @@
       "group": "HUD: readouts"
     },
     {
-      "key": "hudShowHeadway",
-      "label": "Lead vehicle gap",
-      "type": "bool",
-      "default": false,
-      "when": {
-        "hud": [
-          "on",
-          "test"
-        ],
-        "hudAll": [
-          true
-        ],
-        "hudHeadwaySeen": [
-          true
-        ]
-      },
-      "group": "HUD: readouts"
-    },
-    {
       "key": "hudShowLimit",
       "label": "Cold-engine shift limit",
       "type": "bool",
@@ -2357,13 +2428,6 @@
     {
       "key": "hudBlindSeen",
       "label": "This car has the blind spot warning (found by the app)",
-      "type": "bool",
-      "default": false,
-      "hidden": true
-    },
-    {
-      "key": "hudHeadwaySeen",
-      "label": "This car sends lead vehicle data (found by the app)",
       "type": "bool",
       "default": false,
       "hidden": true
@@ -2919,6 +2983,32 @@
         ]
       },
       "group": "Advanced"
+    },
+    {
+      "key": "hudShowHeadway",
+      "label": "Lead vehicle gap",
+      "type": "bool",
+      "default": false,
+      "when": {
+        "hud": [
+          "on",
+          "test"
+        ],
+        "hudAll": [
+          true
+        ],
+        "hudHeadwaySeen": [
+          true
+        ]
+      },
+      "group": "HUD: readouts"
+    },
+    {
+      "key": "hudHeadwaySeen",
+      "label": "This car sends lead vehicle data (found by the app)",
+      "type": "bool",
+      "default": false,
+      "hidden": true
     }
   ]
 }

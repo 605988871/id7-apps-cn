@@ -1635,6 +1635,7 @@
   "Drive mode": "驾驶模式",
   "Hold Open / Close": "保持打开/关闭",
   "On · sent again every 15 s": "开启：每 15 秒重新发送",
+  "On · sent again every 5 s (open sooner after start)": "开启：每 5 秒重新发送（启动后更快打开）",
   "Off · the car takes over after ~20 s": "关闭：约 20 秒后由车辆控制",
   "Close: hand back above": "关闭解除转速",
   "Never (not recommended)": "从不（不建议）",
@@ -3871,5 +3872,11 @@
   "Readouts: left / right": "读数：左右位置",
   "Readouts: size": "读数：大小",
   "Readouts: up / down": "读数：上下位置",
-  "This car has the blind spot warning (found by the app)": "本车有侧后方预警（应用检测到）"
+  "This car has the blind spot warning (found by the app)": "本车有侧后方预警（应用检测到）",
+  "Enable M mode in HUD": "启用 HUD 中的 M 模式",
+  "In M Mode SPORT / TRACK": "M 模式 运动/赛道",
+  "M Mode HUD layout": "M 模式 HUD 布局",
+  "Directions: size": "路线：大小",
+  "Steering wheel: Cancel hold 4 s": "方向盘：按住取消键 4 秒",
+  "Exhaust flap · hold Cancel 4 s: open / back": "排气阀门：按住取消键 4 秒打开/回位"
 }
