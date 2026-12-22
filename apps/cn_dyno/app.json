@@ -2,7 +2,7 @@
   "id": "cn_dyno",
   "title": "Virtual Dyno",
   "description": "由全油门加速得出的功率与扭矩曲线，可保存并对比",
-  "version": "1.7.0",
+  "version": "1.7.1",
   "vendor": "custom",
   "loggingId": "OA98",
   "iconGlyph": "dyno",
@@ -347,5 +347,31 @@
     "zh-CN": {
       "title": "虚拟马力机"
     }
+  },
+  "config": {
+    "comment": "baro: the outside air pressure, kPa, read from the engine unit (baroEcu, decimal: 18 = DME 0x12) as Drag Timer and Car Vitals do, every 5 min at most and never during a pull; candidates in order, the first plausible one wins.",
+    "baroEcu": 18,
+    "baro": [
+      {
+        "did": "F433",
+        "bytes": 1,
+        "at": 0,
+        "factor": 1,
+        "offset": 0,
+        "min": 50,
+        "max": 115,
+        "note": "OBD PID 0x33 barometric pressure, kPa"
+      },
+      {
+        "obd": "33",
+        "bytes": 1,
+        "at": 0,
+        "factor": 1,
+        "offset": 0,
+        "min": 50,
+        "max": 115,
+        "note": "OBD service 01 PID 0x33 (same as F433)"
+      }
+    ]
   }
 }

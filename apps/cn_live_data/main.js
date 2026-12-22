@@ -282,6 +282,8 @@ mgu.run({
             if (u.addr === 0x12) {
                 Object.keys(STD.OBD).forEach((k) => add(k, STD.OBD[k], 'obd'));
                 Object.keys(STD.INFO).forEach((k) => add(k, STD.INFO[k], 'std'));
+                // the misfire monitors (#344): only for the Useful lists, a full list doesn't ask them one by one
+                if (energy) Object.keys(STD.MON).forEach((k) => add(k, STD.MON[k], 'std'));
             }
             const c = catalog(u.sgbd);
             if (c && (energy || !c.builtin || !USEFUL.bySgbd[u.sgbd])) { // curated battery catalogs are reserved for Energy
@@ -320,7 +322,10 @@ mgu.run({
             if (!groups) return (u.useful = null);
             // and the engine unit's cylinders past the engine's own count (one engine unit, the count known: cylCheck())
             const fits = (item) => (!item.only || (item.only === 'twin') === two)
-                && !(u.addr === 0x12 && !two && cylinders && item.cyl > cylinders && !u.demo);
+                && !(u.addr === 0x12 && !two && cylinders && item.cyl > cylinders && !u.demo)
+                // (an entry checked for some unit types only: on another, the same identifier may mean something else; the
+                // unit's own type, not the closest catalog it may be read with: an N55's MEVD17 gets DME8FF_R's)
+                && (!item.sgbd || item.sgbd.indexOf(u.variant) >= 0);
             const index = {};
             rowsOf(u, true).forEach((row) => { index[row.key + '/' + row.field] = row; });
             const find = (c) => index[c.indexOf('/') > 0 ? c : c + '/0'];
@@ -328,7 +333,9 @@ mgu.run({
                 const items = g.items.filter(fits).map((item) => {
                     if (item.all) return { item, cands: [], parts: null, members: [] };
                     const cands = (item.c || []).map(find).filter(Boolean), parts = item.minus ? item.minus.map(find) : null;
-                    return (parts ? parts.every(Boolean) : cands.length) ? { item, cands, parts } : null;
+                    // with: read along, where this unit has it (the knocks this drive: knock control's retard)
+                    const along = !item.withSgbd || item.withSgbd.indexOf(u.variant) >= 0 ? (item.with || []).map(find).filter(Boolean) : [];
+                    return (parts ? parts.every(Boolean) : cands.length) ? { item, cands, parts, along } : null;
                 }).filter(Boolean);
                 // an "all" entry (every cylinder's misfires): the entries before it whose name starts with its prefix,
                 // read as its parts; one with fewer than two of them is left out
@@ -791,13 +798,16 @@ mgu.run({
         // drive); with the trip computer off, from each time the car is switched on. The Engine page resets them too.
         const dc = new TRIPS.Counts();
         const COUNTED = {};                // identifier -> 'rise' / 'onset'
-        USEFUL[0x12].concat(USEFUL.BANK2(4)).forEach((g) => g.items.forEach((it) => { if (it.count) COUNTED[it.c[0]] = it.count; }));
+        // (the engine unit's misfire monitors, std.js MON: its own count of the driving cycle, #344)
+        USEFUL[0x12].concat(USEFUL.BANK2(4)).forEach((g) => g.items.forEach((it) => {
+            if (it.count) it.c.forEach((c) => { COUNTED[c] = STD.MON[c] ? 'cycle' : it.count; });
+        }));
         const countKey = (u, key) => (u.demo ? 'demo:' : '') + hex(u.addr) + ':' + key;
         let demoSeed = DEMO.DRIVE;        // the demo car's drive so far, until reset by hand
         /** an Engine page entry that is one of the totals (or all cylinders' of them) */
         const isTotal = (ur) => !!ur.item.count || !!(ur.members && ur.members.some((m) => m.item.count));
         function driveReset(why, byHand) {
-            dc.reset();
+            dc.reset(undefined, byHand);
             if (byHand) demoSeed = null;
             // a gauge of a total: its scale, peak and trace start again
             [ranges, peaks, traces].forEach((m) => Array.from(m.keys()).forEach((k) => { if (/ this drive/.test(k)) m.delete(k); }));
@@ -805,7 +815,21 @@ mgu.run({
             changed();
         }
         /** a reading of the engine unit's (or bank 2's) added to this drive's totals */
+        // a knock (#344): the knock flag set, or knock control pulling the ignition KNOCK_DEG or more (554C, the mean of the
+        // cylinders' retards, on the unit types whose SGBD gives it that meaning: useful.js KNOCK_SGBD), as Redline's knock warning: the flag is only set for a moment and is
+        // seldom caught between two readings, the retard stays a while. Each start of either counts once.
+        const KNOCK_DEG = 2.25;
         function countFeed(u, row) {
+            if ((row.key === '4A36' || (row.key === '554C' && USEFUL.KNOCK_SGBD.indexOf(u.variant) >= 0)) && (u.addr === 0x12 || u.addr === 0x13)) {
+                const x = (valuesOf(u, row) || [])[0];
+                if (!x || x.why || typeof x.value !== 'number') return;
+                const kn = u.knock || (u.knock = { flag: 0, retard: 0 });
+                if (row.key === '4A36') kn.flag = x.raw ? 1 : 0; else kn.retard = x.value >= KNOCK_DEG ? 1 : 0;
+                const k = countKey(u, '4A36');
+                if (u.demo && demoSeed && demoSeed['4A36'] && !dc.has(k)) dc.set(k, demoSeed['4A36']);
+                dc.feed(k, 'onset', kn.flag || kn.retard ? 1 : 0);
+                return;
+            }
             const mode = COUNTED[row.key];
             if (!mode || (u.addr !== 0x12 && u.addr !== 0x13)) return;
             const x = (valuesOf(u, row) || [])[0], k = countKey(u, row.key);
@@ -1101,7 +1125,8 @@ mgu.run({
         async function ask(u, sid, id, e) {
             if (u.demo) { await sleep(40); return DEMO.reply(u.addr, sid, id, e ? need(e) : 1, e); }
             if (sid === 0x22) return link.read(u.addr, id);
-            return link.physical(u.addr, sid, [id], 1500, (r) => (r[0] === sid + 0x40 && r[1] === id) || (r[0] === 0x7F && r[1] === sid));
+            // (service 06, the misfire monitors: the engine unit takes longer over those, as M Vitals found)
+            return link.physical(u.addr, sid, [id], sid === 0x06 ? 4000 : 1500, (r) => (r[0] === sid + 0x40 && r[1] === id) || (r[0] === 0x7F && r[1] === sid));
         }
 
         /** OBD service 01 asks which PIDs the engine unit has before any of them (bit maps 00, 20, 40 ...) */
@@ -1166,8 +1191,9 @@ mgu.run({
         function liveJob(fg) {
             const pg = fg ? current() : null, its = fg ? itemsOf(pg) : widgetItems();
             // what is shown: [unit, rows to ask] (a screen, the widget: each value from its own unit; a list: its rows in sight)
-            const rowAsks = (u, r) => (r.header || r.sig ? [] : r.useful ? usefulRows(u, r.useful) : [r]);
-            const shown = its.length ? its.filter((x) => x.unit).map((x) => [x.unit, x.useful ? usefulRows(x.unit, x.useful) : x.row ? [x.row] : []])
+            const asks = (u, ur) => usefulRows(u, ur).concat(ur.along || []);
+            const rowAsks = (u, r) => (r.header || r.sig ? [] : r.useful ? asks(u, r.useful) : [r]);
+            const shown = its.length ? its.filter((x) => x.unit).map((x) => [x.unit, x.useful ? asks(x.unit, x.useful) : x.row ? [x.row] : []])
                 : pg && pg.group === 'energy' ? shownRows(pg).filter((r) => r.unit).map((r) => [r.unit, rowAsks(r.unit, r)])
                     : pg && pg.unit && !pg.unit.sig ? shownRows(pg).map((r) => [r.unit || pg.unit, rowAsks(r.unit || pg.unit, r)]) : [];
             // the fuel signal's l/h shown but its scaling not learned yet, or the trip computer needing a fuel figure:
