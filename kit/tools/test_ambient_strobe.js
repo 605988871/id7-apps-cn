@@ -68,6 +68,7 @@ function fakeCar(car, o, clock) {
             if ((car === 'fn' || car === 'fnflm') && sid === 0x2E) {
                 if (data[0] !== 0xD5 || data[1] !== 0x42 || data.length !== 6) return [0x7F, 0x2E, 0x13];
                 if (session[0x40] !== 0x03) return [0x7F, 0x2E, 0x7F];
+                if (opt.refuseFn && (data[4] || data[5]) && opt.refuseFn(data)) return [0x7F, 0x2E, 0x22];
                 if (opt.refuseAfter != null && sent.filter((x) => / 2E D5 42/.test(x)).length > opt.refuseAfter) return [0x7F, 0x2E, 0x22];
                 return [0x6E, 0xD5, 0x42];
             }
@@ -166,6 +167,49 @@ const writes = (diag, a) => diag.sent.filter((x) => x.indexOf(hex([a]) + ' 31 01
         await s.find(); diag.sent.length = 0;
         await s.start({});
         ok(/refused \(NRC 22\)/.test(s.note) && diag.sent[diag.sent.length - 1] === '40 10 01', 'light functions refused: stopped, the session dropped');
+    }
+    // one flash's answer lost (#347): the run goes on; no answer any more: it ends
+    {
+        let n = 0;
+        const { s, diag } = make('fn');
+        await s.find(); diag.sent.length = 0;
+        const fn = s._fn.bind(s); s._fn = async (name, on) => (on && ++n === 3 ? 'no answer' : fn(name, on));
+        const run = s.start({}); stopAfter(s, diag, 8); await run;
+        ok(n > 4 && /stopped$/.test(s.note), 'one answer lost: asked again, the run goes on (' + n + ' flashes, ' + s.note + ')');
+        s._fn = async (name, on) => (on ? 'no answer' : fn(name, on)); s._clock.t += 60000;
+        await s.start({});
+        ok(/refused \(no answer\)/.test(s.note) && s.running === null, 'no answer three times: ended (' + s.note + ')');
+    }
+    // no answer at either address (the head unit's start, #347): not the same as none, the app looks again later
+    {
+        const { s } = make('none');
+        s._probeFn = async () => null; await s.find();
+        ok(s.kind === null && s.unanswered === true, 'no answer: said, to be looked for again');
+        s._probeFn = async (ms, at) => (at === 0x10 ? [0x7F, 0x22, 0x31] : null); await s.find();
+        ok(s.unanswered === false, 'refused: not looked for again');
+    }
+    // the app: no search for the ambient lights in the middle of a run or on its tab, only moving lights paused there (#347)
+    {
+        const main = require('fs').readFileSync(path.join(__dirname, '..', '..', 'apps', 'cn_ambient_config', 'main.js'), 'utf8');
+        ok(/if \(!lights\.held\) return search\(\);/.test(main) && /< SEEN_MS && \(paused \|\| animating\(\)\)/.test(main), 'main.js: the search waits, a still colour is not paused');
+    }
+    // the high beam refused (#341): the light show goes on with the others; every light refused: ended, and the other ways to
+    // the lamps looked at for the log, reads only, once
+    {
+        const { s, diag } = make('fn', { refuseFn: (d) => d[3] === 5 });
+        await s.find(); diag.sent.length = 0;
+        await s.show({});
+        const lit = fns(diag).filter((x) => x[3]).map((x) => x[1]);
+        ok(lit.filter((x) => x === 5).length === 1 && lit.indexOf(9) >= 0 && lit.indexOf(8) >= 0 && /done/.test(s.note), 'high beam refused: asked once, the show goes on with the other lights (' + s.note + ')');
+    }
+    {
+        const { s, diag } = make('fn', { refuseFn: () => true });
+        await s.find(); diag.sent.length = 0;
+        await s.start({});
+        const left = diag.sent.indexOf('40 10 01'), after = diag.sent.slice(left + 1);
+        ok(/refused \(NRC 22\)/.test(s.note) && s.running === null && after.length === 8 && after.every((x) => / 22 /.test(x)), 'every flash refused: the session dropped, then only reads (' + after.length + ')');
+        diag.sent.length = 0; await s.start({});
+        ok(diag.sent[diag.sent.length - 1] === '40 10 01', 'the other ways are looked at once');
     }
     {
         const { s, diag } = make('fn');

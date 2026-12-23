@@ -7,7 +7,7 @@
       "title": "换挡转速"
     }
   },
-  "version": "2.2.3",
+  "version": "2.2.5",
   "vendor": "custom",
   "autostart": true,
   "loggingId": "OA97",
@@ -2003,6 +2003,22 @@
       "label": "Gearbox",
       "type": "bool",
       "default": true,
+      "when": {
+        "hud": [
+          "on",
+          "test"
+        ],
+        "hudAll": [
+          true
+        ]
+      },
+      "group": "HUD: readouts"
+    },
+    {
+      "key": "hudShowIat",
+      "label": "Intake air temperature (from the engine unit)",
+      "type": "bool",
+      "default": false,
       "when": {
         "hud": [
           "on",

@@ -8,7 +8,14 @@ module.exports = {
   ],
   "de.bmw.body.Light": [
    "Indicators",
-   "StatusFunctionsIndicators"
+   "LampExterior2",
+   "StatusFunctionsIndicators",
+   "StatusFunctionsIndicators2"
+  ],
+  "de.bmw.body.interiorillumination.AmbientLight": [
+   "ambientLightActive",
+   "brightnessAmbientLight",
+   "currentInteriorLightProfile"
   ],
   "de.bmw.body.steeringwheelcomfort.SteeringWheelClimate": [
    "heatingState"
@@ -29,6 +36,9 @@ module.exports = {
    "DataFrontVehicle",
    "DataFrontVehicleExtended",
    "GapVehicleDrivingAhead"
+  ],
+  "de.bmw.dass.driverassistanceapplications.LateralCollisionAvoidance": [
+   "lateralCollisionAvoidanceQualifiers"
   ],
   "de.bmw.infotainment.KombiIF": [
    "statusBordcomputerAverage",
@@ -84,6 +94,7 @@ module.exports = {
    "statusPowerRelativHybrid"
   ],
   "de.bmw.infotainment.drivingexcitement.FES": [
+   "displaySportPowertrain",
    "statusActualValueTorque2",
    "statusFESVehicleDynamicSwitchHMI",
    "statusSwitchDriveDynamicSport2",
@@ -98,7 +109,12 @@ module.exports = {
   ],
   "de.bmw.infotainment.misc.MDrive": [
    "controlDisplayMSystems",
+   "controlDisplayMSystemsMDrive",
    "dataDisplayGearbox",
+   "statusMConfigurationMDrive",
+   "statusMDriveTwo",
+   "statusMHybrid",
+   "statusMHybrid2",
    "statusMSystem"
   ],
   "de.bmw.infotainment.resetlogic.ResetLogic": [
@@ -165,12 +181,18 @@ module.exports = {
  "added": [
   "de.bmw.body.DoorsWindowsRoofMirrors.CentralLockingSystemAndPanelStatus",
   "de.bmw.body.Light.Indicators",
+  "de.bmw.body.Light.LampExterior2",
   "de.bmw.body.Light.StatusFunctionsIndicators",
+  "de.bmw.body.Light.StatusFunctionsIndicators2",
+  "de.bmw.body.interiorillumination.AmbientLight.ambientLightActive",
+  "de.bmw.body.interiorillumination.AmbientLight.brightnessAmbientLight",
+  "de.bmw.body.interiorillumination.AmbientLight.currentInteriorLightProfile",
   "de.bmw.body.steeringwheelcomfort.SteeringWheelClimate.heatingState",
   "de.bmw.chassis.VehicleStabilizationManagement.StandStillFunction",
   "de.bmw.dass.GapVehicleAhead.DataFrontVehicle",
   "de.bmw.dass.GapVehicleAhead.DataFrontVehicleExtended",
   "de.bmw.dass.GapVehicleAhead.GapVehicleDrivingAhead",
+  "de.bmw.dass.driverassistanceapplications.LateralCollisionAvoidance.lateralCollisionAvoidanceQualifiers",
   "de.bmw.infotainment.KombiIF.statusDisplayElectricalPowerDistribution",
   "de.bmw.infotainment.KombiInterface_2.cbsDataSBA",
   "de.bmw.infotainment.KombiInterface_2.cbsDataServiceList",
@@ -194,10 +216,16 @@ module.exports = {
   "de.bmw.infotainment.drivingexcitement.Efficiencytainment2.statusBatteryTemperature",
   "de.bmw.infotainment.drivingexcitement.Efficiencytainment2.statusChargeOfBatteryHybrid",
   "de.bmw.infotainment.drivingexcitement.Efficiencytainment2.statusPowerRelativHybrid",
+  "de.bmw.infotainment.drivingexcitement.FES.displaySportPowertrain",
   "de.bmw.infotainment.lsc.LSCDataSink.statusHighVoltageStorage",
   "de.bmw.infotainment.misc.ComfortFunctionIuK.statusAmbientLightInteriorColour",
   "de.bmw.infotainment.misc.MDrive.controlDisplayMSystems",
+  "de.bmw.infotainment.misc.MDrive.controlDisplayMSystemsMDrive",
   "de.bmw.infotainment.misc.MDrive.dataDisplayGearbox",
+  "de.bmw.infotainment.misc.MDrive.statusMConfigurationMDrive",
+  "de.bmw.infotainment.misc.MDrive.statusMDriveTwo",
+  "de.bmw.infotainment.misc.MDrive.statusMHybrid",
+  "de.bmw.infotainment.misc.MDrive.statusMHybrid2",
   "de.bmw.infotainment.misc.MDrive.statusMSystem",
   "de.bmw.infotainment.resetlogic.ResetLogic.averageConsumption",
   "de.bmw.infotainment.resetlogic.ResetLogic.currentConsumption",

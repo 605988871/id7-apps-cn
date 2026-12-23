@@ -33,7 +33,7 @@ const { gateChecks, gateWhy } = require('./strobe');
 const { Lamps, stealthWhy, playWhy } = require('./lamps');
 const Presets = require('./presets');
 const { drawSequencer, drawStealth } = require('./seqview');
-const { Lever, leverLog, beamOf, pullsOf, holdOf, HOLDS } = require('./lever');
+const { Lever, Beams, leverLog, pullsOf, holdOf, HOLDS } = require('./lever');
 const Parked = require('./kit/parked');
 const { t: translate } = require('./kit/i18n');
 const { legendMark } = require('./cabin');
@@ -44,7 +44,7 @@ const S = require('./scenes');
 const W = 1600, H = 520;
 const TABS = ['Colour', 'Animations', 'Driving modes', 'Favourites'];
 const MODE_NAMES = { sport: 'Sport', comfort: 'Comfort', eco: 'Eco Pro', adaptive: 'Adaptive', hybrid: 'Hybrid', electric: 'Electric',
-    sportPlus: 'Sport Plus', sportInd: 'Sport Individual' };
+    sportPlus: 'Sport Plus', sportInd: 'Sport Individual', m1: 'M1', m2: 'M2' };
 const QUICK = [['Red', [255, 0, 0]], ['Orange', [255, 100, 0]], ['Amber', [255, 170, 0]], ['Yellow', [255, 235, 0]], ['Green', [0, 255, 60]],
     ['Cyan', [0, 230, 255]], ['Blue', [0, 70, 255]], ['Violet', [120, 60, 255]], ['Pink', [255, 40, 170]], ['White', [255, 255, 255]]];
 const RING = { cx: 290, cy: 288, R: 186, r: 136 }, DIAL = { cx: 655, cy: 400, R: 54, r: 43 };
@@ -53,6 +53,7 @@ const ON_BY_DEFAULT = ['follow', 'flashAlerts'];
 const MOVE_DRAW_MS = 250;            // a moving scene's picture: at most 4 a second
 const FIND_LATER_MS = 5000;          // lights known from an earlier start: read again once the first colour is out
 const FAULT_RECHECK_MS = 30000;      // a light faulty at the search: read again this long after our colour is on
+const HELD_FIND_MS = 5000;           // a search for the lights put off while the strobe or its tab is on: looked at again this often
 const IDLE_MS = 15 * 60000;          // without the car's own state: not driven nor the app used this long = parked and left
 /* The car's turn signals (Light.StatusFunctionsIndicators activeFunctionIndicateDirection, by name or number): the
  * driver's (held or tapped), the driving assistant's, and the hazards; the lock and alarm flashes are none. */
@@ -161,7 +162,15 @@ async function background(bg) {
         if (!l.length || lights.retryProbe) again();
         return l;
     };
-    const find = () => control._away ? again() : lights.find().then(counted, (e) => { log.warn('lights: ' + e); again(); });
+    // not while the strobe or its tab has the body controller: a search in the middle of a run took the strobe's answer
+    // and ended it (#347); looked at again until they are done
+    let waiting = null;
+    const find = () => {
+        if (!lights.held) return search();
+        if (!waiting) waiting = setTimeout(() => { waiting = null; find(); }, HELD_FIND_MS);
+        return null;
+    };
+    const search = () => control._away ? again() : lights.find().then(counted, (e) => { log.warn('lights: ' + e); again(); });
     setTimeout(find, lights.lights.length ? FIND_LATER_MS : 0);
     // a light read as faulty at the search may only have been off (IterioDev's Comfort 0.6.5: an M8's footwells read
     // "faulty" with the car off and clean later): read once more FAULT_RECHECK_MS after our colour is on, once a start
@@ -235,10 +244,8 @@ async function background(bg) {
         }
         control.turn(side);
     } };
-    // the main beam as the light units are told it, for the log only (#347: an XM whose flasher status never comes on), with
-    // Lever start on when the app starts: the same watch, one per interface
-    if (settings.get('strobeLever') === true) lightFields.LampExterior2 = (v) => leverSays.value('main beam', v && v.controlFunctionMainBeam);
-    signals.watch('de.bmw.body.Light', '1', lightFields, log).then((r) => { if (r && r.error) log.warn('turn signals: ' + r.error); }, (e) => log.warn('turn signals: ' + (e && e.message || e)));
+    const lightWatch = signals.watch('de.bmw.body.Light', '1', lightFields, log);
+    lightWatch.then((r) => { if (r && r.error) log.warn('turn signals: ' + r.error); }, (e) => log.warn('turn signals: ' + (e && e.message || e)));
     signals.watch('de.bmw.body.DoorsWindowsRoofMirrors', '1', { CentralLockingSystemAndPanelStatus: (v) => control.doors(doorsOf(v)) }, log)
         .catch((e) => log.warn('doors: ' + (e && e.message || e)));
     settings.onChange((key) => {
@@ -277,12 +284,20 @@ async function background(bg) {
     const strobe = new Lamps({ diag, log, allowed: gate, channels, hold: (on) => lights.hold('strobe', on) });
     strobe.on('learned', (c) => { try { if (chFile) fs.writeFileSync(chFile, JSON.stringify(c)); } catch (e) { log.warn('strobe: ' + e); } });
     // the headlight units for Stealth (reads only), only with its setting on
-    let finding = false;
+    let finding = false, findAgain = null, findTries = 0;
     const findStrobe = async () => {
         if (finding || settings.get('strobe') !== true) return;
         finding = true;
+        clearTimeout(findAgain); findAgain = null;
         try {
             if (!strobe.kind) await strobe.find();
+            // no answer at the head unit's start is not "none": looked for again, 1, 2, 4 ... min apart, six times (#347: an
+            // XM's body controller missed the one search, and the strobe did nothing until the next start)
+            if (strobe.kind) findTries = 0;
+            else if (strobe.unanswered && findTries < 6) {
+                log.info('strobe: the body controller did not answer, looked for again in ' + Math.pow(2, findTries) + ' min');
+                findAgain = setTimeout(() => { if (!control._away) findStrobe(); }, Math.pow(2, findTries++) * 60000);
+            }
             if (settings.get('strobe') === true && settings.get('stealth') === true && !strobe.headKind) await strobe.findHeads();
         } catch (e) { log.warn('strobe: ' + e); }
         finally { finding = false; }
@@ -294,39 +309,52 @@ async function background(bg) {
     // is shorter than a slower read)
     const lever = new Lever({ pulls: settings.get('strobeLeverPulls'), hold: settings.get('strobeLeverHold') });
     let leverWatch = null, leverRun = false;
+    const beams = new Beams();
+    // one reading of the lever: on, off or not known, at each flasher read and each main beam message
+    const leverRead = (on) => {
+        const t = Date.now();
+        if (beams.took) lever.count = 0;
+        // while the lights flash the signal follows them: the lever held stops it (however it was started;
+        // stopping needs no checks), and their flashes are no pulls, then or just after
+        if (strobe.running) {
+            leverRun = true;
+            if (lever.flashing(on, t)) { log.info('strobe: stopped with the flasher lever held'); strobe.stop(); }
+            return;
+        }
+        if (leverRun) {
+            // what the lever's reads showed while it flashed: tells a hold the strobe broke off from none (#317)
+            const seen = lever.flashSeen();
+            if (seen) log.info('strobe: flasher lever while it flashed: on in ' + Math.round(seen.on * 100) + '% of ' + seen.reads
+                + ' reads, longest on ' + (seen.onMax / 1000).toFixed(1) + ' s, hold needed ' + (seen.hold / 1000).toFixed(1) + ' s');
+            leverRun = false; lever.flashEnd(t);
+        }
+        const from = lever.onAt, set = lever.beam(on, t);
+        if (on === false && from !== null) leverSays.pull(t - from, set ? lever.pulls : lever.count, lever.pulls);
+        if (!set) return;
+        // (while driving only with its setting, for private property)
+        const parkedOk = parked.moving() === false || settings.get('strobeLeverDriving') === true;
+        if (settings.get('strobeLever') !== true) return;
+        const why = !strobe.kind ? 'no lamp control found' : gate('strobe') || (parkedOk ? null : 'driving');
+        if (why) { leverSays.refused(why); if (!strobe.kind) findStrobe(); return; }
+        lever.cool(t);
+        log.info('strobe: started with the flasher lever');
+        strobe.start(strobeOptions(settings, strobe)).catch((e) => log.warn('strobe: ' + e));
+    };
     const watchLever = () => {
         if (leverWatch || settings.get('strobeLever') !== true) return;
         leverWatch = Promise.resolve(signals.watch('de.bmw.infotainment.vehicle.Vehicle2', '1', {
             statusLightStatus: (v) => {
-                const t = Date.now(), raw = v && v.statusMainBeam_headlightFlasher, on = beamOf(raw);
+                const raw = v && v.statusMainBeam_headlightFlasher;
                 leverSays.value('flasher', raw);
-                // while the lights flash the signal follows them: the lever held stops it (however it was started;
-                // stopping needs no checks), and their flashes are no pulls, then or just after
-                if (strobe.running) {
-                    leverRun = true;
-                    if (lever.flashing(on, t)) { log.info('strobe: stopped with the flasher lever held'); strobe.stop(); }
-                    return;
-                }
-                if (leverRun) {
-                    // what the lever's reads showed while it flashed: tells a hold the strobe broke off from none (#317)
-                    const seen = lever.flashSeen();
-                    if (seen) log.info('strobe: flasher lever while it flashed: on in ' + Math.round(seen.on * 100) + '% of ' + seen.reads
-                        + ' reads, longest on ' + (seen.onMax / 1000).toFixed(1) + ' s, hold needed ' + (seen.hold / 1000).toFixed(1) + ' s');
-                    leverRun = false; lever.flashEnd(t);
-                }
-                const from = lever.onAt, set = lever.beam(on, t);
-                if (on === false && from !== null) leverSays.pull(t - from, set ? lever.pulls : lever.count, lever.pulls);
-                if (!set) return;
-                // (while driving only with its setting, for private property)
-                const parkedOk = parked.moving() === false || settings.get('strobeLeverDriving') === true;
-                if (settings.get('strobeLever') !== true) return;
-                const why = !strobe.kind ? 'no lamp control found' : gate('strobe') || (parkedOk ? null : 'driving');
-                if (why) { leverSays.refused(why); return; }
-                lever.cool(t);
-                log.info('strobe: started with the flasher lever');
-                strobe.start(strobeOptions(settings, strobe)).catch((e) => log.warn('strobe: ' + e));
+                leverRead(beams.flasher(raw));
             },
         }, log, { pollMs: 100 })).catch((e) => { leverWatch = null; log.warn('flasher lever: ' + (e && e.message || e)); });
+        // the main beam too, on the light watch's own proxy (one watch per interface)
+        lightWatch.then((r) => r && r.proxy && signals.on(r.proxy, 'LampExterior2', (v) => {
+            const raw = v && v.controlFunctionMainBeam;
+            leverSays.value('main beam', raw);
+            leverRead(beams.main(raw));
+        }, log)).catch((e) => log.warn('flasher lever: main beam: ' + (e && e.message || e)));
     };
     watchLever();
     settings.onChange((key) => {
@@ -542,26 +570,26 @@ mgu.run({
 
         function drawModes(cv, t) {
             G.panel(cv, t, 24, 44, 1552, 468, 'By driving mode');
-            const mine = control.look(), vr = ambient.variant ? ambient.variant() : null;
-            // the row in use: Sport's kind (Sport Plus, Sport Individual) when it has a look of its own, else the mode's
-            const cur = vr && (control.modeLook(vr) || control.modeOriginal(vr)) ? vr : ambient.mode();
+            const mine = control.look();
+            const cur = control.modeKey();           // the row in use
             const rows = ambient.modes(), step = rows.length <= 4 ? 72 : Math.floor(316 / rows.length);
+            const bh = Math.min(48, step - 4), dy = Math.round((48 - bh) / 2);      // (more than six rows: lower ones)
             rows.forEach((m, i) => {
                 const y = 92 + i * step, ml = control.modeLook(m);
                 if (m === cur) cv.roundRect(40, y - (step < 72 ? 1 : 6), 1520, step < 72 ? step - 2 : 62, 10, withAlpha(t.accent, 0.14));
                 const name = m === 'sportPlus' && ambient.settings && ambient.settings.get('carKind') === 'hybrid' ? 'Sport Plus / XtraBoost' : MODE_NAMES[m];
-                cv.text(name, 60, y + 34, name.length > 18 ? 22 : 28, t.text, { font: 'bold' });
+                cv.text(name, 60, y + 34 - dy, name.length > 18 ? 22 : 28, t.text, { font: 'bold' });
                 const orig = control.modeOriginal(m), sub = m === 'sportPlus' || m === 'sportInd';
-                if (ml) { cv.roundRect(320, y + 6, 38, 38, 9, ml.upper.rgb); cv.text(nearest(ml.upper.rgb) + (ml.kind !== 'solid' ? ', ' + S.NAMES[ml.kind] : ''), 374, y + 33, 22, t.text); }
-                else cv.text(orig ? 'BMW\'s original colour' : sub ? 'Sport\'s colour' : 'The Colour tab\'s colour', 320, y + 33, 22, t.dim);
+                if (ml) { cv.roundRect(320, y + 6 - (dy ? 3 : 0), 38, Math.min(38, bh - 6), 9, ml.upper.rgb); cv.text(nearest(ml.upper.rgb) + (ml.kind !== 'solid' ? ', ' + S.NAMES[ml.kind] : ''), 374, y + 33 - dy, 22, t.text); }
+                else cv.text(orig ? 'BMW\'s original colour' : sub ? 'Sport\'s colour' : m === 'm1' || m === 'm2' ? 'The driving mode\'s colour' : 'The Colour tab\'s colour', 320, y + 33 - dy, 22, t.dim);
                 // any colour: the Colour and Animations tabs change this mode's look
-                G.button(cv, t, 760, y + 1, 250, 48, 'Choose colour', () => { editing = m; page = 0; return redraw(); }, { primary: !!ml, key: m + '-any' });
+                G.button(cv, t, 760, y + 1, 250, bh, 'Choose colour', () => { editing = m; page = 0; return redraw(); }, { primary: !!ml, key: m + '-any' });
                 // the animation, one tap each: Solid, Breathing, Rainbow, Smooth fade, Colour wave
                 const kind = ml ? ml.kind : 'solid', next = S.KINDS[(S.KINDS.indexOf(kind) + 1) % S.KINDS.length];
-                G.button(cv, t, 1026, y + 1, 250, 48, S.NAMES[kind], () => { control.setModeLook(m, Object.assign(ml || mine, { kind: next })); return redraw(); },
+                G.button(cv, t, 1026, y + 1, 250, bh, S.NAMES[kind], () => { control.setModeLook(m, Object.assign(ml || mine, { kind: next })); return redraw(); },
                     { primary: !!ml && kind !== 'solid', key: m + '-anim' });
                 // Original colour: BMW's colour in this mode; tapped again, the Colour tab's colour back
-                G.button(cv, t, 1292, y + 1, 250, 48, 'Original colour', () => { control.setModeLook(m, orig ? null : 'original'); return redraw(); },
+                G.button(cv, t, 1292, y + 1, 250, bh, 'Original colour', () => { control.setModeLook(m, orig ? null : 'original'); return redraw(); },
                     { primary: orig, key: m + '-orig' });
             });
             const subRows = rows.filter((m) => m === 'sportPlus' || m === 'sportInd').map((m) => MODE_NAMES[m]).join(' and ');
@@ -715,7 +743,7 @@ mgu.run({
             cv.text('Only for use on private property.', 796, 190, 20, t.warn, { font: 'bold' });
             ['Flashing headlights on public roads is illegal and dangerous', 'to other drivers.'].forEach((l, i) => cv.text(l, 796, 220 + i * 26, 18, t.text));
             if (paused) {
-                cv.text(paused.moving ? 'Ambient animation paused while this tab is open.' : 'Ambient light updates paused while this tab is open.', 796, 300, 20, t.warn, { font: 'bold' });
+                cv.text('Ambient animation paused while this tab is open.', 796, 300, 20, t.warn, { font: 'bold' });
                 cv.text('They carry on when you leave the Strobe tab.', 796, 326, 18, t.dim);
             }
             const srate = settings.get('showRate') === 'fast' ? 'fast' : 'normal';
@@ -778,23 +806,24 @@ mgu.run({
             await ui.image('MAIN_GFX', cv);
         }
         /*
-         * The Strobe tab on screen: the ambient lights stop writing (their animation's requests to the body controller
+         * The Strobe tab on screen: moving ambient lights stop writing (their animation's requests to the body controller
          * in between got the strobe's diagnostic session refused, issue #157), and carry on once the tab is left: another
-         * tab, the screen gone (the loop stops ticking) or the Strobe setting off. paused: { moving } while held.
+         * tab, the screen gone (the loop stops ticking) or the Strobe setting off. A still colour goes on: it is only renewed
+         * every 40 s, a run holds it by itself, and paused it ran out after 60 s, BMW's own colour in its place (#347).
          */
-        let paused = null, strobeSeen = 0;
+        let paused = false, strobeSeen = 0;
         const PAUSE_KEY = 'strobe-tab', SEEN_MS = 1500;
         const animating = () => !!((lights.scene && S.moves(lights.scene)) || (lights._overs && lights._overs.size));
         const pauseCheck = () => {
             // (and the Sequencer and Stealth tabs: the same body controller and headlights)
-            const want = page >= 4 && tabs().length > 4 && Date.now() - strobeSeen < SEEN_MS;
+            const want = page >= 4 && tabs().length > 4 && Date.now() - strobeSeen < SEEN_MS && (paused || animating());
             if (want && !paused) {
-                paused = { moving: animating() };
-                log.info('ambient: ' + (paused.moving ? 'animation' : 'light updates') + ' paused for the Strobe tab');
+                paused = true;
+                log.info('ambient: animation paused for the Strobe tab');
                 lights.hold(PAUSE_KEY, true).catch((e) => log.warn('ambient: hold: ' + e));
                 dirty = true;
             } else if (!want && paused) {
-                paused = null;
+                paused = false;
                 log.info('ambient: the Strobe tab left, the lights carry on');
                 lights.hold(PAUSE_KEY, false);
                 dirty = true;

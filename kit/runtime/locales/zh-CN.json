@@ -3878,5 +3878,9 @@
   "M Mode HUD layout": "M 模式 HUD 布局",
   "Directions: size": "路线：大小",
   "Steering wheel: Cancel hold 4 s": "方向盘：按住取消键 4 秒",
-  "Exhaust flap · hold Cancel 4 s: open / back": "排气阀门：按住取消键 4 秒打开/回位"
+  "Exhaust flap · hold Cancel 4 s: open / back": "排气阀门：按住取消键 4 秒打开/回位",
+  "Steering wheel: hold Cancel": "方向盘：按住 Cancel 键",
+  "Steering wheel: how long Cancel is held": "方向盘：按住 Cancel 键时长",
+  "Direct engine link (beta): quicker reads over the car's network": "直连发动机（测试版）：通过车载网络更快读取",
+  "Intake air temperature (from the engine unit)": "进气温度（来自发动机控制单元）"
 }

@@ -52,6 +52,15 @@ const PHEV = [15, 16, 17, 18, 19, 20, 21, 22, 23];
 // Sport Plus, as in Live Data); with no look of their own they take Sport's
 const SUB_BY_NUMBER = { 2: 'sportPlus', 23: 'sportPlus', 28: 'sportPlus', 3: 'sportInd', 16: 'sportInd' };
 const SUBS = ['sportPlus', 'sportInd'];
+// M1 / M2 (#347: an XM, whose driving mode stays Comfort): rows of their own once the car has said one is on; while it is
+// on its look goes before the driving mode's, with none of its own the driving mode's stays
+const M_SETUPS = ['m1', 'm2'];
+/* controlDisplayMSystemsMDrive's active setup: 'm1' | 'm2' | null (none), undefined (no value: as it was). */
+function mSetupOf(v) {
+    let x = v && v.controlDisplayMSystemsDisclaimerMDrive;
+    if (x && typeof x === 'object') x = x.name === undefined ? x.value : x.name;
+    return x === 'M1_AKTIV' || x === 1 ? 'm1' : x === 'M2_AKTIV' || x === 2 ? 'm2' : x === 'KEINE_MKONFIGURATION_AKTIV' || x === 0 ? null : undefined;
+}
 
 /* actualValueModeDrivingExperience: a name or its wire number -> { mode (one of MODES or null), phev }, or null. */
 function modeOf(raw) {
@@ -68,15 +77,8 @@ function modeOf(raw) {
     return { mode: BY_NUMBER[n] || null, phev: PHEV.indexOf(n) >= 0, sub: SUB_BY_NUMBER[n] || null };
 }
 
-/* A status for the log without the fields the car leaves unfilled (they pushed the engine mode out of the line, #347). */
-function filledOf(v) {
-    const out = {};
-    Object.keys(v || {}).forEach((k) => {
-        const x = v[k], n = x && typeof x === 'object' && x.name !== undefined ? x.name : x;
-        if (n !== 'SIGNAL_UNBEFUELLT' && n !== 255) out[k] = n;
-    });
-    return Object.keys(out).length ? JSON.stringify(out) : 'nothing filled';
-}
+/* M Drive's other statuses, logged; the first says which of M1 / M2 is on (mSetupOf), an XM's drive showed it (#347). */
+const M_LOGGED = ['controlDisplayMSystemsMDrive', 'statusMConfigurationMDrive', 'statusMDriveTwo', 'statusMHybrid', 'statusMHybrid2'];
 
 /* M Setup's engine mode (controlDisplayEngineMode, a name or its wire number) -> 'comfort' | 'sport' | null (Redline's
  * hud.js mSetupEngineModeOf). */
@@ -132,6 +134,7 @@ class Ambient extends EventEmitter {
         this._fes = { mode: null, sub: null, at: 0 };     // the driving mode (and Sport's kind), and when it last changed
         this._mset = { mode: null, sub: null, at: 0 };    // an M car's M Setup engine mode, and when it last changed
         this._sub = null;          // Sport's kind (SUBS) while the mode is Sport, else null
+        this._m = null;            // M1 / M2 while on (M_SETUPS), else null
         this._own = null;
         this._ours = null;         // the slot this app's driving modes last set, until the car shows another
         this._proxy = null;
@@ -154,9 +157,9 @@ class Ambient extends EventEmitter {
         const base = KIND_MODES[this.settings.get('carKind') === 'hybrid' ? 'hybrid' : 'ice'], seen = this.seenSubs();
         const out = [];
         base.forEach((m) => { out.push(m); if (m === 'sport') SUBS.forEach((s) => { if (seen.indexOf(s) >= 0) out.push(s); }); });
-        return out;
+        return out.concat(M_SETUPS.filter((m) => seen.indexOf(m) >= 0));
     }
-    seenSubs() { const s = this.settings.get('modesSeen'); return Array.isArray(s) ? s.filter((x) => SUBS.indexOf(x) >= 0) : []; }
+    seenSubs() { const s = this.settings.get('modesSeen'); return Array.isArray(s) ? s.filter((x) => SUBS.concat(M_SETUPS).indexOf(x) >= 0) : []; }
     _sawSub(sub) {
         if (!sub || this.seenSubs().indexOf(sub) >= 0) return;
         this.settings.set('modesSeen', this.seenSubs().concat([sub]));
@@ -165,6 +168,8 @@ class Ambient extends EventEmitter {
     mode() { return this._mode; }
     /* Sport's kind while the mode is Sport ('sportPlus', 'sportInd'), else null */
     variant() { return this._mode === 'sport' ? this._sub : null; }
+    /* M1 / M2 while on ('m1', 'm2'), else null */
+    mActive() { return this._m; }
     own() { return this._own; }
 
     get available() {
@@ -260,7 +265,8 @@ class Ambient extends EventEmitter {
         if (light.error && !this._native) { this.error = light.error; this.log.warn('ambient light: ' + light.error); }
         const fes = await this.signals.watch(FES, '1', { statusFESVehicleDynamicSwitchHMI: (v) => this.drive(v) }, this.log);
         if (fes.error) this.log.warn('driving mode: ' + fes.error);
-        const md = await this.signals.watch(MDRIVE, '1', { controlDisplayMSystems: (v) => this.mSetup(v) }, this.log);
+        const md = await this.signals.watch(MDRIVE, '1', Object.assign({ controlDisplayMSystems: (v) => this.mSetup(v) },
+            ...M_LOGGED.map((name) => ({ [name]: (v) => { this._mSays(name, v); if (name === M_LOGGED[0]) this.mButton(v); } }))), this.log);
         if (md.error) this.log.info('M Setup engine mode: ' + md.error);
         this.emit('change');
     }
@@ -308,9 +314,7 @@ class Ambient extends EventEmitter {
         const raw = v && v.controlDisplayEngineMode, m = mSetupModeOf(raw);
         const value = raw && typeof raw === 'object' ? (raw.name === undefined ? raw.value : raw.name) : raw;
         // each new M Drive value logged once, known or not (#347: an XM's M1 / M2 not seen yet)
-        const key = JSON.stringify(v);
-        this._mSeen = this._mSeen || [];
-        if (this._mSeen.length < 20 && this._mSeen.indexOf(key) < 0) { this._mSeen.push(key); this.log.info('ambient: the car sends M Drive ' + filledOf(v).slice(0, 600)); }
+        this._mSays('', v);
         const sub = value === 3 || value === '3' || value === 'SPORT_PLUS' ? 'sportPlus' : null;
         if (!m) return;
         this._sawSub(sub);
@@ -318,6 +322,37 @@ class Ambient extends EventEmitter {
         this._mset = { mode: m, sub, at: this.now() };
         this.log.info('ambient: M Setup engine mode ' + JSON.stringify(raw) + ' -> ' + m);
         this._pick();
+    }
+
+    /* M1 / M2 switched on or off. */
+    mButton(v) {
+        const m = mSetupOf(v);
+        if (m === undefined || m === this._m) return;
+        this._m = m;
+        this._sawSub(m);
+        this.log.info('ambient: ' + (m ? m.toUpperCase() + ' on' : 'M1 / M2 off'));
+        this.follow();
+        this.emit('change');
+    }
+
+    /* A status of M Drive, for the log: all of it the first time, then only what changed, each change (at most 40 a status). */
+    _mSays(name, v) {
+        const all = this._mSeen = this._mSeen || {}, was = all[name] || (all[name] = { n: 0, last: {} }), now = {}, diff = {};
+        Object.keys(v || {}).forEach((k) => {
+            const x = v[k];
+            now[k] = x && typeof x === 'object' ? (x.name === undefined ? x.value : x.name) : x;
+        });
+        Object.keys(now).forEach((k) => { if (was.n ? now[k] !== was.last[k] : now[k] !== UNFILLED && now[k] !== 255) diff[k] = now[k]; });
+        const keys = Object.keys(diff);
+        if ((was.n && !keys.length) || was.n >= 40) return;
+        was.n++; was.last = now;
+        // the names without what each repeats, a few to a line: the log cuts a long one
+        const words = keys.map((k) => k.replace(/^(controlDisplayMSystems|statusMConfiguration)/, '').replace(/MDrive$/, '') + ' ' + diff[k]);
+        do {
+            let line = words.splice(0, 1)[0] || 'nothing filled';
+            while (words.length && line.length + words[0].length < 150) line += ', ' + words.shift();
+            this.log.info('ambient: M Drive ' + (name || 'controlDisplayMSystems') + ': ' + line);
+        } while (words.length);
     }
 
     /* The mode: the driving mode's or M Setup's, whichever changed last (either alone). */
@@ -345,9 +380,9 @@ class Ambient extends EventEmitter {
     follow() {
         // Saved FARBAUSWAHL mappings are not requests for BMW profile IDs.
         this._pendingMode = false;
-        if (this._native || !this.settings.get('follow') || !this._mode) return;
+        if (this._native || !this.settings.get('follow') || !(this._mode || this._m)) return;
         if (this.slotsOff || this._slot === null) { this._pendingMode = true; return; }
-        const sub = this.variant(), n = (sub && Number(this.settings.get(sub))) || Number(this.settings.get(this._mode)) || 0;
+        const sub = this.variant(), n = (this._m && Number(this.settings.get(this._m))) || (sub && Number(this.settings.get(sub))) || Number(this.settings.get(this._mode)) || 0;
         if (n >= 1 && n <= SLOTS) this._write(n, 'mode');
         else if (this.settings.get('restore') !== false && this._ours !== null && this._own !== null) this._write(this._own, 'own');
     }
@@ -402,4 +437,4 @@ class Ambient extends EventEmitter {
     }
 }
 
-module.exports = { mSetupModeOf, Ambient, modeOf, slotOf, request, MODES, KIND_MODES, SUBS, SLOTS, MIN_GAP_MS };
+module.exports = { mSetupModeOf, mSetupOf, M_SETUPS, Ambient, modeOf, slotOf, request, MODES, KIND_MODES, SUBS, SLOTS, MIN_GAP_MS };

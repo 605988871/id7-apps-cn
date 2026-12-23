@@ -1,5 +1,5 @@
 'use strict';
-// eDrive's Battery Control at every start (apps/edrive/batterycontrol.js, issue #178): sent once per drive cycle at drive
+// eDrive's Battery Control at every start (apps/cn_edrive/batterycontrol.js, issue #178): sent once per drive cycle at drive
 // readiness, only with the setting on, on a plug-in hybrid, from the start default (Hybrid); never over a mode the driver
 // chose; at most 3 requests until the car reports it; nothing again until the next start. Fake signals and clock. Node 8.
 const assert = require('assert');

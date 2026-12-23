@@ -192,9 +192,9 @@ async function runRedline(ctx) {
         // temperature (°C); each { v, t }, used while under 2 s old (outside: 10 min). (The accelerator
         // pedal is left out until its scaling is checked: Live Data's guess read 60-96 % at a light touch.)
         const extra = { gLat: { v: null, t: 0 }, gLong: { v: null, t: 0 }, outside: { v: null, t: 0 } };
+        const keep = (e, v) => { e.v = v; e.t = Date.now(); };
         // the lead vehicle ahead (ACC radar / camera), read-only; its first real gap makes the HUD switch visible
         const lead = LeadVehicle.start({ settings: settings });
-        const keep = (e, v) => { e.v = v; e.t = Date.now(); };
         const fresh = (e, ms) => (e.v !== null && Date.now() - e.t < ms ? e.v : null);
         // M Setup's engine mode or the driving mode, whichever changed last (on a car where M1 / M2 or the mode
         // button move the driving mode but not M Setup's value, the HUD still follows)
@@ -265,7 +265,7 @@ async function runRedline(ctx) {
         // the turn signals and Auto Hold for the HUD's indicators strip (issue #323, hud-signals.js)
         const indicators = HudSignals.start({ log, dataDir: ctx.dataDir, settings });
         const merged = {};
-        [{ [Engine.SIGNAL[0]]: engine.handlers() }, gearbox.handlers(), electrical.handlers(), tyres.handlers(), lead.handlers(), torqueWatch, powerLog.handlers(), call.handlers(), indicators.handlers()].forEach((set) => {
+        [{ [Engine.SIGNAL[0]]: engine.handlers() }, gearbox.handlers(), electrical.handlers(), tyres.handlers(), torqueWatch,tyres.handlers(), lead.handlers(), torqueWatch, powerLog.handlers(), call.handlers(), indicators.handlers()].forEach((set) => {
             Object.keys(set).forEach((iface) => { merged[iface] = Object.assign(merged[iface] || {}, set[iface]); });
         });
         car = new Car(ctx, ['rpm', 'speed', 'temps', 'gear', 'clusterGear', 'dataGear', 'condition'], merged);
@@ -910,7 +910,7 @@ async function runRedline(ctx) {
             // TYRES only once the car has sent tyre pressures
             const panels = [['look', 'Look'], ['gauge', 'Gauge'], ['readouts', 'Readouts'], ['alerts', 'Alerts']].concat(tyres.seen() ? [['tyres', 'Tyres']] : [], [['indicators', 'Indicators'], ['place', 'Place']]);
             studioTabs(cv, t, panels, studio.panel, (v) => { studio.panel = v; });
-            const nOn = [o.speed, o.rpm && o.style !== 'digital' && o.style !== 'vfd', o.boost, o.torque, o.power, o.g, o.knock, o.fuel, o.oil, o.coolant, o.gearbox, o.outside, o.tyres,
+            const nOn = [o.speed, o.rpm && o.style !== 'digital' && o.style !== 'vfd', o.boost, o.torque, o.power, o.g, o.knock, o.fuel, o.oil, o.coolant, o.gearbox, o.iat, o.outside, o.tyres,
                 o.soc12, o.volt12, o.hvSoc, o.hvPower, o.hvBar, o.hvTemp, o.hvVolt].filter(Boolean).length;
             // the power bar takes no place in the row on the layouts that draw it along their gauge (2026-11-10 review)
             const over = studio.panel === 'readouts' && nOn - (o.hvBar && Hud.METER_STYLES.indexOf(o.style) >= 0 ? 1 : 0) > Hud.MAX_READOUTS;
@@ -970,12 +970,13 @@ async function runRedline(ctx) {
                     ['G-force', o.g, () => P.set('hudShowG', !o.g)],
                     ['Knock', o.knock, () => P.set('hudShowKnock', !o.knock)],
                     ['Fuel', o.fuel, () => P.set('hudShowFuel', !o.fuel)],
-                ].concat(tyres.seen() ? [['Tyres', o.tyres, () => P.set('hudShowTyres', !o.tyres)]] : [],
+                ].concat(tyres.seen() ? [['Tyres', o.tyres, () => P.set('hudShowTyres', !o.tyres)]] : []));].concat(tyres.seen() ? [['Tyres', o.tyres, () => P.set('hudShowTyres', !o.tyres)]] : [],
                     lead.seen() ? [['Lead gap', o.headway, () => P.set('hudShowHeadway', !o.headway)]] : []));
                 switches(cv, t, R2, 'Temps', [
                     ['Oil', o.oil, () => P.set('hudShowOil', !o.oil)],
                     ['Coolant', o.coolant, () => P.set('hudShowWater', !o.coolant)],
                     ['Gearbox', o.gearbox, () => P.set('hudShowGearbox', !o.gearbox)],
+                    ['IAT', o.iat, () => P.set('hudShowIat', !o.iat)],
                     ['Outside', o.outside, () => P.set('hudShowOutside', !o.outside)],
                     ['Cold limit', o.limit, () => P.set('hudShowLimit', !o.limit)],
                     ['Only when cold or hot', o.smartTemps, () => P.set('hudTempsMode', o.smartTemps ? 'always' : 'smart')],
@@ -1422,13 +1423,13 @@ async function runRedline(ctx) {
             // 'sport', 'comfort', 'eco', 'hybrid' or null (unknown, the demo data): the HUD shows as set up
             driveMode: () => (car.data().demo ? null : hudDriveMode()),
             boost: () => (boost.moved && Date.now() - boost.t < 2000 && !car.data().demo ? boost.v : null),
+            // torque, pedal, g, outside for the extra readouts (none from the demo data)
             // the lead vehicle gap for the HUD readout (distance only; time/relative speed disabled)
             headway: () => (car.data().demo ? null : lead.value(car.data().speed)),
-            // torque, pedal, g, outside for the extra readouts (none from the demo data)
             extras: () => (car.data().demo ? null : Object.assign(electrical.value(), { tyres: tyres.value() }, {
                 torque: Date.now() - torque.t < 2000 ? torque.v : null,
                 gLat: fresh(extra.gLat, 2000), gLong: fresh(extra.gLong, 2000),
-                outside: fresh(extra.outside, 600000),
+                outside: fresh(extra.outside, 600000), iat: iat.value(),
                 knock: knock.value().retard,
                 // the engine off (electric driving, auto start-stop) uses no fuel: 0, once the engine unit has given
                 // a rate this run, rather than the readout dropping out (2026-11-10 review)

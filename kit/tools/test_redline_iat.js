@@ -1,5 +1,5 @@
 'use strict';
-// Redline's intake air temperature for the Tach page (apps/redline/iat.js, issue #292): F40F first, OBD 0F when it
+// Redline's intake air temperature for the Tach page (apps/cn_redline/iat.js, issue #292): F40F first, OBD 0F when it
 // is refused, the one that answered asked first after, the value kept 20 s and why a read missed, the back-off when the engine unit
 // gives none, and the Tach page asking only while it shows. A stand-in link with crafted replies. Node 8 compatible.
 const fs = require('fs'), path = require('path');

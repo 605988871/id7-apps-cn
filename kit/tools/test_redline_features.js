@@ -42,6 +42,7 @@ const NOT_ON = {
     // the readouts in their own place (#325): only the layouts with a readouts row of their own
     hudRoApart: { layouts: ['minimal', 'wings', 'arc', 'ramp', 'dial', 'pill'], why: 'no readouts row of their own' },
     hudShowOutside: { layouts: ['minimal', 'wings'], why: 'no readouts row' },
+    hudShowIat: { layouts: ['minimal', 'wings'], why: 'no readouts row' },
     hudShowKnock: { layouts: ['minimal', 'wings'], why: 'no readouts row' },
     hudShowLimit: { layouts: ['minimal', 'wings'], why: 'no readouts row' },
     hudShowTyres: { layouts: ['minimal', 'wings'], why: 'no readouts row' },
@@ -67,7 +68,7 @@ const D = { rpm: 5637, gear: 3, stage: 'D', oil: 95, coolant: 90 };
 // (the electrical values too: a plug-in hybrid; test_redline_hud.js checks a petrol car shows none of the hybrid ones)
 // the tyres (as the demo has them: one a little under its target, one well under)
 const TY = Hud.demoAt(0).tyres;
-const X = { tyres: TY, torque: 400, gLat: 0.4, gLong: 0.3, outside: 2, pedal: 60, knock: 3, soc12: 82, v12: 14.2, hvSoc: 64, hvKw: -18, hvTemp: 27, hvVolt: 352, fuelLph: 9.6, kmh: 80,
+const X = { tyres: TY, torque: 400, gLat: 0.4, gLong: 0.3, outside: 2, iat: 34, pedal: 60, knock: 3, soc12: 82, v12: 14.2, hvSoc: 64, hvKw: -18, hvTemp: 27, hvVolt: 352, fuelLph: 9.6, kmh: 80,
     headway: { active: true, gapM: 36, headwaySec: 1.8, relSpeedKmh: -12 } };
 function picture(over, style, state) {
     const settings = { get: (k) => (k in over ? over[k] : def[k]) };
@@ -88,17 +89,17 @@ function picture(over, style, state) {
 }
 const shot = (over, style) => Buffer.concat(['count', 'shift', 'limiter', 'graded'].map((st) => picture(over, style, st)));
 // a readout setting is checked with only its readout on (the row holds four), temperatures always shown
-const NONE = { hudShowSpeed: false, hudShowRpm: false, hudBoost: false, hudShowOil: false, hudShowWater: false, hudShowGearbox: false, hudShowLimit: false,     hudShowOutside: false, hudShowHeadway: false,
-    hudShowTorque: false, hudShowPower: false, hudShowG: false, hudShowKnock: false, hudTempsMode: 'always' };
+const NONE = { hudShowSpeed: false, hudShowRpm: false, hudBoost: false, hudShowOil: false, hudShowWater: false, hudShowGearbox: false, hudShowLimit: false, hudShowOutside: false,
+    hudShowTorque: false, hudShowPower: false, hudShowG: false, hudShowKnock: false, hudTempsMode: 'always', hudShowHeadway: false };
 // the hybrid readouts are checked on a car that has shown a hybrid battery
 const HY = { hudHybridSeen: true };
 const ALONE = {
     hudShowRpm: { hudShowRpm: true }, hudRpmFormat: { hudShowRpm: true }, hudBoost: { hudBoost: true }, hudBoostUnit: { hudBoost: true }, hudLabels: { hudBoost: true },
     hudShowSpeed: {}, hudShowTorque: {}, hudShowPower: {}, hudShowG: {}, hudTorqueUnit: { hudShowTorque: true }, hudPowerUnit: { hudShowPower: true },
     hudShowOil: { hudShowOil: true }, hudShowWater: { hudShowWater: true }, hudShowGearbox: { hudShowGearbox: true }, hudTempUnit: { hudShowOil: true },
-    hudShowOutside: {}, hudShowLimit: { hudShowLimit: true }, hudTempsMode: { hudShowOil: true, hudTempsMode: 'smart' }, hudShowKnock: {},
+    hudShowOutside: {}, hudShowIat: {},
+    hudShowHeadway: { hudHeadwaySeen: true }, hudShowLimit: { hudShowLimit: true }, hudTempsMode: { hudShowOil: true, hudTempsMode: 'smart' }, hudShowKnock: {},
     hudShowTyres: {}, hudTyreUnit: { hudShowTyres: true },
-    hudShowHeadway: { hudHeadwaySeen: true },
     hudShowBattSoc: {}, hudShowBattVolt: {}, hudShowHvSoc: HY, hudShowHvPower: HY, hudShowHvTemp: HY, hudShowHvVolt: HY,
     hudShowHvBar: HY, hudShowFuel: {}, hudFuelUnit: { hudShowFuel: true },
 };

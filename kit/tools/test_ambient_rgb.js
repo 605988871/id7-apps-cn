@@ -1,5 +1,5 @@
 'use strict';
-// Ambient config's any colour (apps/ambient_config: lin.js, scenes.js, lights.js, control.js): the body controller's
+// Ambient config's any colour (apps/cn_ambient_config: lin.js, scenes.js, lights.js, control.js): the body controller's
 // status read and writes, the animations, one write at a time with the lights renewed and given back, the
 // driving modes' looks, favourites and the flash file.
 //   node kit/tools/test_ambient_rgb.js

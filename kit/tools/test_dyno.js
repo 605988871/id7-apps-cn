@@ -1,10 +1,10 @@
 'use strict';
 /**
- * test_dyno.js - Virtual Dyno's physics (apps/dyno/physics.js) against a made-up car whose power is known.
+ * test_dyno.js - Virtual Dyno's physics (apps/cn_dyno/physics.js) against a made-up car whose power is known.
  *
  * The car: a torque curve, a gearbox (2nd and 3rd), spinning parts (wheels, engine side), drag, rolling resistance,
  * a 3 % hill, and the signals as the car sends them: speed in 1/64 km/h steps (10 times a second on the car, as
- * apps/brake_test's test has it), the body's acceleration sensor with gravity, squat, filtering lag and noise (50
+ * apps/cn_brake_test's test has it), the body's acceleration sensor with gravity, squat, filtering lag and noise (50
  * times), each value stamped on arrival 10-25 ms after it was sent, held in the samples between. A pull through it must
  * come out at the engine's power, every one of 30 runs of the same pull.
  *

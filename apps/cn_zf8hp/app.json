@@ -4,11 +4,10 @@
   "description": "变速箱配置，实验性 ZF 8HP 诊断：实时数据、离合器充油自适应、换挡曲线与温度历史",
   "texts": {
     "zh-CN": {
-      "title": "变速箱配置",
-      "description": "实验性 ZF 8HP 变速箱监测，显示实时数据、离合器充油适应值、换挡图和温度历史。"
+      "title": "变速箱配置"
     }
   },
-  "version": "1.5.22",
+  "version": "1.5.23",
   "vendor": "custom",
   "loggingId": "OAA2",
   "iconGlyph": "8HP",
@@ -244,10 +243,5 @@
     "egsAddress": 24,
     "expectedSgbdIndex": "0F25D0",
     "readOnly": true
-  },
-  "texts": {
-    "zh-CN": {
-      "title": "变速箱配置"
-    }
   }
 }
