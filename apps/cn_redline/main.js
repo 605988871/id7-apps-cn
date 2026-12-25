@@ -267,7 +267,7 @@ async function runRedline(ctx) {
         // the turn signals and Auto Hold for the HUD's indicators strip (issue #323, hud-signals.js)
         const indicators = HudSignals.start({ log, dataDir: ctx.dataDir, settings });
         const merged = {};
-        [{ [Engine.SIGNAL[0]]: engine.handlers() }, gearbox.handlers(), electrical.handlers(), tyres.handlers(), torqueWatch,tyres.handlers(), lead.handlers(), torqueWatch, powerLog.handlers(), call.handlers(), indicators.handlers()].forEach((set) => {
+        [{ [Engine.SIGNAL[0]]: engine.handlers() }, gearbox.handlers(), electrical.handlers(), tyres.handlers(), torqueWatch, lead.handlers(), powerLog.handlers(), call.handlers(), indicators.handlers()].forEach((set) => {
             Object.keys(set).forEach((iface) => { merged[iface] = Object.assign(merged[iface] || {}, set[iface]); });
         });
         car = new Car(ctx, ['rpm', 'speed', 'temps', 'gear', 'clusterGear', 'dataGear', 'condition'], merged);
@@ -977,7 +977,7 @@ async function runRedline(ctx) {
                     ['G-force', o.g, () => P.set('hudShowG', !o.g)],
                     ['Knock', o.knock, () => P.set('hudShowKnock', !o.knock)],
                     ['Fuel', o.fuel, () => P.set('hudShowFuel', !o.fuel)],
-                ].concat(tyres.seen() ? [['Tyres', o.tyres, () => P.set('hudShowTyres', !o.tyres)]] : []));].concat(tyres.seen() ? [['Tyres', o.tyres, () => P.set('hudShowTyres', !o.tyres)]] : [],
+                ].concat(tyres.seen() ? [['Tyres', o.tyres, () => P.set('hudShowTyres', !o.tyres)]] : [],
                     lead.seen() ? [['Lead gap', o.headway, () => P.set('hudShowHeadway', !o.headway)]] : []));
                 switches(cv, t, R2, 'Temps', [
                     ['Oil', o.oil, () => P.set('hudShowOil', !o.oil)],
