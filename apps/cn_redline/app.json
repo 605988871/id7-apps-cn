@@ -7,7 +7,7 @@
       "title": "换挡转速"
     }
   },
-  "version": "2.2.5",
+  "version": "2.2.9",
   "vendor": "custom",
   "autostart": true,
   "loggingId": "OA97",
@@ -32,7 +32,10 @@
     },
     "de.bmw.dass.driverassistanceapplications.LateralCollisionAvoidance": {
       "_optional": "the HUD's blind spot warnings",
-      "lateralCollisionAvoidanceQualifiers": "s"
+      "lateralCollisionAvoidanceQualifiers": "s",
+      "_broadcasts": [
+        "requestWarningSteeringWheelExteriorMirror"
+      ]
     },
     "de.bmw.infotainment.vehicle.CDS": {
       "statusEngineSpeed2": "rs",
@@ -1158,7 +1161,8 @@
           true
         ],
         "hudIndMiddle": [
-          "clock"
+          "clock",
+          "clocktemp"
         ]
       },
       "options": [
@@ -1465,6 +1469,10 @@
           "Time"
         ],
         [
+          "clocktemp",
+          "Time and outside temperature"
+        ],
+        [
           "frost",
           "Snowflake at 3 °C or colder"
         ],
@@ -1491,7 +1499,8 @@
           true
         ],
         "hudIndMiddle": [
-          "clock"
+          "clock",
+          "clocktemp"
         ]
       },
       "group": "HUD: indicators",
