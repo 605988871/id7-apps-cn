@@ -7,10 +7,11 @@
       "title": "发动机配置"
     }
   },
-  "version": "0.9.32",
+  "version": "0.9.35",
   "vendor": "custom",
   "loggingId": "OAA0",
   "iconGlyph": "sliders",
+  "autostart": true,
   "mguHmi": [
     "ID7",
     "ID8"
@@ -137,6 +138,31 @@
       ]
     },
     {
+      "key": "openAtStart",
+      "label": "Open after every start",
+      "type": "choice",
+      "default": "off",
+      "when": {
+        "arm": [
+          "on"
+        ],
+        "hold": [
+          "on",
+          "fast"
+        ]
+      },
+      "options": [
+        [
+          "off",
+          "Off"
+        ],
+        [
+          "on",
+          "On · the flap opens by itself"
+        ]
+      ]
+    },
+    {
       "key": "closeLimit",
       "label": "Close: hand back above",
       "type": "choice",
@@ -193,6 +219,10 @@
         [
           "mhd",
           "MHD · engine map, Max Cooling"
+        ],
+        [
+          "mgf",
+          "MG Flasher · engine map (experimental)"
         ]
       ]
     },
@@ -204,7 +234,8 @@
       "when": {
         "tuner": [
           "bm3",
-          "mhd"
+          "mhd",
+          "mgf"
         ]
       }
     },
