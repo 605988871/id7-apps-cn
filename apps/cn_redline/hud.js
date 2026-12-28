@@ -652,10 +652,15 @@ function readoutsFor(d, gb, boost, sp, o, x, hw) {
     // tyres: TYRES and the four pressures (hud-draw's 2x2 block), or the worst one where readouts are a label and a value
     if (o.tyres) { const ty = TyresMod.readout(x.tyres, o.tyreUnit); if (ty) items.push(ty); }
     // lead vehicle (Cockpit+ tracker): gap distance only. Time headway and relative speed are
-    // disabled (see lead_vehicle.js), so this is a single plain readout.
+    // disabled (see lead_vehicle.js), so this is a single plain readout. Below 5 m show one
+    // decimal so a slow crawl / close following is readable instead of snapping to whole metres.
     if (o.headway && hw && hw.active) {
         const dist = hw.gapM;
-        const value = isNum(dist) ? (o.mph ? Math.round(dist * 3.28084) + ' ft' : Math.round(dist) + ' m') : '';
+        const value = isNum(dist)
+            ? (dist < 5
+                ? (o.mph ? (dist * 3.28084).toFixed(1) + ' ft' : dist.toFixed(1) + ' m')
+                : (o.mph ? Math.round(dist * 3.28084) + ' ft' : Math.round(dist) + ' m'))
+            : '';
         items.push({ label: 'GAP', value: value, tone: 'text', headway: true });
     }
     if (!elecFirst) electricalItems(o, x).forEach((it) => items.push(it));

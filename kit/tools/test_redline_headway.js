@@ -96,6 +96,12 @@ const live = { active: true, gapM: 36, headwaySec: null, relSpeedKmh: null };
     ok(imp.value.indexOf('ft') >= 0, 'imperial units (' + imp.value + ')');
     const withRel = gapOf(Object.assign({}, live, { relSpeedKmh: -12 }));
     ok(withRel.value === '36 m' && !withRel.sub, 'even a relSpeedKmh in the snapshot is not displayed');
+    ok(gapOf(Object.assign({}, live, { gapM: 2.36 })).value === '2.4 m', 'below 5 m shows one decimal (2.4 m)');
+    ok(gapOf(Object.assign({}, live, { gapM: 0.4 })).value === '0.4 m', 'the closest valid gap keeps its decimal');
+    ok(gapOf(Object.assign({}, live, { gapM: 4.96 })).value === '5.0 m', 'just under 5 m rounds to 5.0 m');
+    ok(gapOf(Object.assign({}, live, { gapM: 5.04 })).value === '5 m', '5 m and above stay whole metres');
+    ok(gapOf(Object.assign({}, live, { gapM: 2.36 }), Object.assign({}, o, { mph: true })).value === '7.7 ft',
+        'imperial units also show one decimal below 5 m');
     ok(Hud.readoutsFor(d, null, null, sp, o, {}, { active: false }).length === 0, 'no target: no readout at all');
     ok(Hud.readoutsFor(d, null, null, sp, Object.assign({}, o, { headway: false }), {}, live).length === 0, 'the switch is off by default');
 }
