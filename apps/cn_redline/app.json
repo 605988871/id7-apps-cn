@@ -3195,6 +3195,43 @@
       "group": "HUD: readouts"
     },
     {
+      "key": "hudGapOffset",
+      "label": "Lead vehicle gap offset",
+      "type": "number",
+      "unit": "m",
+      "default": 0,
+      "reset": 0,
+      "markDefault": true,
+      "steps": [
+        0,
+        0.2,
+        0.5,
+        0.8,
+        1,
+        1.2,
+        1.5,
+        2,
+        2.5,
+        3
+      ],
+      "when": {
+        "hud": [
+          "on",
+          "test"
+        ],
+        "hudAll": [
+          true
+        ],
+        "hudHeadwaySeen": [
+          true
+        ],
+        "advanced": [
+          true
+        ]
+      },
+      "group": "Advanced"
+    },
+    {
       "key": "hudHeadwaySeen",
       "label": "This car sends lead vehicle data (found by the app)",
       "type": "bool",

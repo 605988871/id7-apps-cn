@@ -103,6 +103,20 @@ const live = { active: true, gapM: 36, headwaySec: null, relSpeedKmh: null };
     ok(gapOf(Object.assign({}, live, { gapM: 4.96 })).value === '5 m', 'distances between 3 and 5 m stay whole metres');
     ok(gapOf(Object.assign({}, live, { gapM: 2.36 }), Object.assign({}, o, { mph: true })).value === '7.7 ft',
         'imperial units also show one decimal below 3 m');
+    // calibration offset (hudGapOffset): displayed gap = raw gap - offset, floored at 0
+    ok(Hud.optsFrom(settingsOf({ hudShowHeadway: true, hudGapOffset: 1.5 })).gapOffset === 1.5,
+        'optsFrom reads the calibration offset');
+    const oOff = Object.assign({}, o, { gapOffset: 1.5 });
+    ok(Hud.optsFrom(settingsOf({ hudGapOffset: -1 })).gapOffset === 0, 'a negative offset is clamped to 0');
+    ok(Hud.optsFrom(settingsOf({ hudGapOffset: 9 })).gapOffset === 3, 'an offset above 3 m is clamped to 3');
+    ok(gapOf(Object.assign({}, live, { gapM: 36 }), oOff).value === '35 m',
+        'the offset is subtracted from the displayed gap');
+    ok(gapOf(Object.assign({}, live, { gapM: 3.4 }), oOff).value === '1.9 m',
+        'the one-decimal threshold uses the calibrated distance');
+    ok(gapOf(Object.assign({}, live, { gapM: 3.4 }), Object.assign({}, o, oOff, { mph: true })).value === '6.2 ft',
+        'imperial units use the calibrated distance too');
+    ok(gapOf(Object.assign({}, live, { gapM: 1.2 }), oOff).value === '0.0 m',
+        'the displayed gap never goes below zero');
     ok(Hud.readoutsFor(d, null, null, sp, o, {}, { active: false }).length === 0, 'no target: no readout at all');
     ok(Hud.readoutsFor(d, null, null, sp, Object.assign({}, o, { headway: false }), {}, live).length === 0, 'the switch is off by default');
 }
@@ -126,10 +140,15 @@ const live = { active: true, gapM: 36, headwaySec: null, relSpeedKmh: null };
     ok(!!sig._optional, 'the signal is optional (a car without ACC still accepts the app)');
     const keys = spec.settings.map((s) => s.key);
     ok(keys.indexOf('hudShowHeadway') >= 0 && keys.indexOf('hudHeadwaySeen') >= 0, 'the switch and the hidden seen flag are declared');
+    const off = spec.settings.filter((s) => s.key === 'hudGapOffset')[0];
+    ok(!!off && off.type === 'number' && off.default === 0 && off.steps.indexOf(1.5) >= 0,
+        'the calibration offset is declared with a zero default and steps');
     ['zh-CN', 'zh-TW'].forEach((lang) => {
         const tr = JSON.parse(fs.readFileSync(path.join(ROOT, 'kit', 'runtime', 'locales', lang + '.json'), 'utf8'));
         ok(!!tr['Lead vehicle gap'], lang + ' translates the switch');
     });
+    const zh = JSON.parse(fs.readFileSync(path.join(ROOT, 'kit', 'runtime', 'locales', 'zh-CN.json'), 'utf8'));
+    ok(!!zh['Lead vehicle gap offset'], 'zh-CN translates the calibration offset');
 }
 
 console.log(tally.fails ? 'FAILED ' + tally.fails + '/' + tally.checks : 'PASS ' + tally.checks + ' checks');

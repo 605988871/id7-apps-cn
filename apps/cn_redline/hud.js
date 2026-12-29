@@ -455,8 +455,10 @@ function optsFrom(settings, drive) {
         // fuel use from the engine unit (fuel.js), off unless switched on; l/100 km, mpg (UK / US) or km/l
         fuel: settings.get('hudShowFuel') === true,
         fuelUnit: ['mpguk', 'mpgus', 'kml'].indexOf(settings.get('hudFuelUnit')) >= 0 ? settings.get('hudFuelUnit') : 'l100',
-        // the lead vehicle ahead (read-only GapVehicleAhead): gap distance
+        // the lead vehicle ahead (read-only GapVehicleAhead): gap distance, minus a calibration
+        // offset for cars whose DASS gap is referenced behind the front bumper (cn_redline)
         headway: settings.get('hudShowHeadway') === true,
+        gapOffset: clamp(Number(settings.get('hudGapOffset')) || 0, 0, 3),
         torqueUnit: ['lbft', 'kgm'].indexOf(settings.get('hudTorqueUnit')) >= 0 ? settings.get('hudTorqueUnit') : 'nm',
         powerUnit: ['kw', 'ps'].indexOf(settings.get('hudPowerUnit')) >= 0 ? settings.get('hudPowerUnit') : 'hp',
         smartTemps: settings.get('hudTempsMode') !== 'always',
@@ -654,8 +656,9 @@ function readoutsFor(d, gb, boost, sp, o, x, hw) {
     // lead vehicle (Cockpit+ tracker): gap distance only. Time headway and relative speed are
     // disabled (see lead_vehicle.js), so this is a single plain readout. Below 3 m show one
     // decimal so a slow crawl / close following is readable instead of snapping to whole metres.
+    // Subtract the optional calibration offset (hudGapOffset); raw gapM stays in the tracker.
     if (o.headway && hw && hw.active) {
-        const dist = hw.gapM;
+        const dist = isNum(hw.gapM) ? Math.max(0, hw.gapM - (o.gapOffset || 0)) : hw.gapM;
         const value = isNum(dist)
             ? (dist < 3
                 ? (o.mph ? (dist * 3.28084).toFixed(1) + ' ft' : dist.toFixed(1) + ' m')
