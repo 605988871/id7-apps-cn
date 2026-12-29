@@ -96,13 +96,15 @@ const live = { active: true, gapM: 36, headwaySec: null, relSpeedKmh: null };
     ok(imp.value.indexOf('ft') >= 0, 'imperial units (' + imp.value + ')');
     const withRel = gapOf(Object.assign({}, live, { relSpeedKmh: -12 }));
     ok(withRel.value === '36 m' && !withRel.sub, 'even a relSpeedKmh in the snapshot is not displayed');
-    ok(gapOf(Object.assign({}, live, { gapM: 2.36 })).value === '2.4 m', 'below 3 m shows one decimal (2.4 m)');
+    ok(gapOf(Object.assign({}, live, { gapM: 2.36 })).value === '2.4 m', 'below 10 m shows one decimal (2.4 m)');
     ok(gapOf(Object.assign({}, live, { gapM: 0.4 })).value === '0.4 m', 'the closest valid gap keeps its decimal');
-    ok(gapOf(Object.assign({}, live, { gapM: 2.96 })).value === '3.0 m', 'just under 3 m rounds to 3.0 m');
-    ok(gapOf(Object.assign({}, live, { gapM: 3.04 })).value === '3 m', '3 m and above stay whole metres');
-    ok(gapOf(Object.assign({}, live, { gapM: 4.96 })).value === '5 m', 'distances between 3 and 5 m stay whole metres');
+    ok(gapOf(Object.assign({}, live, { gapM: 5.04 })).value === '5.0 m', 'mid-range gaps keep one decimal (5.0 m)');
+    ok(gapOf(Object.assign({}, live, { gapM: 9.96 })).value === '10.0 m', 'just under 10 m rounds to 10.0 m');
+    ok(gapOf(Object.assign({}, live, { gapM: 10.04 })).value === '10 m', '10 m and above stay whole metres');
     ok(gapOf(Object.assign({}, live, { gapM: 2.36 }), Object.assign({}, o, { mph: true })).value === '7.7 ft',
-        'imperial units also show one decimal below 3 m');
+        'imperial units also show one decimal below 10 m');
+    ok(gapOf(Object.assign({}, live, { gapM: 9.96 }), Object.assign({}, o, { mph: true })).value === '32.7 ft',
+        'imperial threshold matches 10 m');
     // calibration offset (hudGapOffset): displayed gap = raw gap - offset, floored at 0
     ok(Hud.optsFrom(settingsOf({ hudShowHeadway: true, hudGapOffset: 1.5 })).gapOffset === 1.5,
         'optsFrom reads the calibration offset');
