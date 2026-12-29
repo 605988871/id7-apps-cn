@@ -141,8 +141,12 @@ const live = { active: true, gapM: 36, headwaySec: null, relSpeedKmh: null };
     const keys = spec.settings.map((s) => s.key);
     ok(keys.indexOf('hudShowHeadway') >= 0 && keys.indexOf('hudHeadwaySeen') >= 0, 'the switch and the hidden seen flag are declared');
     const off = spec.settings.filter((s) => s.key === 'hudGapOffset')[0];
-    ok(!!off && off.type === 'number' && off.default === 0 && off.steps.indexOf(1.5) >= 0,
-        'the calibration offset is declared with a zero default and steps');
+    ok(!!off && off.type === 'number' && off.default === 0 && off.hidden === true,
+        'the calibration offset is a hidden numeric setting (no HMI drop-down rows)');
+    const main = fs.readFileSync(path.join(APP, 'main.js'), 'utf8');
+    ok(/gapOffsetSheet/.test(main) && /GAP_OFFSET_STEP = 0\.1/.test(main) && /GAP_OFFSET_MAX = 3/.test(main) &&
+        /settingsRow\(\{ label: 'Lead vehicle gap offset'/.test(main),
+        'the in-app settings have a -/+ stepper that changes the offset by 0.1 m up to 3 m');
     ['zh-CN', 'zh-TW'].forEach((lang) => {
         const tr = JSON.parse(fs.readFileSync(path.join(ROOT, 'kit', 'runtime', 'locales', lang + '.json'), 'utf8'));
         ok(!!tr['Lead vehicle gap'], lang + ' translates the switch');

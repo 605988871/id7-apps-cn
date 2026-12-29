@@ -88,6 +88,7 @@ const Call = require('./call');
 const HudSignals = require('./hud-signals');
 const MirrorLamps = require('./mirrorlamps');
 const Sheet = require('./kit/sheet');
+const { t: translate } = require('./kit/i18n');
 
 const W = 1600, H = 520;
 // rev bar (G20 style): left to right, slanted segments; top edge shifted right by 'slant'
@@ -1368,7 +1369,47 @@ async function runRedline(ctx) {
                 release() {},
             };
         }
-        if (ctx.settingsRow) ctx.settingsRow({ label: 'Logs', value: 'What Redline and the HUD did lately', open: logsSheet });
+        // The car's HMI settings only offer a drop-down of fixed values for a number setting, so the
+        // fine 0.1 m gap calibration is a − / value / + stepper in the app's own settings sheet.
+        const GAP_OFFSET_KEY = 'hudGapOffset', GAP_OFFSET_STEP = 0.1, GAP_OFFSET_MAX = 3;
+        const gapOffsetOf = () => Math.max(0, Math.min(GAP_OFFSET_MAX,
+            Math.round((Number(settings.get(GAP_OFFSET_KEY)) || 0) * 10) / 10));
+        function gapOffsetSheet() {
+            const focus = { minus: false };
+            const step = (d) => {
+                const v = Math.max(0, Math.min(GAP_OFFSET_MAX, Math.round((gapOffsetOf() + d * GAP_OFFSET_STEP) * 10) / 10));
+                if (v !== gapOffsetOf()) settings.set(GAP_OFFSET_KEY, v, 'user');
+                return null;
+            };
+            return {
+                title: 'Lead vehicle gap offset',
+                draw(r, t) {
+                    r.clear(t.bg);
+                    const T = Sheet.TOP, targets = [];
+                    const bw = 150, bx = 1600 - 40 - bw;
+                    Sheet.pill(r, t, bx, T + 8, bw, 46, 'Back', false);
+                    targets.push({ x: bx - 10, y: T + 2, w: bw + 20, h: 58, act: () => 'close' });
+                    r.text(translate('Lead vehicle gap offset'), 44, T + 104, 30, t.text, { font: 'bold' });
+                    r.text(translate('Subtracted from the gap the car reports'), 44, T + 140, 18, t.dim);
+                    const y = T + 186, bh = 140, sw = 220, vw = 280, mx = 430, vx = mx + sw + 40, px = vx + vw + 40;
+                    [[mx, '-', -1, !focus.minus], [px, '+', 1, focus.minus]].forEach((b) => {
+                        Sheet.pill(r, t, b[0], y, sw, bh, b[1], b[3]);
+                        targets.push({ x: b[0], y: y, w: sw, h: bh, act: () => step(b[2]) });
+                    });
+                    r.roundRect(vx, y, vw, bh, 14, withAlpha('#ffffff', 0.05));
+                    r.text(gapOffsetOf().toFixed(1) + ' m', vx + vw / 2, y + bh / 2 + 24, 64, t.text, { align: 'center', font: 'num' });
+                    return targets;
+                },
+                move() { focus.minus = !focus.minus; },
+                press() { return step(focus.minus ? -1 : 1); },
+                back() { return 'close'; },
+                top() { return false; },
+            };
+        }
+        if (ctx.settingsRow) {
+            ctx.settingsRow({ label: 'Lead vehicle gap offset', value: () => gapOffsetOf().toFixed(1) + ' m', open: gapOffsetSheet });
+            ctx.settingsRow({ label: 'Logs', value: 'What Redline and the HUD did lately', open: logsSheet });
+        }
 
         /** G20-style frame: tab bar with the page names along the top. */
         function header(cv, t, d) {
